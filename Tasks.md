@@ -74,7 +74,9 @@ Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and t
 Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
 `sitemap.xml` (test updated, not removed); linked from the home page; facts about Erik only from `docs/facts.md`; RU texts
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
-Built 2026-12-18 (v1.7.0, not deployed). Waiting for Erik: OK on the Russian texts → Claude deploys (skill `deploy`), checks the live site, runs Lighthouse mobile; Erik requests indexing for the 6 article URLs.
+Built 2026-12-18 (v1.7.0). Texts in AM / RU / EN approved by Erik 2026-12-18 with his edits (v1.7.1: Postman Scripts →
+Post-response, SQL tip in step 4, Armenian wording) = OK to deploy → Claude deploys (skill `deploy`), checks the live site,
+runs Lighthouse mobile; Erik requests indexing for the 6 article URLs (tracked in LND-16).
 
 ## Backlog
 

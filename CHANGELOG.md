@@ -2,6 +2,19 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.7.1] - 2026-12-18
+
+### Changed
+- Articles (LND-25), Erik's approved edits before the first deploy:
+  - «Junior QA interview questions», Postman answer (AM / RU / EN): simple checks go in **Scripts → Post-response**
+    («it used to be called Tests»); since Postman v11 there is no Tests tab.
+  - «How to become a tester from zero», step 4 «Tools» (AM / RU / EN): new last item «SQL basics — Junior QA job ads often
+    ask you to write a simple database query». A tip for readers, not a lesson topic: `docs/facts.md`, `docs/ad.md` and
+    `learn.*` unchanged (LND-23 still open). Russian list punctuation kept (`;` between items, `.` after the last).
+  - Armenian wording by Erik: six phrases in «How to become a tester», three in «Junior QA interview questions»; home
+    section title «Օգտակար ընթերցանություն» → «Օգտակար հոդվածներ».
+- uv 0.13.17 → 0.14.0 (system tool); `uv.lock` unchanged apart from the project version.
+
 ## [1.7.0] - 2026-12-18
 
 ### Added

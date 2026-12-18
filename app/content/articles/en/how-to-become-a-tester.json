@@ -57,7 +57,8 @@
       "ul": [
         "DevTools in the browser: errors in the Console and requests in Network",
         "Postman — API testing, that is, checking how a website exchanges data with its server",
-        "Jira and TestRail — where teams keep tasks, bugs and test cases"
+        "Jira and TestRail — where teams keep tasks, bugs and test cases",
+        "SQL basics — Junior QA job ads often ask you to write a simple database query"
       ]
     },
     {

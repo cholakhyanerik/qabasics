@@ -78,7 +78,7 @@
       "h3": "How do you test an API in Postman?"
     },
     {
-      "p": "Send a request and check the response code (for example, 200 or 201), the response body (the right fields and values) and the response time. Simple checks can be written in the Tests tab."
+      "p": "Send a request and check the response code (for example, 200 or 201), the response body (the right fields and values) and the response time. Simple checks go in the Scripts tab → Post-response (it used to be called Tests)."
     },
     {
       "h": "Practical task"
