@@ -7,16 +7,20 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-11 · First deploy to Cloudflare Pages
-`Task · P1 · Claude · — · deploy`
-Done when: skill `deploy` run; the site answers on `qabasics.pages.dev` in three languages; headers checked with `curl -sI`.
-Needs Erik once: `npx wrangler@latest login` if wrangler is not logged in.
-
 ### LND-12 · Link the site from the list.am ad
 `Task · P3 · Erik · after LND-11 · marketing`
 Done when: list.am rules on external links checked (Claude); if allowed, Erik adds the URL to the ad (one line, AM + RU).
 
 ## Waiting
+
+### LND-11 · First deploy to Cloudflare Pages
+`Waiting · P1 · Erik → Claude · — · deploy`
+Done when: skill `deploy` run; the site answers on `qabasics.pages.dev` in three languages; headers checked with `curl -sI`.
+Needs Erik once: `npx wrangler@latest login` if wrangler is not logged in.
+Status 2026-12-18: build ready (32 tests, Lighthouse 100 × 4, `site-reviewer` OK). Waits for **Erik's approval of the texts**
+(rule 12): `docs/content.ru.md` / `.hy.md` / `.en.md` or the local preview (`uv run flask --app app run`), incl. the two
+assumptions in FAQ 2 and 5. wrangler 4.176 is logged in, but its token lacks some OAuth scopes → if the deploy fails,
+Erik runs `npx wrangler@latest login` once.
 
 ### LND-7 · Contact block without personal data
 `Waiting · P1 · Erik → Claude · — · security`
