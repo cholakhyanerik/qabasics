@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set lang = default %}
+{% block title %}404 · {{ content[default].notfound.title }} | qabasics{% endblock %}
+{% block description %}{{ content[default].meta.description }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block body %}
+<main class="pick">
+  <p class="brand">qa<span>basics</span></p>
+  <h1>404</h1>
+  <ul>
+    {% for l in langs %}<li lang="{{ l }}"><p>{{ content[l].notfound.title }}</p><a class="button" href="{{ url_for('main.page', lang=l) }}" hreflang="{{ l }}">{{ content[l].notfound.link }}</a></li>
+    {% endfor %}
+  </ul>
+</main>
+{% endblock %}
+{% block og_path %}/{% endblock %}

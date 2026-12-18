@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("hy", "ru", "en")  # Armenian first: the default language (rule 14)
 DEFAULT_LANG = "hy"
 SITE_URL = "https://qabasics.pages.dev"  # switch to https://qabasics.com once the domain is live (LND-0)
-AD_URL = ""  # direct link to Erik's list.am ad (LND-7); empty → the contact button is not rendered
+AD_URL = "https://www.list.am/item/995486305"  # direct link to Erik's list.am ad (LND-7); empty → the ad title is shown instead
 
 
 def load_content() -> dict[str, dict[str, Any]]:

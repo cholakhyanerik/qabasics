@@ -141,5 +141,9 @@
   },
   "footer": {
     "text": "Online QA lessons: manual testing, automation and AI."
+  },
+  "notfound": {
+    "title": "Page not found",
+    "link": "Go to the home page"
   }
 }

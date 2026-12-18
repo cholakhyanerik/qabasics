@@ -23,6 +23,7 @@ def test_root_offers_every_language(client):
 
 def test_unknown_language_is_404(client):
     assert client.get("/de/").status_code == 404
+    assert client.get("/404.html").status_code == 200
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -34,3 +35,13 @@ def test_language_switcher(client, lang):
         assert f'href="/{other}/"' in nav
     assert nav.count('aria-current="page"') == 1
     assert f'href="/{lang}/" hreflang="{lang}" lang="{lang}" title=' in nav.split('aria-current="page"')[0].rsplit("<li>", 1)[1]
+
+
+def test_not_found_page(client):
+    """Unknown URLs get a real 404 in all three languages (site/404.html on Pages)."""
+    r = client.get("/nope/")
+    assert r.status_code == 404
+    html = r.get_data(as_text=True)
+    assert 'content="noindex"' in html
+    for lang in LANGS:
+        assert f'href="/{lang}/"' in html

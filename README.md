@@ -5,7 +5,7 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 ## Status
 - Version: see `VERSION` (history in CHANGELOG). Page texts: `docs/content.<lang>.md`.
 - Repo: https://github.com/cholakhyanerik/qabasics (public).
-- Domain: `qabasics.com` — chosen, not bought yet. Plan to 1.0: `Tasks.md`.
+- **Live:** https://qabasics.pages.dev/ (AM · RU · EN). Domain `qabasics.com` — chosen, not bought yet. Plan to 1.0: `Tasks.md`.
 
 ## Stack
 - Python 3.15.3 managed with **uv** · Flask 3.1 · Jinja2 3.1 · Flask-SQLAlchemy 3.1 (SQLAlchemy 2.1) · Frozen-Flask 1.0 · pytest 9.

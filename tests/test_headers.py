@@ -55,3 +55,10 @@ def test_robots_and_sitemap(app, built: Path):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in ET.parse(built / "sitemap.xml").getroot().findall("s:url/s:loc", ns)]
     assert locs == [f"{site}/{lang}/" for lang in LANGS]
+
+
+def test_csp_lets_the_page_read_its_own_robots_txt(built: Path):
+    """Lighthouse fetches /robots.txt from the page; with default-src 'none' that needs connect-src 'self'."""
+    csp = next(h for h in rules((built / "_headers").read_text(encoding="utf-8"))["/*"] if h.startswith("Content-Security-Policy:"))
+    assert "connect-src 'self'" in csp
+    assert (built / "robots.txt").read_text(encoding="utf-8").endswith("\n")

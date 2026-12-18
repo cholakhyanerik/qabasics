@@ -23,5 +23,7 @@ paths:
   rename a font file when it changes. ⚠ Pages **joins** a header set by several matching rules with commas → a narrower
   rule detaches first (`! Cache-Control`), and it must come after the broader rule. Once `SITE_URL` is the own domain, the
   template adds `X-Robots-Tag: noindex` for `qabasics.pages.dev` (no duplicate in search).
+- **404:** `site/404.html` (route `/404.html`, three languages, `noindex`) — without it Pages serves the home page with 200
+  for any unknown URL (soft 404). `connect-src 'self'` stays in the CSP: Lighthouse reads `/robots.txt` from the page.
 - **Before every deploy:** `uv run pytest` and `uv run scripts/checks.py all` green; the three languages opened locally
   (`uv run flask --app app run --debug` for development, `uv run -m http.server -d site 8000` for the built output).

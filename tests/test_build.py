@@ -61,3 +61,14 @@ def test_accent_colour_is_the_same_everywhere():
     accent = re.search(r"--accent:\s*(#[0-9a-f]{6})", (root / "app/static/style.css").read_text(encoding="utf-8")).group(1)
     for f in ("app/templates/base.html", "app/static/favicon.svg", "scripts/og.py"):
         assert accent in (root / f).read_text(encoding="utf-8"), f
+
+
+def test_contact_button_opens_the_ad_in_the_page_language(built: Path):
+    from app import AD_URL
+    if not AD_URL:
+        return
+    item = AD_URL.rsplit("/", 1)[1]
+    for lang in LANGS:
+        html = (built / lang / "index.html").read_text(encoding="utf-8")
+        prefix = "" if lang == "hy" else f"{lang}/"
+        assert f'href="https://www.list.am/{prefix}item/{item}"' in html, lang

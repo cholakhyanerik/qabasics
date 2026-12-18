@@ -14,4 +14,5 @@ Rules: `.claude/rules/deploy.md`.
    Then every time: `npx wrangler@latest pages deploy site --project-name qabasics --branch main`.
 4. Open the printed URL: `/hy/`, `/ru/`, `/en/`, language switch, response headers (`curl -sI <url>/hy/`).
 5. `qabasics.com` bought → Cloudflare dashboard → Pages → the project → Custom domains → add apex + `www` redirect.
+   Right after a deploy a page can answer 522 for ~20 s while it propagates: wait and re-check before debugging.
 6. Record the live URL in `README.md` and CHANGELOG; tell Erik (his private notes track it too).

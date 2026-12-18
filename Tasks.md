@@ -10,26 +10,11 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## Waiting
 
-### LND-11 · First deploy to Cloudflare Pages
-`Waiting · P1 · Erik → Claude · — · deploy`
-Done when: skill `deploy` run; the site answers on `qabasics.pages.dev` in three languages; headers checked with `curl -sI`.
-Needs Erik once: `npx wrangler@latest login` if wrangler is not logged in.
-Status 2026-12-18: texts **approved by Erik** (incl. FAQ 2 and 5). Pages project `qabasics` created (classic Pages:
-wrangler 4.176 delegates `pages` commands to Workers unless the project exists → `--force` was needed once, never again).
-Deploy failed: wrangler's OAuth token expired. **Erik:** run `npx wrangler@latest login` once in a terminal → Claude deploys
-(`npx wrangler@latest pages deploy site --project-name qabasics --branch main`) and checks headers with `curl -sI`.
-### LND-7 · Contact block without personal data
-`Waiting · P1 · Erik → Claude · — · security`
-Done when: the only contact is a button to the list.am ad (URL from Erik's ad page); no phone or email anywhere; `checks.py` green.
-Decision 2026-12-18: list.am messages keep Erik's number private; revisit only if Erik asks for Telegram.
-Prepared 2026-12-18: `AD_URL` in `app/__init__.py` (empty → no button), tests for the URL shape and no `tel:` / `mailto:` / messenger links.
-Erik: send the direct link of the ad (`https://www.list.am/item/<id>`); Claude sets `AD_URL`, rebuilds, closes the card.
-
 ### LND-0 · Buy qabasics.com
 `Waiting · P1 · Erik · — · domain`
 Done when: Erik buys `qabasics.com` in Cloudflare Registrar (≈ $11.17/yr; free on 2026-12-18 — Claude rechecks right before);
 Claude connects it (skill `deploy`, step 5) and switches `SITE_URL` in `app/__init__.py` (canonical, hreflang, sitemap).
-Version 1.0 = this card + LND-7 + LND-11 done (LND-16 can follow 1.0).
+**Version 1.0 = this card** (site is live on qabasics.pages.dev since 2026-12-18); LND-16 can follow 1.0.
 
 ## Backlog
 

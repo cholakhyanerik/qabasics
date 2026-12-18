@@ -17,6 +17,18 @@ def pick_language() -> str:
                            content=current_app.extensions["content"])
 
 
+@bp.get("/404.html")
+def not_found_page() -> str:
+    """Frozen to site/404.html: Cloudflare Pages answers unknown URLs with it and status 404 (without it Pages serves
+    the home page with 200 — a "soft 404" that search engines dislike)."""
+    return render_template("404.html", langs=LANGS, default=DEFAULT_LANG, content=current_app.extensions["content"])
+
+
+@bp.app_errorhandler(404)
+def not_found(_error: Exception) -> tuple[str, int]:
+    return not_found_page(), 404
+
+
 @bp.get("/<lang>/")
 def page(lang: str) -> str:
     if lang not in LANGS:
@@ -28,7 +40,8 @@ def page(lang: str) -> str:
 def _file(template: str, name: str) -> Response:
     """A generated file at the site root; the MIME type is what Frozen-Flask expects for that file name."""
     mimetype = mimetypes.guess_type(name)[0] or "application/octet-stream"
-    return Response(render_template(template, langs=LANGS), mimetype=mimetype)
+    body = render_template(template, langs=LANGS).rstrip("\n") + "\n"  # Jinja drops the final newline
+    return Response(body, mimetype=mimetype)
 
 
 @bp.get("/_headers")

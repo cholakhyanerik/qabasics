@@ -2,6 +2,22 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.14.0] - 2026-12-18
+
+### Added
+- **Site is live: https://qabasics.pages.dev/** (LND-11) — first deploys by direct upload with wrangler 4.176.
+  Live check: `/`, `/hy/`, `/ru/`, `/en/` 200; all `_headers` rules applied (CSP, nosniff, frame, referrer, permissions,
+  COOP, HSTS; fonts 1 year immutable, other static 1 h, HTML revalidate); Lighthouse mobile on the live pages
+  **100 / 100 / 100 / 100** in all three languages, LCP 0.9 s.
+- Contact button (LND-7): `AD_URL` = Erik's list.am ad (tracking parameter dropped); it opens the ad in the page's
+  language (`/item/…`, `/ru/item/…`, `/en/item/…`) — tested.
+- `404.html` in three languages with `noindex` (route + Flask error handler): unknown URLs now answer 404 instead of
+  the home page with 200 (Pages' SPA fallback).
+
+### Fixed
+- CSP: `connect-src 'self'` restored — without it Lighthouse could not read `/robots.txt` (SEO 92 → 100).
+- Generated `robots.txt`, `sitemap.xml`, `_headers` end with a newline (Jinja dropped it). 35 tests.
+
 ## [0.13.2] - 2026-12-18
 
 ### Changed
