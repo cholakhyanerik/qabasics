@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.6.0] - 2026-12-18
+
+### Added
+- **Reviews skeleton** (LND-24): `Review` model seeded from `reviews.items` in JSON, a reviews section (cards with quote and
+  first name) between «Who teaches» and «Format and prices», tests (hidden while empty, escaped text, name + text
+  required). The list is empty, so nothing shows. Rule in `site.md`: only real reviews, with the student's consent,
+  first name only — never invented.
+
 ## [1.5.0] - 2026-12-18
 
 ### Added

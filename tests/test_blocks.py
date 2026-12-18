@@ -146,3 +146,23 @@ def test_schedule_with_payment_only(render):
     html = render("ru", {"prices.schedule.when": "", "prices.schedule.pay": "PAY-Y"})
     block = html[html.index('id="schedule"'):html.index("</ul>", html.index('id="schedule"'))]
     assert "PAY-Y" in block and "Когда занятия:" not in block
+
+
+# LND-24 · reviews: skeleton only — real reviews with the student's consent, never invented; empty → hidden
+@pytest.mark.parametrize("lang", LANGS)
+def test_reviews_hidden_while_there_are_none(client, lang):
+    assert 'id="reviews"' not in client.get(f"/{lang}/").get_data(as_text=True)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_reviews_render_escaped(render, lang):
+    from types import SimpleNamespace as R
+    html = render(lang, reviews=[R(name="Ani", text="Very <b>clear</b>"), R(name="Tigran", text="Good")])
+    block = html[html.index('id="reviews"'):html.index("</section>", html.index('id="reviews"'))]
+    assert block.count('class="card review"') == 2 and "Very &lt;b&gt;clear&lt;/b&gt;" in block and "Tigran" in block
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_review_entries_have_a_name_and_a_text(app, lang):
+    for r in app.extensions["content"][lang]["reviews"]["items"]:
+        assert r["name"].strip() and r["text"].strip()

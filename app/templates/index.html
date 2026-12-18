@@ -82,6 +82,20 @@
     {% endif %}
   </section>
 
+  {% if reviews %}
+  <section id="reviews" aria-labelledby="reviews-title">
+    <h2 id="reviews-title">{{ t.reviews.title }}</h2>
+    <div class="cards">
+      {% for r in reviews %}
+      <figure class="card review">
+        <blockquote><p>{{ r.text }}</p></blockquote>
+        <figcaption>{{ r.name }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <section id="prices" aria-labelledby="prices-title">
     <h2 id="prices-title">{{ t.prices.title }}</h2>
     <div class="cards">

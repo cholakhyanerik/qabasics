@@ -98,6 +98,10 @@
       "url": ""
     }
   },
+  "reviews": {
+    "title": "Отзывы",
+    "items": []
+  },
   "prices": {
     "title": "Формат и цены",
     "units": {

@@ -23,11 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-24 · Reviews — skeleton only
-`Feature · P3 · Claude · — · trust`
-Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
-hidden. Never invented reviews: only real ones, with the student's consent to publish.
-
 ### LND-25 · Articles: «How to become a tester from zero», «Junior QA interview questions»
 `Feature · P1 · Claude → Erik · — · content, traffic (LND-16)`
 Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
@@ -35,6 +30,12 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-24 · Reviews — skeleton only
+`Feature · P3 · Erik → Claude · after the first students · trust`
+Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
+hidden. Never invented reviews: only real ones, with the student's consent to publish.
+Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
 
 ### LND-23 · SQL basics in the programme
 `Decision · P3 · Erik · — · content`

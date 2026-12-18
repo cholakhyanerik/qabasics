@@ -158,6 +158,10 @@ main > section + section { border-top: 1px solid var(--rule); }
 .card > :last-child { margin-bottom: 0; }
 #learn-auto { background: var(--accent-bg); border-color: color-mix(in srgb, var(--accent) 25%, var(--rule)); }
 
+.review { margin: 0; }
+.review blockquote { margin: 0 0 .75rem; }
+.review figcaption { color: var(--muted); font-weight: 600; }
+
 .why { list-style: none; padding: 0; }
 .why li { padding-left: 1rem; border-left: 3px solid var(--accent); }
 .why li + li { margin-top: var(--space); }

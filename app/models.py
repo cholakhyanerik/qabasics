@@ -45,6 +45,16 @@ class Faq(db.Model):
     answer: Mapped[str]
 
 
+class Review(db.Model):
+    """A student's review (LND-24). Only real ones, published with the student's consent, first name only — never invented.
+    Empty list → the block is hidden."""
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), index=True)
+    position: Mapped[int]
+    name: Mapped[str]
+    text: Mapped[str]
+
+
 def seed(content: dict[str, dict[str, Any]]) -> None:
     """Fill the tables from the per-language JSON (one pass, positions = list order)."""
     rows: list[db.Model] = []
@@ -53,6 +63,7 @@ def seed(content: dict[str, dict[str, Any]]) -> None:
             rows += [Topic(lang=lang, block=block, position=i, text=x) for i, x in enumerate(t["learn"][block]["items"])]
         rows += [Price(lang=lang, position=i, **p) for i, p in enumerate(t["prices"]["items"])]
         rows += [Faq(lang=lang, position=i, question=f["q"], answer=f["a"]) for i, f in enumerate(t["faq"]["items"])]
+        rows += [Review(lang=lang, position=i, name=r["name"], text=r["text"]) for i, r in enumerate(t["reviews"]["items"])]
     db.session.add_all(rows)
     db.session.commit()
 
@@ -62,4 +73,4 @@ def page_data(lang: str) -> dict[str, Any]:
     def rows(model: type[db.Model], **where: str) -> list[Any]:
         return list(db.session.scalars(db.select(model).filter_by(lang=lang, **where).order_by(model.position)))
     return {"manual": rows(Topic, block="manual"), "auto": rows(Topic, block="auto"),
-            "prices": rows(Price), "faqs": rows(Faq)}
+            "prices": rows(Price), "faqs": rows(Faq), "reviews": rows(Review)}

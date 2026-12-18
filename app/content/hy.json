@@ -98,6 +98,10 @@
       "url": ""
     }
   },
+  "reviews": {
+    "title": "Կարծիքներ",
+    "items": []
+  },
   "prices": {
     "title": "Ձևաչափ և գներ",
     "units": {
