@@ -1,0 +1,4 @@
+#!/bin/sh
+# Public repo: block personal data, secrets and rule breaks before every commit (rule 9).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec uv run scripts/checks.py pre-commit

@@ -1,0 +1,56 @@
+# Changelog
+
+All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
+
+## [0.4.0] - 2026-12-18
+
+### Added
+- Own **public** GitHub repo `cholakhyanerik/qabasics` (Erik's request); the folder stays in Erik's workspace, which ignores it.
+- `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (what the site may say about Erik + editorial policy),
+  `docs/assets/og-source.png`, `.claude/rules/writing.md` (texts rule) — the repo no longer points to private files.
+- `.githooks/pre-commit` → `checks.py pre-commit`: personal-data scan of every file in the repo.
+
+### Changed
+- `checks.py`: generic passport-like number pattern; `pre-commit` mode; error paths relative to the repo.
+- Rules, agents and skills: public-repo wording (no private notes), commits go to the own `origin`.
+
+## [0.3.0] - 2026-12-18
+
+### Changed
+- Project named **qabasics** (Erik's choice: `qabasics.com`); folder `qa-lessons-site/` → `qabasics/`, Pages project `qabasics`.
+- Rule 19 (Erik): **uv for everything Python** — `pyproject.toml` (dependency reasons as comments), `uv.lock`,
+  `.python-version` = 3.15.3; `requirements.txt` and the pip-made `.venv` removed; skills, rules, README use `uv run` /
+  `uv sync` / `uv add` / `uv tree --outdated`. `VERSION` and `pyproject.toml` version kept equal.
+- Hooks in `.claude/settings.json` run `uv run --project … scripts/checks.py` (edited by Erik: auto mode does not let Claude change hook config).
+- Domain card LND-0: buy `qabasics.com`; card LND-15 (rename) done and removed.
+
+## [0.2.0] - 2026-12-18
+
+### Added
+- Stack chosen by Erik: Python + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / vanilla JS (no Angular, React, Vue).
+  `requirements.txt` pinned (Flask 3.1.3, Flask-SQLAlchemy 3.1.1, SQLAlchemy 2.1.10, Jinja2 3.1.6, Frozen-Flask 1.0.2, pytest 9.2.0),
+  `.venv` on Python 3.15.3; the whole chain (model → Jinja → frozen static HTML in three languages) smoke-tested with
+  DeprecationWarnings as errors.
+- Cards LND-13 (content models), LND-14 (tests), LND-15 (rename once Erik picks the name).
+
+### Changed
+- Rules, skills, agents and README describe the Flask app in `app/`, `build.py` → `site/` (now git-ignored build output).
+- `scripts/checks.py` scans `app/` sources as well as `site/` for personal data; `clean` skips `.venv`.
+
+### Decisions
+- Cloudflare Pages serves static files only → the Flask app is frozen with Frozen-Flask at build time (no server to run or
+  secure); content lives in `app/content/<lang>.json` and is seeded into an in-memory SQLite by `build.py`.
+
+## [0.1.0] - 2026-12-18
+
+### Added
+- Project set up inside Erik's workspace: `CLAUDE.md` with rules 1–18, `Tasks.md` with the plan to version 1.0 (LND-0…LND-12),
+  README, empty `site/` for the landing page.
+- `scripts/checks.py` (stdlib): CLAUDE.md size, rules frontmatter, personal-data scan of `site/`, AM/RU/EN parity, versions, cleanup.
+- `.claude/`: hooks (SessionStart, PostToolUse → `checks.py`), rules `site` and `deploy`, skills `session-start`, `deps-check`,
+  `finish-task`, `deploy`, agents `site-reviewer` and `translator` (`model: inherit`, no `effort`).
+
+### Decisions
+- Folder inside Erik's workspace (Erik's request); deploy by direct upload with wrangler, no GitHub Actions (rule 11).
+- Plain HTML/CSS, no framework or build step (rule 3); Noto Sans Armenian as the Armenian fallback for IBM Plex.
+- Contact only through the list.am ad — no phone or email on the public site (rule 9).

@@ -1,0 +1,31 @@
+# qabasics
+
+Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation and AI) — AM / RU / EN, Cloudflare Pages.
+
+## Status
+- Version: see `VERSION` (0.4.0 = own public repo, stack and uv set up, site not written yet).
+- Repo: https://github.com/cholakhyanerik/qabasics (public).
+- Domain: `qabasics.com` — chosen, not bought yet. Plan to 1.0: `Tasks.md`.
+
+## Stack
+- Python 3.15.3 managed with **uv** · Flask 3.1 · Jinja2 3.1 · Flask-SQLAlchemy 3.1 (SQLAlchemy 2.1) · Frozen-Flask 1.0 · pytest 9.
+- Front end: plain HTML, CSS, vanilla JavaScript — no Angular / React / Vue.
+- The Flask app is frozen to static HTML and hosted on Cloudflare Pages.
+
+## Structure
+- `app/` — Flask app: models, views, `content/<lang>.json`, Jinja `templates/`, `static/`.
+- `build.py` — seeds the in-memory database and freezes the site to `site/` (git-ignored).
+- `tests/` — pytest. `scripts/checks.py` — guard rails (`all`, `session-start`, `post-edit`, `clean`).
+- `pyproject.toml`, `uv.lock`, `.python-version` — the uv project. `docs/` — ad text, allowed facts, ad image.
+- `.githooks/pre-commit` — blocks personal data and rule breaks before every commit (the repo is public).
+- `.claude/` — rules, skills (`session-start`, `deps-check`, `finish-task`, `deploy`), agents (`site-reviewer`, `translator`), hooks.
+
+## Use (uv only)
+- Setup: `uv sync` · git hooks once per clone: `git config core.hooksPath .githooks`
+- Develop: `uv run flask --app app run --debug` → http://127.0.0.1:5000/hy/
+- Test: `uv run pytest` · Check: `uv run scripts/checks.py all`
+- Build: `uv run build.py` · Deploy: `npx wrangler@latest pages deploy site --project-name qabasics --branch main`
+- Dependencies: `uv add <pkg>` · `uv add --dev <pkg>` · `uv remove <pkg>` · `uv tree --outdated` · `uv lock --upgrade`
+
+## Rules
+- Project rules 1–19: `CLAUDE.md`. No personal data on the site; texts follow the "reader's benefit" rule; uv for everything Python.

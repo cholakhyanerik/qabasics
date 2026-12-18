@@ -1,0 +1,9 @@
+# Local tooling output (rule 10)
+.venv/
+site/
+node_modules/
+.wrangler/
+.dev.vars
+*.tmp
+*.bak
+__pycache__/

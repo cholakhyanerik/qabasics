@@ -1,0 +1,19 @@
+---
+name: finish-task
+description: Definition of done for every qabasics task — Tasks.md, CHANGELOG, VERSION, README, CLAUDE.md in English, checks, commit and push without asking, cleanup, short report to Erik in Russian. Use right after finishing any task, including small ones.
+---
+
+# Finish a task
+
+1. **Bugs found during the task** are already fixed (rule 6).
+2. **Tasks.md:** delete the finished card; add follow-ups as small cards (next free `LND-<n>`, update the header).
+3. **Docs in English (rule 7):** `CHANGELOG.md` entry (`Added / Changed / Fixed / Removed / Security`);
+   `VERSION` = `pyproject.toml` `version` (SemVer: MAJOR — structure; MINOR — new page section, feature or tool; PATCH — fixes, text, deps;
+   1.0.0 = all v1.0 cards done and the site live); `README.md` if usage changed (short lists);
+   `CLAUDE.md` only essentials (≤ ~200 lines).
+4. **Checks:** `uv run pytest`, `uv run build.py`, `uv run scripts/checks.py all` → no errors.
+5. **Commit + push, no questions (rule 8):** in this repo: `git add -A`, `git status --short` (no personal files — the repo is
+   public), Conventional Commit with scope `site`, `Co-Authored-By` line, `git push`.
+   A hook failure → fix the cause, never `--no-verify`. Files written from Python: `newline="\n"` (LF only).
+6. **Cleanup (rule 10):** `uv run scripts/checks.py clean`; delete scratch files.
+7. **Tell Erik in Russian**, 2–4 lines: what was done, the link if deployed, what is next.

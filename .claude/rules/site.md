@@ -1,0 +1,49 @@
+---
+paths:
+  - "app/**"
+  - "build.py"
+  - "tests/**"
+  - "site/**"
+---
+
+# Site: stack, design, languages, content, speed, accessibility (rules 3, 9, 14, 15)
+
+## Stack (Erik, 2026-12-18)
+- **Flask** app factory in `app/__init__.py`; one route `/<lang>/` (+ `/` → language pick); **Jinja** templates with a `base.html`
+  and autoescape on (never `|safe` on content).
+- **Flask-SQLAlchemy** models (`Topic`, `Price`, `Faq`, each with `lang` and `position`) in SQLAlchemy 2 style (`Mapped`,
+  `mapped_column`, `db.select`). Data lives in `app/content/<lang>.json` (reviewable in git); `build.py` seeds an in-memory
+  SQLite (`sqlite://`) and freezes — no `.db` file in git, no server database.
+- Python tooling: **uv only** (rule 19) — `uv add` / `uv remove` / `uv sync` / `uv run`; no pip, no requirements.txt.
+- **Frozen-Flask** writes `site/` with `FREEZER_RELATIVE_URLS`; a register generator yields the three languages.
+- Front end: plain HTML, CSS, vanilla JS (ES modules, no bundler); **no Angular / React / Vue / jQuery / CSS frameworks**.
+- If a dynamic feature is ever needed (e.g. a sign-up form), store no student data without a privacy note; decide with Erik
+  first (Cloudflare Pages Function or Worker), never a self-run server.
+
+## Design (rule 15) — same family as Erik's other materials (A4 docs: IBM Plex, green accent)
+- Fonts: **IBM Plex Sans** for text, IBM Plex Mono for code. ⚠ IBM Plex has **no Armenian glyphs** → Armenian falls back to
+  **Noto Sans Armenian** (same weight range). Self-host WOFF2 subsets in `app/static/fonts/`, `font-display: swap`.
+- Colours: one **green accent** for links, buttons and highlights; dark text on white; light grey cards. Colours and spacing
+  as CSS custom properties in one place (`app/static/style.css` `:root`), never literals elsewhere.
+- Calm, readable layout: one column on phones, max ~70 characters per line, big tap targets (≥ 44 px).
+- Improve UI/UX inside this design; never restyle.
+
+## Languages (rule 14)
+- One template for all languages; texts in `app/content/<lang>.json` with the same keys; output `site/hy|ru|en/` holds the same files; `<html lang="hy|ru|en">`; `hreflang` links between them.
+- `/` (`site/index.html`) sends the visitor to `/hy/` by default (`Accept-Language` is not available on static Pages → a tiny
+  inline script picks `ru` / `en` from `navigator.languages`, with a visible language switcher as the fallback).
+- Armenian terms as in the ad (`docs/ad.md`); English is plain and simple.
+- `scripts/checks.py` fails when a file exists in one language only.
+
+## Content (texts rule 18 + facts)
+- Order on the page: why read (for beginners who want to get into QA) → what you get (manual block, automation + AI block,
+  interview prep) → what problem it solves (don't know where to start, fear of code) → format, prices, first 30 min free,
+  language, how to get in touch.
+- Prices and topics exactly as in the live ad; change both together.
+- Honest: facts only from `docs/facts.md` (automation always "with AI tools"); editorial policy there (no job guarantee,
+  no mobile, no SQL). Personal data: none (rule 9) — contact = link to the list.am ad.
+
+## Speed and accessibility (rule 3)
+- Target: Lighthouse ≥ 95 in all four categories on mobile. No front-end framework; JS only where it helps (language pick).
+- Images: WebP/AVIF with width/height set; the OG image is made from `docs/assets/og-source.png` (converted).
+- Semantic HTML (`header`, `main`, `section`, `h1`–`h3` in order), alt texts, visible focus, contrast ≥ 4.5:1.
