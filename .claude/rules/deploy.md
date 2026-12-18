@@ -21,7 +21,9 @@ paths:
   `SITE_URL = https://qabasics.com`; `qabasics.pages.dev` stays reachable but sends `X-Robots-Tag: noindex`.
 - **Trap (2026-12-18):** a domain looked up before it was registered stays "not found" in the laptop's / ISP's DNS cache
   for a while (`curl: (6) Could not resolve host`). Test with `curl --doh-url https://cloudflare-dns.com/dns-query …`
-  before debugging; `ipconfig /flushdns` needs an admin shell.
+  before debugging; `ipconfig /flushdns` needs an admin shell. The home router (`192.168.15.1`) cached it too: Chrome showed
+  `DNS_PROBE_FINISHED_NXDOMAIN`, Firefox (its own secure DNS) opened the site. Fix for Erik: Chrome → Settings → Security →
+  Use secure DNS → Cloudflare, then `chrome://net-internals/#dns` → Clear host cache (or wait / restart the router).
 - **Headers:** template `app/templates/_headers.txt` → route `/_headers` → frozen to `site/_headers` (also `robots.txt`,
   `sitemap.xml` from `SITE_URL`). `/*`: CSP `default-src 'none'` + `'self'` for scripts, styles, fonts, images (no inline
   script, style or handler — tested), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS.

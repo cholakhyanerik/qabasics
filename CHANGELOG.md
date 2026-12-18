@@ -2,6 +2,13 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.0.1] - 2026-12-18
+
+### Changed
+- Deploy rule, DNS-cache trap: the home router also cached "no such domain" from the pre-purchase check — Chrome failed
+  (`DNS_PROBE_FINISHED_NXDOMAIN`) while Firefox (own secure DNS) worked; public DNS (Cloudflare, Google) already
+  resolved it. Fix: Chrome secure DNS → Cloudflare + clear Chrome's host cache, or wait / restart the router.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
