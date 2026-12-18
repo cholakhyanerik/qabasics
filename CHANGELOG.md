@@ -2,6 +2,12 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.8.1] - 2026-12-18
+
+### Added
+- Contact guard (LND-7, prepared): tests fail on any `tel:`, `mailto:`, `sms:`, Telegram, WhatsApp or Viber link and on an
+  `AD_URL` that is not a `https://www.list.am/item/<id>` ad. Card moved to Waiting: needs the ad's direct link from Erik.
+
 ## [0.8.0] - 2026-12-18
 
 ### Added

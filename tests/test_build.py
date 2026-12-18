@@ -29,3 +29,16 @@ def test_internal_links_resolve(built: Path):
         for url in LINK.findall(page.read_text(encoding="utf-8")):
             target = built / url.lstrip("/")
             assert (target / "index.html" if url.endswith("/") else target).is_file(), f"{page.relative_to(built)} → {url}"
+
+
+def test_no_direct_contact_links(built: Path):
+    """Contact goes only through the list.am ad (rule 9): no tel:, mailto: or messenger links."""
+    for page in built.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for scheme in ("tel:", "mailto:", "sms:", "t.me/", "wa.me/", "viber:"):
+            assert scheme not in html, f"{scheme} in {page.relative_to(built)}"
+
+
+def test_ad_url_is_a_list_am_ad():
+    from app import AD_URL
+    assert AD_URL == "" or re.fullmatch(r"https://www\.list\.am/(?:[a-z]{2}/)?item/\d+", AD_URL), AD_URL

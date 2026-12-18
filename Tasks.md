@@ -16,11 +16,6 @@ total fonts ≤ 150 KB, licences (OFL) noted in README.
 `Task · P2 · Claude · — · i18n, ux`
 Done when: a switcher in the header on every page goes to the same section in the other language; works without JS.
 
-### LND-7 · Contact block without personal data
-`Task · P1 · Claude · — · security`
-Done when: the only contact is a button to the list.am ad (URL from Erik's ad page); no phone or email anywhere; `checks.py` green.
-Decision 2026-12-18: list.am messages keep Erik's number private; revisit only if Erik asks for Telegram.
-
 ### LND-8 · Security headers, robots, sitemap
 `Task · P2 · Claude · — · security, seo`
 Done when: `_headers` per `.claude/rules/deploy.md`, `robots.txt`, `sitemap.xml` (three language URLs) — generated or copied by `build.py`.
@@ -44,6 +39,13 @@ Needs Erik once: `npx wrangler@latest login` if wrangler is not logged in.
 Done when: list.am rules on external links checked (Claude); if allowed, Erik adds the URL to the ad (one line, AM + RU).
 
 ## Waiting
+
+### LND-7 · Contact block without personal data
+`Waiting · P1 · Erik → Claude · — · security`
+Done when: the only contact is a button to the list.am ad (URL from Erik's ad page); no phone or email anywhere; `checks.py` green.
+Decision 2026-12-18: list.am messages keep Erik's number private; revisit only if Erik asks for Telegram.
+Prepared 2026-12-18: `AD_URL` in `app/__init__.py` (empty → no button), tests for the URL shape and no `tel:` / `mailto:` / messenger links.
+Erik: send the direct link of the ad (`https://www.list.am/item/<id>`); Claude sets `AD_URL`, rebuilds, closes the card.
 
 ### LND-0 · Buy qabasics.com
 `Waiting · P1 · Erik · — · domain`
