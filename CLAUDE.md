@@ -1,8 +1,8 @@
 # qabasics — landing page for Erik's QA lessons
 
 **qabasics** (domain `qabasics.com`, Erik's choice 2026-12-18 — not bought yet) is a one-page site for Erik Cholakhyan's paid
-QA lessons (manual testing, automation and AI; online; AM / RU). Students come from the list.am ad; the page explains what
-they will learn, the format and prices, and how to get in touch.
+QA lessons (manual testing, automation and AI; online; AM / RU). The page explains what students will learn, the format
+and prices, and sends them to the list.am ad to get in touch (list.am forbids links from ads to sites → traffic: search, posts).
 **Stack (Erik, 2026-12-18): Python + Flask + Jinja + Flask-SQLAlchemy, managed with uv; plain HTML, CSS and JavaScript — no
 Angular, React, Vue or other front-end frameworks.** The Flask app is frozen to static HTML (Frozen-Flask) for Cloudflare Pages.
 **Always talk to Erik in Russian.** Open this folder as the workspace for qabasics sessions.

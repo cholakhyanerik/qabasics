@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.13.1] - 2026-12-18
+
+### Decisions
+- **No link from the list.am ad to the site:** list.am Posting Rules forbid links from an ad to other websites and block
+  accounts that break them (https://www.list.am/en/help/30, checked 2026-12-18). Card LND-12 dropped; the site links to
+  the ad instead, and traffic comes from search and Erik's own posts (new card LND-16). Goal for 1.0 updated.
+- LND-11 (first deploy) waits for Erik's approval of the texts (rule 12); wrangler is logged in, token lacks some scopes.
+
 ## [0.13.0] - 2026-12-18
 
 ### Added
