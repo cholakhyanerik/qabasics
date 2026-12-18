@@ -16,4 +16,5 @@ Rules: `.claude/rules/deploy.md`.
 5. Check `https://qabasics.com/hy/`, `/ru/`, `/en/` (200), `https://www.qabasics.com/` (301 → apex) and that `pages.dev` sends
    `X-Robots-Tag: noindex`; domain setup and the DNS-cache trap: `.claude/rules/deploy.md`.
    Right after a deploy a page can answer 522 for ~20 s while it propagates: wait and re-check before debugging.
+   Lighthouse mobile on `qabasics.com` itself, not only `pages.dev`: the zone can inject scripts (trap in `deploy.md`).
 6. Record the live URL in `README.md` and CHANGELOG; tell Erik (his private notes track it too).

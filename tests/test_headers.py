@@ -35,10 +35,20 @@ def test_security_headers(built: Path):
 
 
 def test_no_conflicting_cache_control(built: Path):
-    """Pages joins a header set by several matching rules → the fonts rule detaches Cache-Control first."""
+    """Pages joins a header set by several matching rules → every narrower rule that sets Cache-Control detaches it first."""
     r = rules((built / "_headers").read_text(encoding="utf-8"))
-    assert not any(h.startswith("Cache-Control") for h in r["/*"])
+    for pattern, lines in r.items():
+        if pattern != "/*" and any(h.startswith("Cache-Control:") for h in lines):
+            assert lines[0] == "! Cache-Control", pattern
     assert r["/static/fonts/*"][0] == "! Cache-Control"
+
+
+def test_pages_say_no_transform(built: Path):
+    """HTML keeps Pages' revalidate default + no-transform: the qabasics.com zone then injects no Web Analytics beacon
+    (a third-party script the CSP blocks → console error, Lighthouse Best Practices 92); static files keep their own cache."""
+    r = rules((built / "_headers").read_text(encoding="utf-8"))
+    assert [h for h in r["/*"] if h.startswith("Cache-Control:")] == ["Cache-Control: public, max-age=0, must-revalidate, no-transform"]
+    assert r["/static/*"][:2] == ["! Cache-Control", "Cache-Control: public, max-age=86400"]
 
 
 def test_html_has_no_inline_script_or_style(built: Path):

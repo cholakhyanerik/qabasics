@@ -1,6 +1,6 @@
 # Tasks — qabasics
 
-**Next free ID: LND-26** · Updated: 2026-12-18 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-27** · Updated: 2026-12-18 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites, so traffic comes from search and posts — LND-16).
@@ -17,8 +17,12 @@ Done when:
 - [x] Google Search Console: Domain property `qabasics.com` verified 2026-12-18 (Google added its TXT record via Cloudflare).
 - [x] Sitemap submitted 2026-12-18 as the **full URL** `https://qabasics.com/sitemap.xml` (a Domain property has no prefix:
       a first try with `https://qabasics.com/` gave "1 error" — remove it via the sitemap's own page → ⋮ → Remove).
-      "Couldn't fetch" with an empty "Last read" right after submitting = not read yet → recheck in 1–3 days for Success, 3 pages.
+      "Couldn't fetch" with an empty "Last read" right after submitting = not read yet → recheck in 1–3 days for Success,
+      **9 pages** (3 landing + 6 articles since the deploy of 2026-12-18).
 - [x] Indexing requested for `https://qabasics.com/hy/`, `/ru/`, `/en/` (Erik, 2026-12-18) → check in a few days: Pages report / `site:qabasics.com`.
+- [ ] Indexing for the 6 article URLs (live since 2026-12-18, v1.7.2; Erik: URL Inspection → paste the URL → Request indexing):
+      `https://qabasics.com/hy/articles/how-to-become-a-tester/`, `/ru/…`, `/en/…` and
+      `https://qabasics.com/hy/articles/junior-qa-interview-questions/`, `/ru/…`, `/en/…` → check in a few days like the home pages.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
@@ -69,14 +73,18 @@ Done when: a `Review` model fed from `reviews.items` in JSON, a template block a
 hidden. Never invented reviews: only real ones, with the student's consent to publish.
 Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
 
-### LND-25 · Articles: «How to become a tester from zero», «Junior QA interview questions»
-`Feature · P1 · Erik → Claude · — · content, traffic (LND-16)`
-Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
-`sitemap.xml` (test updated, not removed); linked from the home page; facts about Erik only from `docs/facts.md`; RU texts
-approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
-Built 2026-12-18 (v1.7.0). Texts in AM / RU / EN approved by Erik 2026-12-18 with his edits (v1.7.1: Postman Scripts →
-Post-response, SQL tip in step 4, Armenian wording) = OK to deploy → Claude deploys (skill `deploy`), checks the live site,
-runs Lighthouse mobile; Erik requests indexing for the 6 article URLs (tracked in LND-16).
+### LND-26 · Visitor analytics: on or off
+`Decision · P3 · Erik → Claude · — · traffic (LND-16), speed`
+Why: the `qabasics.com` zone has Cloudflare Web Analytics (automatic setup) on; its beacon is a third-party script that the
+CSP blocks, so it collected nothing and logged a console error. v1.7.2 stops all HTML rewriting with `no-transform`, which
+also turns off edge compression of HTML (+7–9 KB per page; Lighthouse still 100) and email obfuscation. Search Console
+already shows search traffic without any script. Waiting for Erik: analytics yes / no.
+Done when:
+- No → Erik: Cloudflare → Web Analytics → `qabasics.com` → Manage site → **Disable** → Claude removes `no-transform`
+  (compression back), checks with a Chrome user agent that no beacon is injected, Lighthouse 100 on `qabasics.com`.
+- Yes → Claude allows `https://static.cloudflareinsights.com` (script-src) and `https://cloudflareinsights.com`
+  (connect-src) in the CSP, removes `no-transform`, notes the one exception to «no third-party script» in `site.md`,
+  checks the console and Lighthouse on `qabasics.com`.
 
 ## Backlog
 

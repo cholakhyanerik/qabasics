@@ -2,6 +2,23 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.7.2] - 2026-12-18
+
+### Fixed
+- **Console error on every page of qabasics.com** (found by the first Lighthouse run on the own domain; `pages.dev` never
+  had it): the zone's Cloudflare Web Analytics (automatic setup) injected its beacon from `static.cloudflareinsights.com`,
+  which the CSP (`script-src 'self'`) blocks → Lighthouse Best Practices 92. `_headers`: pages now send
+  `Cache-Control: public, max-age=0, must-revalidate, no-transform` (Pages' default + `no-transform`), so Cloudflare no
+  longer rewrites them; `/static/*` detaches it first and keeps its own cache (1 day; fonts, CSS, JS 1 year).
+  Side effects: HTML is no longer compressed at the edge (13 KB instead of 4 KB per page) and Cloudflare's email
+  obfuscation is off (the email is a published contact). Analytics on or off → Erik (LND-26).
+- Tests: `no-transform` on pages; every narrower rule that sets `Cache-Control` detaches it first (118 tests).
+
+Deployed 2026-12-18 together with 1.7.1 (the articles go live). Live check: home and both articles in AM / RU / EN 200,
+`www` → 301 to `https://qabasics.com/…` (path and query kept), `qabasics.pages.dev` sends `X-Robots-Tag: noindex` (the
+own domain does not), sitemap lists all 9 pages, Erik's edits visible. Lighthouse 13.9 mobile on `qabasics.com/hy/` and
+`/hy/articles/how-to-become-a-tester/`: **100 / 100 / 100 / 100**, LCP 0.9 s.
+
 ## [1.7.1] - 2026-12-18
 
 ### Changed
