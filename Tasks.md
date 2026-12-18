@@ -1,6 +1,6 @@
 # Tasks — qabasics
 
-**Next free ID: LND-18** · Updated: 2026-12-18 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-26** · Updated: 2026-12-18 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites, so traffic comes from search and posts — LND-16).
@@ -22,6 +22,49 @@ Done when:
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
+
+### LND-18 · Study plan: lessons per stage and approximate cost
+`Feature · P2 · Claude → Erik · — · content`
+Done when: a block in «What you will learn» shows, per stage (manual; automation + AI), about how many lessons and the
+approximate cost at the ad's prices (one-to-one and group), worded "about", no job or time promises; shown only when
+`plan.lessons` has numbers in all three JSON files (same numbers), hidden otherwise; tests for both states.
+
+### LND-19 · Discounted package in «Format and prices»
+`Feature · P2 · Claude → Erik · — · prices`
+Done when: a separate price card (lessons in the package, one-to-one price, group price per person) with numbers in JSON and
+the `amd` filter; shown only with data; the package is in `docs/ad.md` and a test checks JSON = ad; `docs/posts.md` updated
+with it; Erik reminded to update the list.am ad himself.
+
+### LND-20 · «What you will have at the end» — final portfolio project
+`Feature · P3 · Claude → Erik · — · content`
+Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
+shown only when `result.items` is not empty; the fact goes to `docs/facts.md` only after Erik answers «yes».
+
+### LND-21 · Video example «writing an autotest with AI» — link button
+`Feature · P3 · Claude → Erik · — · content`
+Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
+https link; tests for both states.
+
+### LND-22 · Schedule and payment
+`Feature · P2 · Claude → Erik · — · prices`
+Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
+both shown only when the data is there; tests for both states.
+
+### LND-23 · SQL basics in the programme
+`Decision · P3 · Erik · — · content`
+Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
+from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No → nothing changes, card deleted.
+
+### LND-24 · Reviews — skeleton only
+`Feature · P3 · Claude · — · trust`
+Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
+hidden. Never invented reviews: only real ones, with the student's consent to publish.
+
+### LND-25 · Articles: «How to become a tester from zero», «Junior QA interview questions»
+`Feature · P1 · Claude → Erik · — · content, traffic (LND-16)`
+Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
+`sitemap.xml` (test updated, not removed); linked from the home page; facts about Erik only from `docs/facts.md`; RU texts
+approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
 
