@@ -2,6 +2,24 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.10.0] - 2026-12-18
+
+### Added
+- **Discount package shown** (LND-19, Erik's prices) in «Format and prices»: 8 lessons, about a month at 2 lessons a week —
+  36 000 AMD one-to-one instead of 40 000, 21 600 AMD per person in a group instead of 24 000 (10 % off). New key
+  `prices.package.note` (the month line) in AM / RU / EN.
+- Study plan: one link to the package card under the plan, shown only while there is a package
+  (`learn.plan.package`) — the stage costs stay at single-lesson prices (the upper estimate).
+- `docs/ad.md`: the `Package` line and two package lines in the Armenian and Russian ad text (version 2.2; Erik updates the
+  live list.am ad himself). `docs/posts.md`: the same two lines in AM / RU / EN (wait for Erik's approval).
+
+### Changed
+- Test «prices = the ad» now reads `docs/ad.md` (no hard-coded prices) and checks the package too; new tests: the ad text
+  (AM / RU) and every post (AM / RU / EN) state every price, «instead of» sums included; the plan links to the package only
+  while there is one. Shared `ad` fixture parses `docs/ad.md` (133 tests; a changed price in the ad or a post fails them).
+
+Not deployed: waits for Erik's OK on the texts.
+
 ## [1.9.0] - 2026-12-18
 
 ### Added

@@ -41,6 +41,7 @@
         {% endfor %}
       </div>
       <p class="note">{{ plan.note }}</p>
+      {% set pk = t.prices.package %}{% if pk.count and (pk.amd.individual or pk.amd.group) %}<p class="note"><a href="#package">{{ plan.package }}</a></p>{% endif %}
     </div>
     {% endif %}
     <h3>{{ t.learn.interview.title }}</h3>
@@ -97,6 +98,7 @@
       <article class="card price" data-kind="package" id="package">
         <h3>{{ pk.label }}</h3>
         <p>{{ pk.lessons }} {{ pk.count }}</p>
+        <p>{{ pk.note }}</p>
         {% for kind in ("individual", "group") if pk.amd[kind] %}{% set full = (prices | selectattr("kind", "eq", kind) | first).amd * pk.count %}
         <p><span class="amount">{{ pk.amd[kind] | amd }}&nbsp;{{ t.prices.units.amd }}</span> {{ pk[kind] }}{% if pk.amd[kind] < full %} <span class="was">{{ pk.instead.replace("{n}", full | amd) }}</span>{% endif %}</p>
         {% endfor %}

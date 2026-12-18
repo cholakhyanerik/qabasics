@@ -8,6 +8,8 @@ from app import LANGS
 
 ABOUT = {"hy": "մոտ", "ru": "примерно", "en": "about"}
 MONTHS = {"hy": "մոտ {n} ամիս", "ru": "около {n} месяцев", "en": "about {n} months"}
+PACKAGE_NOTE = {"hy": "Մոտ մեկ ամիս՝ շաբաթական 2 դասով։", "ru": "Около месяца при 2 занятиях в неделю.",
+                "en": "About a month at 2 lessons a week."}
 
 
 def amd(n: int) -> str:
@@ -83,24 +85,7 @@ def test_plan_promises_no_job_or_deadline(app, lang):
         assert word not in note
 
 
-# LND-19 · discount package: numbers in JSON = docs/ad.md, shown only with data
-def ad_package() -> tuple[int, int | None, int | None] | None:
-    """The package line of docs/ad.md, or None while there is no package."""
-    import re
-    from pathlib import Path
-    ad = (Path(__file__).resolve().parent.parent / "docs" / "ad.md").read_text(encoding="utf-8")
-    m = re.search(r"^- \*\*Package:\*\* (\d+) lessons(?: · ([\d ]+) AMD one-to-one)?(?: · ([\d ]+) AMD per person in a group)?$", ad, re.M)
-    num = lambda s: int(s.replace(" ", "")) if s else None  # noqa: E731
-    return (int(m.group(1)), num(m.group(2)), num(m.group(3))) if m else None
-
-
-@pytest.mark.parametrize("lang", LANGS)
-def test_package_equals_the_ad(app, lang):
-    pk = app.extensions["content"][lang]["prices"]["package"]
-    ours = (pk["count"], pk["amd"]["individual"], pk["amd"]["group"])
-    assert ours == (ad_package() or (None, None, None))
-
-
+# LND-19 · discount package: shown only with data (its numbers = docs/ad.md: test_content.test_prices_equal_the_ad)
 @pytest.mark.parametrize("lang", LANGS)
 def test_package_hidden_without_data(render, lang):
     assert 'id="package"' not in render(lang, {"prices.package.count": None})
@@ -108,11 +93,25 @@ def test_package_hidden_without_data(render, lang):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_package_card_shows_prices_and_saving(render, lang):
-    html = render(lang, {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": 20000}})
+    html = render(lang, {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": 21600}})
     card = html[html.index('id="package"'):]
     card = card[:card.index("</article>")]
-    assert "36\u00a0000" in card and "20\u00a0000" in card  # numbers through the amd filter: never wrap
+    assert "36\u00a0000" in card and "21\u00a0600" in card  # numbers through the amd filter: never wrap
     assert "40\u00a0000" in card and "24\u00a0000" in card  # «instead of» = 8 × the single-lesson price
+    assert PACKAGE_NOTE[lang] in card  # 8 lessons ≈ a month at 2 a week
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_plan_points_to_the_package_only_while_there_is_one(render, app, lang):
+    """The plan's costs use single-lesson prices (the upper estimate); with a package it adds one link to the cheaper card."""
+    plan, pk = (app.extensions["content"][lang][k] for k in ("learn", "prices"))
+    hint = plan["plan"]["package"]
+    assert str(pk["package"]["count"]) in hint and pk["package"]["label"] in hint
+    shown = render(lang, {"learn.plan.count.manual": 16, "prices.package.count": 8,
+                          "prices.package.amd": {"individual": 36000, "group": 21600}})
+    assert f'<a href="#package">{hint}</a>' in shown.replace("&#34;", '"').replace("&#39;", "'")
+    hidden = render(lang, {"learn.plan.count.manual": 16, "prices.package.count": None})
+    assert 'href="#package"' not in hidden
 
 
 def test_package_without_group_price(render):

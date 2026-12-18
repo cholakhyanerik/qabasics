@@ -26,10 +26,43 @@ def test_languages_have_the_same_keys(app):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_prices_equal_the_ad(app, lang):
+def test_prices_equal_the_ad(app, ad, lang):
+    """Lesson prices and the discount package on the page = the lines of docs/ad.md (the live list.am ad)."""
     with app.app_context():
         prices = {p.kind: (p.minutes, p.amd) for p in db.session.scalars(db.select(Price).filter_by(lang=lang))}
-    assert prices == {"individual": (60, 5000), "group": (60, 3000)}
+    assert prices == {"individual": ad["individual"], "group": ad["group"]}
+    pk = app.extensions["content"][lang]["prices"]["package"]
+    assert (pk["count"], pk["amd"]["individual"], pk["amd"]["group"]) == (ad["package"] or (None, None, None))
+
+
+def ad_numbers(ad: dict) -> set[str]:
+    """Every price the ad states, as written in texts («5 000»), plus the «instead of» sums of the package."""
+    fmt = lambda n: f"{n:,}".replace(",", " ")  # noqa: E731
+    numbers = {fmt(ad["individual"][1]), fmt(ad["group"][1])}
+    if ad["package"]:
+        count, one, group = ad["package"]
+        numbers |= {fmt(x) for x in (one, group) if x}
+        numbers |= {fmt(count * ad[kind][1]) for kind, x in (("individual", one), ("group", group)) if x}
+    return numbers
+
+
+@pytest.mark.parametrize("lang", ("hy", "ru"))
+def test_ad_text_states_every_price(ad, lang):
+    """The ad text Erik copies to list.am (Armenian and Russian parts) says the same prices as the lines above it."""
+    for number in ad_numbers(ad):
+        assert number in ad["text"][lang], f"{number} missing in the {lang} ad text"
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_posts_state_every_price(ad, lang):
+    """docs/posts.md: each language's post repeats every price of the ad (non-breaking spaces allowed)."""
+    from pathlib import Path
+    posts = (Path(__file__).resolve().parent.parent / "docs" / "posts.md").read_text(encoding="utf-8").replace("\u00a0", " ")
+    heading = {"hy": "## Armenian", "ru": "## Russian", "en": "## English"}[lang]
+    section = posts[posts.index(heading):]
+    section = section[:section.index("\n```\n", section.index("```") + 3)]
+    for number in ad_numbers(ad):
+        assert number in section, f"{number} missing in the {lang} post"
 
 
 @pytest.mark.parametrize("lang", LANGS)

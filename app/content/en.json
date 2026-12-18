@@ -60,6 +60,7 @@
       "individual": "One-to-one:",
       "group": "In a group:",
       "note": "This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.",
+      "package": "The 8-lesson package costs less — see “Discount package”.",
       "per_month": 8,
       "count": {
         "manual": 16,
@@ -130,13 +131,14 @@
     "package": {
       "label": "Discount package",
       "lessons": "Lessons in the package:",
+      "note": "About a month at 2 lessons a week.",
       "individual": "one-to-one, for the whole package",
       "group": "in a group, per person for the whole package",
       "instead": "instead of {n} AMD",
-      "count": null,
+      "count": 8,
       "amd": {
-        "individual": null,
-        "group": null
+        "individual": 36000,
+        "group": 21600
       }
     },
     "notes": [

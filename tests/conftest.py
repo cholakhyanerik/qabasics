@@ -52,3 +52,19 @@ def render(app):
         with app.test_request_context(f"/{lang}/"):
             return render_landing(lang, t, **data)
     return _render
+
+
+@pytest.fixture(scope="session")
+def ad() -> dict:
+    """docs/ad.md, the live list.am ad: prices from its header lines, and the ad text in Armenian and Russian.
+    {"individual": (60, 5000), "group": (60, 3000), "package": (8, 36000, 21600) or None, "text": {"hy": …, "ru": …}}"""
+    import re
+    text = (ROOT / "docs" / "ad.md").read_text(encoding="utf-8")
+    num = lambda s: int(s.replace(" ", "")) if s else None  # noqa: E731
+    one = re.search(r"^- \*\*Individual lesson:\*\* (\d+) min, ([\d ]+) AMD · \*\*Group \(2–4 people\):\*\* (\d+) min, "
+                    r"([\d ]+) AMD per person$", text, re.M)
+    pk = re.search(r"^- \*\*Package:\*\* (\d+) lessons(?: · ([\d ]+) AMD one-to-one)?(?: · ([\d ]+) AMD per person in a group)?$",
+                   text, re.M)
+    hy, ru = text[text.index("```\n") + 4:text.rindex("\n```")].split("\n---\n")
+    return {"individual": (int(one[1]), num(one[2])), "group": (int(one[3]), num(one[4])),
+            "package": (int(pk[1]), num(pk[2]), num(pk[3])) if pk else None, "text": {"hy": hy, "ru": ru}}

@@ -41,6 +41,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
     "Lessons: about 16 · Duration: about 2 months · One-to-one: about 80 000 AMD · In a group: about 48 000 AMD per person";
     "Lessons: about 24 · Duration: about 3 months · One-to-one: about 120 000 AMD · In a group: about 72 000 AMD per person"
   - `learn.plan.note`: This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.
+  - `learn.plan.package` (only while there is a package; a link to its card): The 8-lesson package costs less — see “Discount package”.
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
 
@@ -63,6 +64,9 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Format and prices
 - `prices.individual`: One-to-one lesson — 60 minutes, 5 000 AMD
 - `prices.group`: Group lesson (2–4 people) — 60 minutes, 3 000 AMD per person
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; **new, waits for Erik's approval**):
+  "Discount package · Lessons in the package: 8 · About a month at 2 lessons a week. · 36 000 AMD one-to-one, for the whole
+  package (instead of 40 000 AMD) · 21 600 AMD in a group, per person for the whole package (instead of 24 000 AMD)"
 - `prices.free`: The first 30 minutes are free — to get to know each other
 - `prices.format`: Online
 - `prices.language`: Language: Armenian or Russian (lessons are not in English)

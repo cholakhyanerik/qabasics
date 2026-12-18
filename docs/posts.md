@@ -1,7 +1,8 @@
 # Posts about the site — for Erik's own social pages (LND-16)
 
 The list.am ad may not link to the site (Posting Rules), so people find it through search and these posts.
-Status: **approved by Erik 2026-12-18**; he posts them himself once `qabasics.com` is live. Wording reuses the approved page texts
+Status: **approved by Erik 2026-12-18**; he posts them himself once `qabasics.com` is live. **New 2026-12-18, waiting for
+Erik's approval:** the package lines (LND-19). Wording reuses the approved page texts
 (`docs/content.<lang>.md`); facts only from `docs/facts.md`, topics and prices only from `docs/ad.md` — change them together.
 
 ## How to post
@@ -40,6 +41,8 @@ IT-ում փորձ պետք չէ։ Սկսում ենք զրոյից և բացա�
 
 Անհատական դաս՝ 60 րոպե, 5 000 դրամ։
 Խմբային դաս (2–4 հոգի)՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար։
+8 անհատական դասի փաթեթ՝ 36 000 դրամ (40 000-ի փոխարեն)։
+8 խմբային դասի փաթեթ՝ 21 600 դրամ մեկ հոգու համար (24 000-ի փոխարեն)։
 Առաջին 30 րոպեն՝ անվճար, ծանոթության համար։
 Լեզուն՝ հայերեն կամ ռուսերեն։
 
@@ -69,6 +72,8 @@ IT-ում փորձ պետք չէ։ Սկսում ենք զրոյից և բացա�
 
 Индивидуальное занятие — 60 минут, 5 000 драм.
 Групповое занятие (2–4 человека) — 60 минут, 3 000 драм с человека.
+Пакет из 8 индивидуальных занятий — 36 000 драм (вместо 40 000).
+Пакет из 8 групповых занятий — 21 600 драм с человека (вместо 24 000).
 Первые 30 минут бесплатно, для знакомства.
 Язык — армянский или русский.
 
@@ -98,6 +103,8 @@ I'm a QA engineer with more than 5 years in testing.
 
 One-to-one lesson — 60 minutes, 5 000 AMD.
 Group lesson (2–4 people) — 60 minutes, 3 000 AMD per person.
+Package of 8 one-to-one lessons — 36 000 AMD (instead of 40 000).
+Package of 8 group lessons — 21 600 AMD per person (instead of 24 000).
 The first 30 minutes are free — to get to know each other.
 Lessons are in Armenian or Russian (not in English).
 

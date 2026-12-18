@@ -2,14 +2,15 @@
 
 Live ad on list.am (category «Մասնագիտական վերապատրաստում › Ծրագրավորում»), active until 2027-04-17.
 Title on list.am: `QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI`.
-The text below is the cleaned version 2.1 (the live text is the same in meaning; list.am's autocorrect changed punctuation).
+The text below is version 2.2 (2026-12-18: package, LND-19) — **Erik updates the live ad himself**;
+until then list.am shows version 2.1 (the same text without it). list.am's autocorrect may change punctuation.
 Change topics or prices here and in the ad together.
 
 - **Individual lesson:** 60 min, 5 000 AMD · **Group (2–4 people):** 60 min, 3 000 AMD per person
 - **First 30 minutes free** (getting to know each other) · **Online** · **Language:** Armenian or Russian
-- Discount package (LND-19): not offered yet. When Erik sets it, add one line here in exactly this form and the same numbers
-  to `prices.package` in the three JSON files (a test compares them): `- **Package:** 8 lessons · 36 000 AMD one-to-one ·
-  20 000 AMD per person in a group` (example numbers). Then update the list.am ad (Erik) and `docs/posts.md`.
+- **Package:** 8 lessons · 36 000 AMD one-to-one · 21 600 AMD per person in a group
+  (instead of 40 000 / 24 000; about a month at 2 lessons a week — Erik, 2026-12-18, LND-19). Same numbers in
+  `prices.package` of the three JSON files and in `docs/posts.md` (tests compare them).
 
 ```
 Կսովորեցնեմ թեստավորել կայքեր և վեբ հավելվածներ՝ զրոյից, օնլայն՝ նախ ձեռքով (manual) թեստավորում, հետո՝ ավտոմատացում և AI։
@@ -38,6 +39,8 @@ Manual թեստավորում՝ զրոյից
 
 Անհատական դաս՝ 60 րոպե, 5 000 դրամ։
 Խմբային դաս՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար։
+8 անհատական դասի փաթեթ՝ 36 000 դրամ (40 000-ի փոխարեն)։
+8 խմբային դասի փաթեթ՝ 21 600 դրամ մեկ հոգու համար (24 000-ի փոխարեն)։
 Առաջին 30 րոպեն՝ անվճար, ծանոթության համար։
 Լեզուն՝ հայերեն կամ ռուսերեն։
 
@@ -69,6 +72,8 @@ Manual թեստավորում՝ զրոյից
 
 Индивидуальное занятие — 60 минут, 5 000 драм.
 Групповое занятие — 60 минут, 3 000 драм с человека.
+Пакет из 8 индивидуальных занятий — 36 000 драм (вместо 40 000).
+Пакет из 8 групповых занятий — 21 600 драм с человека (вместо 24 000).
 Первые 30 минут бесплатно, для знакомства.
 Язык — армянский или русский.
 ```

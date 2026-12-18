@@ -14,6 +14,13 @@ Done in code 2026-12-18 (v1.9.0, not deployed): Erik's plan — pace 2 lessons a
 testing (with SQL basics, LND-23) about 16 lessons ≈ 2 months; automation + AI about 24 lessons ≈ 3 months; cost =
 lessons × the ad's prices, worded "about". Left: Erik approves the texts → deploy → live check (hy / ru / en) → delete the card.
 
+### LND-19 · Discounted package in «Format and prices»
+`Feature · P2 · Claude → Erik · deploy after Erik's OK · prices`
+Done in code 2026-12-18 (v1.10.0, not deployed): 8 lessons (about a month at 2 a week) — 36 000 AMD one-to-one (instead of
+40 000), 21 600 AMD per person in a group (instead of 24 000); line in `docs/ad.md` (ad text 2.2, AM / RU) and `docs/posts.md`,
+tests compare JSON = ad = posts. Left: Erik approves the texts → deploy → live check → **Erik updates the list.am ad
+himself** (text from `docs/ad.md`) → delete the card.
+
 ## To do
 
 ### LND-16 · Traffic channels without a link in the ad — search and posts
@@ -41,13 +48,6 @@ Done when:
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
 ## Waiting
-
-### LND-19 · Discounted package in «Format and prices»
-`Feature · P2 · Erik → Claude · — · prices`
-Done when: a separate price card (lessons in the package, one-to-one price, group price per person) with numbers in JSON and
-the `amd` filter; shown only with data; the package is in `docs/ad.md` and a test checks JSON = ad; `docs/posts.md` updated
-with it; Erik reminded to update the list.am ad himself.
-Skeleton done 2026-12-18 (v1.2.0, hidden). Waiting for Erik: lessons in the package, one-to-one price, group price per person → Claude adds the line to `docs/ad.md`, the numbers to the three JSON files and the package to `docs/posts.md`; Erik updates the list.am ad himself.
 
 ### LND-20 · «What you will have at the end» — final portfolio project
 `Feature · P3 · Erik → Claude · — · content`
