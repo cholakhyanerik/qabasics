@@ -1,11 +1,11 @@
 # Cloudflare Pages response headers (generated from app/templates/_headers.txt by build.py; rules: .claude/rules/deploy.md).
 # connect-src 'self' stays: tools such as Lighthouse fetch /robots.txt from the page (blocked by default-src 'none').
 # Values of a header matched by several rules are joined with commas → narrower rules detach first (`! Name`).
-# no-transform (HTML = Pages' default revalidate + no-transform): the qabasics.com zone must not inject scripts into pages
-# (Cloudflare Web Analytics beacon from a third-party host, blocked by the CSP → console error, Best Practices 92).
+# The only third-party script: Cloudflare Web Analytics (Erik, 2026-12-18), injected by the qabasics.com zone as
+# https://static.cloudflareinsights.com/beacon.min.js/v<hash> → the source ends with "/" (CSP: a path without "/" must match
+# exactly and would block it). Its data goes to our own /cdn-cgi/rum → connect-src 'self' is enough.
 /*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

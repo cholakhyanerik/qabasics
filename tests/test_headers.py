@@ -38,24 +38,44 @@ def test_no_conflicting_cache_control(built: Path):
     """Pages joins a header set by several matching rules → every narrower rule that sets Cache-Control detaches it first."""
     r = rules((built / "_headers").read_text(encoding="utf-8"))
     for pattern, lines in r.items():
-        if pattern != "/*" and any(h.startswith("Cache-Control:") for h in lines):
+        if any(h.startswith("Cache-Control:") for h in lines):
             assert lines[0] == "! Cache-Control", pattern
     assert r["/static/fonts/*"][0] == "! Cache-Control"
 
 
-def test_pages_say_no_transform(built: Path):
-    """HTML keeps Pages' revalidate default + no-transform: the qabasics.com zone then injects no Web Analytics beacon
-    (a third-party script the CSP blocks → console error, Lighthouse Best Practices 92); static files keep their own cache."""
-    r = rules((built / "_headers").read_text(encoding="utf-8"))
-    assert [h for h in r["/*"] if h.startswith("Cache-Control:")] == ["Cache-Control: public, max-age=0, must-revalidate, no-transform"]
-    assert r["/static/*"][:2] == ["! Cache-Control", "Cache-Control: public, max-age=86400"]
+def test_html_keeps_pages_default_cache_and_compression(built: Path):
+    """No `no-transform` anywhere (1.7.2 → 1.8.0): it switched off edge compression of HTML (13 KB instead of 4 KB);
+    HTML keeps Pages' default Cache-Control (revalidate)."""
+    text = (built / "_headers").read_text(encoding="utf-8")
+    assert "no-transform" not in text
+    assert not any(h.startswith("Cache-Control") for h in rules(text)["/*"])
+
+
+# The only third-party script (Erik, 2026-12-18): Cloudflare Web Analytics, injected by the qabasics.com zone as
+# …/beacon.min.js/v<hash>. The trailing "/" allows that one path only (a path without "/" must match exactly → blocked).
+BEACON = "https://static.cloudflareinsights.com/beacon.min.js/"
+
+
+def csp(built: Path) -> dict[str, list[str]]:
+    """CSP of every page: directive → its sources."""
+    line = next(h for h in rules((built / "_headers").read_text(encoding="utf-8"))["/*"] if h.startswith("Content-Security-Policy:"))
+    return {name: sources for name, *sources in (part.split() for part in line.split(":", 1)[1].split(";"))}
+
+
+def test_csp_allows_exactly_one_external_source_the_analytics_beacon(built: Path):
+    d = csp(built)
+    external = [(name, src) for name, sources in d.items() for src in sources if src not in ("'self'", "'none'")]
+    assert external == [("script-src", BEACON)]  # no other host, scheme, wildcard, 'unsafe-*', hash or nonce
+    assert d["default-src"] == ["'none'"] and d["script-src"] == ["'self'", BEACON]
+    assert d["connect-src"] == ["'self'"]  # beacon data goes to our own /cdn-cgi/rum (proxied zone)
 
 
 def test_html_has_no_inline_script_or_style(built: Path):
-    """The CSP allows only files from the site itself."""
+    """Our pages load only their own files; the beacon is added by the Cloudflare zone, never by our HTML."""
     for page in built.rglob("*.html"):
         html = page.read_text(encoding="utf-8")
         assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), page
+        assert all(src.startswith("/static/") for src in re.findall(r'<script[^>]*\bsrc="([^"]+)"', html)), page
         assert "<style" not in html and " style=" not in html and " on" + "click=" not in html, page
 
 

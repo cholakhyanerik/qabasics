@@ -2,6 +2,25 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.8.0] - 2026-12-18
+
+### Added
+- **Cloudflare Web Analytics on** (Erik's decision, LND-26): to see how many people come from posts and articles (LND-16);
+  Search Console shows only Google. The only third-party script on the site. Checked first in Cloudflare's docs: no
+  cookies, localStorage, sessionStorage or IndexedDB, IP discarded, no personal data, no fingerprinting. The
+  `qabasics.com` zone injects the beacon (our HTML still loads only `/static/*` — tested); its data goes to our own
+  `/cdn-cgi/rum`, so `connect-src` stays `'self'`.
+
+### Changed
+- CSP `script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/` — the beacon's path only, not the host.
+  The trailing `/` is required: the zone loads `…/beacon.min.js/v<hash>`, and a CSP path without `/` must match exactly
+  (headless Chrome: exact path → blocked, with `/` → loaded). Still no `'unsafe-*'`, no inline script.
+- `no-transform` removed (from 1.7.2): HTML is compressed at the edge again and Cloudflare's email obfuscation is back.
+- Rules: CLAUDE.md rule 3, `site.md`, `deploy.md` — no third-party scripts except Cloudflare Web Analytics.
+- Tests: the CSP has exactly one external source (the beacon path) and nothing else external; no `no-transform`;
+  every rule that sets `Cache-Control` detaches it first; page scripts are local only (119 tests).
+- LND-16: indexing of the 6 article URLs requested by Erik (2026-12-18); check in a few days. LND-26 closed.
+
 ## [1.7.2] - 2026-12-18
 
 ### Fixed

@@ -20,6 +20,11 @@ paths:
   `index.html`, which Pages answers with a 308); a register generator yields the three languages. Language pick on `/` is
   `static/pick-lang.js` (a file, not inline: CSP stays `script-src 'self'` without hashes).
 - Front end: plain HTML, CSS, vanilla JS (ES modules, no bundler); **no Angular / React / Vue / jQuery / CSS frameworks**.
+- **Third-party scripts: none, except Cloudflare Web Analytics** (Erik, 2026-12-18 — to see how many people come from posts
+  and articles; Search Console shows only Google). Cookieless and no personal data (no cookies / localStorage /
+  sessionStorage / IndexedDB, IP discarded — Cloudflare docs: web-analytics/about, speed/observatory/rum-beacon). The zone
+  injects it (our HTML loads only `/static/*` — tested); the CSP allows only its path
+  `https://static.cloudflareinsights.com/beacon.min.js/` (tested). Any other third-party script, iframe or embed: no.
 - If a dynamic feature is ever needed (e.g. a sign-up form), store no student data without a privacy note; decide with Erik
   first (Cloudflare Pages Function or Worker), never a self-run server.
 
@@ -67,7 +72,8 @@ paths:
   from `docs/facts.md`; texts follow `writing.md` and end with the sign-up call to action.
 
 ## Speed and accessibility (rule 3)
-- Target: Lighthouse ≥ 95 in all four categories on mobile. No front-end framework; JS only where it helps (language pick).
+- Target: Lighthouse ≥ 95 in all four categories on mobile, measured on `qabasics.com` (the zone adds the beacon). No
+  front-end framework; JS only where it helps (language pick, theme).
 - Images: WebP/AVIF with width/height set. Sharing previews `app/static/og/og-<lang>.png` (1200×630, PNG because link
   scrapers read it everywhere) are made by `uv run scripts/og.py` from `meta.og` in the JSON, in the look of
   `docs/assets/og-source.png` (4:3, so not cropped); re-run after changing `meta.og` or the palette.

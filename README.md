@@ -5,11 +5,11 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 ## Status
 - Version: see `VERSION` (history in CHANGELOG). Page texts: `docs/content.<lang>.md`.
 - Repo: https://github.com/cholakhyanerik/qabasics (public).
-- **Live:** https://qabasics.com/ (AM · RU · EN) — live since 1.0; now 1.7.2 with two articles per language (`/<lang>/articles/<slug>/`). `www` and `qabasics.pages.dev` copies stay out of search. Next: `Tasks.md`.
+- **Live:** https://qabasics.com/ (AM · RU · EN) — live since 1.0; now 1.8.0 with two articles per language and cookieless Cloudflare Web Analytics (`/<lang>/articles/<slug>/`). `www` and `qabasics.pages.dev` copies stay out of search. Next: `Tasks.md`.
 
 ## Stack
 - Python 3.15.3 managed with **uv** · Flask 3.1 · Jinja2 3.1 · Flask-SQLAlchemy 3.1 (SQLAlchemy 2.1) · Frozen-Flask 1.0 · pytest 9.
-- Front end: plain HTML, CSS, vanilla JavaScript — no Angular / React / Vue.
+- Front end: plain HTML, CSS, vanilla JavaScript — no Angular / React / Vue. Only third-party script: the Cloudflare Web Analytics beacon.
 - The Flask app is frozen to static HTML and hosted on Cloudflare Pages.
 
 ## Structure

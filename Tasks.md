@@ -20,9 +20,14 @@ Done when:
       "Couldn't fetch" with an empty "Last read" right after submitting = not read yet → recheck in 1–3 days for Success,
       **9 pages** (3 landing + 6 articles since the deploy of 2026-12-18).
 - [x] Indexing requested for `https://qabasics.com/hy/`, `/ru/`, `/en/` (Erik, 2026-12-18) → check in a few days: Pages report / `site:qabasics.com`.
-- [ ] Indexing for the 6 article URLs (live since 2026-12-18, v1.7.2; Erik: URL Inspection → paste the URL → Request indexing):
-      `https://qabasics.com/hy/articles/how-to-become-a-tester/`, `/ru/…`, `/en/…` and
-      `https://qabasics.com/hy/articles/junior-qa-interview-questions/`, `/ru/…`, `/en/…` → check in a few days like the home pages.
+- [x] Indexing requested for the 6 article URLs (Erik, 2026-12-18, Search Console → URL Inspection → Request indexing):
+      `https://qabasics.com/hy/articles/how-to-become-a-tester/`, `https://qabasics.com/ru/articles/how-to-become-a-tester/`,
+      `https://qabasics.com/en/articles/how-to-become-a-tester/`, `https://qabasics.com/hy/articles/junior-qa-interview-questions/`,
+      `https://qabasics.com/ru/articles/junior-qa-interview-questions/`, `https://qabasics.com/en/articles/junior-qa-interview-questions/`.
+- [ ] In a few days (from ~2026-12-21): Search Console → Indexing → Pages report, or a Google search `site:qabasics.com` —
+      all 6 articles (and the 3 home pages) are indexed; any «Discovered / Crawled – currently not indexed» → note it here.
+- [ ] After the posts go out: Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer host and path
+      show how many people come from posts and from the articles.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
@@ -72,19 +77,6 @@ from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No �
 Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
 hidden. Never invented reviews: only real ones, with the student's consent to publish.
 Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
-
-### LND-26 · Visitor analytics: on or off
-`Decision · P3 · Erik → Claude · — · traffic (LND-16), speed`
-Why: the `qabasics.com` zone has Cloudflare Web Analytics (automatic setup) on; its beacon is a third-party script that the
-CSP blocks, so it collected nothing and logged a console error. v1.7.2 stops all HTML rewriting with `no-transform`, which
-also turns off edge compression of HTML (+7–9 KB per page; Lighthouse still 100) and email obfuscation. Search Console
-already shows search traffic without any script. Waiting for Erik: analytics yes / no.
-Done when:
-- No → Erik: Cloudflare → Web Analytics → `qabasics.com` → Manage site → **Disable** → Claude removes `no-transform`
-  (compression back), checks with a Chrome user agent that no beacon is injected, Lighthouse 100 on `qabasics.com`.
-- Yes → Claude allows `https://static.cloudflareinsights.com` (script-src) and `https://cloudflareinsights.com`
-  (connect-src) in the CSP, removes `no-transform`, notes the one exception to «no third-party script» in `site.md`,
-  checks the console and Lighthouse on `qabasics.com`.
 
 ## Backlog
 

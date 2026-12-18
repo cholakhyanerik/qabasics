@@ -21,7 +21,9 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
    dependency's reason is a comment in `pyproject.toml`. Why: stay current without surprises.
 3. **Optimised code.** Only the chosen stack: Flask, Jinja, Flask-SQLAlchemy (+ Frozen-Flask to build, pytest to test);
    front end in plain HTML, CSS and vanilla JS (no Angular / React / Vue, no CSS framework, no jQuery). A new package needs
-   a reason. Small pages: few requests, self-hosted subset fonts. Why: fast on a phone in Yerevan.
+   a reason. Small pages: few requests, self-hosted subset fonts. **No third-party scripts — one exception: the Cloudflare
+   Web Analytics beacon** (cookieless; Erik, 2026-12-18: see visitors from posts and articles), allowed in the CSP by its path
+   only. Why: fast on a phone in Yerevan.
 4. **New code must not break old code.** After every change: `uv run pytest`, `uv run build.py`,
    `uv run scripts/checks.py all`, and open the page in the three languages. Why: the link is in a live ad.
 5. **`Tasks.md` is the board.** Jira-style cards (`LND-<n>`), as small as possible (≤ one session). Every session: update,

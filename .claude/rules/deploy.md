@@ -28,21 +28,22 @@ paths:
   Use secure DNS → Cloudflare, then `chrome://net-internals/#dns` → Clear host cache (or wait / restart the router).
 - **Headers:** template `app/templates/_headers.txt` → route `/_headers` → frozen to `site/_headers` (also `robots.txt`,
   `sitemap.xml` from `SITE_URL`). `/*`: CSP `default-src 'none'` + `'self'` for scripts, styles, fonts, images (no inline
-  script, style or handler — tested), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS.
-  Cache: HTML = `/*` `public, max-age=0, must-revalidate, no-transform` (Pages' default + `no-transform`, see trap below),
-  every `/static/*` rule detaches it first (tested); CSS / JS linked as `file?v=<content hash>` (`bust_cache` in `app/__init__.py`)
+  script, style or handler — tested) + the one external source `https://static.cloudflareinsights.com/beacon.min.js/`
+  (Web Analytics, see below), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS.
+  Cache: HTML = Pages' default (`public, max-age=0, must-revalidate`, compressed at the edge) — never `no-transform`
+  (tested); every rule that sets `Cache-Control` detaches it first (tested); CSS / JS linked as `file?v=<content hash>` (`bust_cache` in `app/__init__.py`)
   → 1 year immutable; fonts 1 year immutable (rename a font file when it changes; no `?v` — the preload URL must equal
   the CSS one); other static 1 day. Trap (2026-12-18): fixed names + 1 h cache let Chrome pair new HTML with an old
   `style.css` → the theme button broke. ⚠ Pages **joins** a header set by several matching rules with commas → a narrower
   rule detaches first (`! Cache-Control`), and it must come after the broader rule. Once `SITE_URL` is the own domain, the
   template adds `X-Robots-Tag: noindex` for `qabasics.pages.dev` (no duplicate in search).
-- **Trap (2026-12-18): the zone rewrites HTML.** On `qabasics.com` (not on `pages.dev`) Cloudflare injects the Web Analytics
-  beacon (`static.cloudflareinsights.com`, automatic setup) and email obfuscation (`/cdn-cgi/…email-decode.min.js`) — only
-  for browser user agents, so plain `curl` does not show it (send a Chrome `User-Agent` + `Accept: text/html`). The CSP
-  blocked the beacon → console error, Best Practices 92. `no-transform` on pages stops every rewrite, but also edge
-  compression (HTML 13 KB instead of 4 KB; Lighthouse still 100) and email obfuscation; 404s at unknown paths still get the
-  beacon. Clean fix = turn off Web Analytics for the site (or allow it in the CSP) → LND-26. Always run Lighthouse on
-  `qabasics.com`, not only on `pages.dev`.
+- **Web Analytics (Erik, 2026-12-18 — the only third-party script).** The `qabasics.com` zone (not `pages.dev`) injects the
+  beacon (automatic setup) and email obfuscation (`/cdn-cgi/…email-decode.min.js`, same origin) into every HTML page,
+  404 included — only for browser user agents: plain `curl` shows neither (send a Chrome `User-Agent` + `Accept: text/html`).
+  The beacon URL is `…/beacon.min.js/v<hash>` → the CSP source must end with `/` (a path without `/` matches exactly and
+  blocks it — tested in headless Chrome). Data: `POST /cdn-cgi/rum` on our domain → `connect-src 'self'` is enough.
+  History: 1.7.2 hid the beacon with `no-transform` (lost compression); 1.8.0 allows it instead. Stats: dashboard →
+  Analytics & Logs → Web Analytics → `qabasics.com`. Always run Lighthouse and the console check on `qabasics.com`.
 - **404:** `site/404.html` (route `/404.html`, three languages, `noindex`) — without it Pages serves the home page with 200
   for any unknown URL (soft 404). `connect-src 'self'` stays in the CSP: Lighthouse reads `/robots.txt` from the page.
 - **Before every deploy:** `uv run pytest` and `uv run scripts/checks.py all` green; the three languages opened locally
