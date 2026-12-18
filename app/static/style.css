@@ -37,6 +37,23 @@
   --radius: 12px;
   --measure: 70ch;
   --wide: 68rem;
+  color-scheme: light;
+}
+
+/* Dark theme: same design, dark background (contrast ≥ 6.9:1 for every text/background pair).
+   theme.js sets data-theme before the first paint: the visitor's choice, otherwise the system setting. */
+:root[data-theme="dark"] {
+  --accent: #5ccaa2;
+  --accent-dark: #8fdcc0;
+  --accent-bg: #10231c;
+  --ink: #f1f4f6;
+  --text: #d2d9de;
+  --muted: #9ba7b1;
+  --rule: #2a343b;
+  --bg: #0d1114;
+  --on-accent: #08160f;
+  --card: #161d22;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -93,6 +110,17 @@ main > section + section { border-top: 1px solid var(--rule); }
 }
 .langs a:hover { color: var(--accent-dark); background: var(--accent-bg); }
 .langs a[aria-current="page"] { color: var(--accent-dark); background: var(--accent-bg); }
+
+/* Theme toggle (shown by theme.js; without JS the page follows the light theme) */
+.header-tools { display: flex; align-items: center; gap: .25rem; }
+.theme {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer;
+}
+.theme:hover, .theme[aria-pressed="true"] { color: var(--accent-dark); background: var(--accent-bg); }
+.theme svg { width: 22px; height: 22px; }
+.theme .sun, [data-theme="dark"] .theme .moon { display: none; }
+[data-theme="dark"] .theme .sun { display: block; }
 
 /* Hero */
 .hero { padding-block: calc(var(--space) * 3) calc(var(--space) * 2.5); }

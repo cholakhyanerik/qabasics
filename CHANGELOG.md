@@ -2,6 +2,17 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.15.0] - 2026-12-18
+
+### Added
+- **Light and dark theme** (Erik's request): dark palette in the same design (near-black background, lighter green accent;
+  every text/background pair ≥ 6.9:1), toggle button with moon / sun icon in the header (44 px, `aria-pressed`,
+  label in AM / RU / EN), choice kept in `localStorage`, otherwise the system setting (live on system change).
+  `static/theme.js` runs in `<head>` before the first paint, so there is no flash of the wrong theme; without JS the
+  page stays light and the button is hidden. Two `theme-color` metas (light / dark).
+- Tests: toggle markup per language, `theme.js` loaded before paint, the dark palette covers every colour (39 tests).
+  Lighthouse mobile still 100 × 4; deployed to https://qabasics.pages.dev/.
+
 ## [0.14.0] - 2026-12-18
 
 ### Added

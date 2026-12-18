@@ -9,7 +9,9 @@
   {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ config.SITE_URL }}/">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-  <meta name="theme-color" content="#0f6e52">
+  <meta name="theme-color" content="#0f6e52" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1114" media="(prefers-color-scheme: dark)">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
   {% set og = content[lang].meta.og %}{% set page_url = config.SITE_URL ~ (self.og_path() | trim) %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="qabasics">

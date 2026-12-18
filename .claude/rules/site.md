@@ -31,6 +31,10 @@ paths:
 - Colours: one **green accent** for links, buttons and highlights; dark text on white; light grey cards. Colours and spacing
   as CSS custom properties in one place (`app/static/style.css` `:root`), never literals elsewhere. Exceptions that cannot
   read CSS variables: `theme-color` in `base.html`, `favicon.svg`, `scripts/og.py` — keep them equal to `--accent` (tested).
+- **Light and dark theme** (Erik, 2026-12-18): dark values in one `:root[data-theme="dark"]` block (every colour variable
+  of `:root` must have one — tested; contrast ≥ 4.5:1, now ≥ 6.9:1). `static/theme.js` is a classic blocking script in
+  `<head>` (no flash): the visitor's choice (localStorage) or the system setting; the toggle button is `hidden` until JS
+  runs, `aria-pressed` = dark. Two `theme-color` metas (light / dark media).
 - Calm, readable layout: one column on phones, max ~70 characters per line, big tap targets (≥ 44 px).
 - Improve UI/UX inside this design; never restyle.
 

@@ -45,3 +45,25 @@ def test_not_found_page(client):
     assert 'content="noindex"' in html
     for lang in LANGS:
         assert f'href="/{lang}/"' in html
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_theme_toggle(client, lang):
+    """Light / dark: the toggle is a real button with a label, hidden until theme.js runs; theme.js loads before paint."""
+    html = client.get(f"/{lang}/").get_data(as_text=True)
+    assert '<button class="theme" type="button" aria-pressed="false" aria-label="' in html and " hidden>" in html
+    head = html[:html.index("</head>")]
+    assert '<script src="/static/theme.js"></script>' in head  # classic, blocking: no flash of the wrong theme
+    assert head.count('name="theme-color"') == 2
+
+
+def test_dark_palette_is_complete():
+    """Every colour variable of the light theme has a dark value."""
+    import re
+    from pathlib import Path
+    css = (Path(__file__).resolve().parent.parent / "app/static/style.css").read_text(encoding="utf-8")
+    light = css[css.index(":root {"):css.index("}", css.index(":root {"))]
+    dark = css[css.index(':root[data-theme="dark"]'):]
+    dark = dark[:dark.index("}")]
+    colours = {m for m in re.findall(r"(--[\w-]+):\s*#", light)}
+    assert colours == {m for m in re.findall(r"(--[\w-]+):\s*#", dark)}
