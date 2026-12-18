@@ -136,7 +136,14 @@
       "The first 30 minutes are free — to get to know each other",
       "Online",
       "Language: Armenian or Russian (lessons are not in English)"
-    ]
+    ],
+    "schedule": {
+      "when_label": "When:",
+      "when": "",
+      "pay_label": "Payment:",
+      "pay": "",
+      "faq_q": "When are the lessons and how do I pay?"
+    }
   },
   "faq": {
     "title": "Frequently asked questions",

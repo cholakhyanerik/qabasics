@@ -23,11 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-22 · Schedule and payment
-`Feature · P2 · Claude → Erik · — · prices`
-Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
-both shown only when the data is there; tests for both states.
-
 ### LND-23 · SQL basics in the programme
 `Decision · P3 · Erik · — · content`
 Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
@@ -45,6 +40,12 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-22 · Schedule and payment
+`Feature · P2 · Erik → Claude · — · prices`
+Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
+both shown only when the data is there; tests for both states.
+Skeleton done 2026-12-18 (v1.5.0, hidden). Waiting for Erik: when the lessons run and how students pay → Claude writes `prices.schedule.when` / `.pay` in three languages (translator) and deploys.
 
 ### LND-21 · Video example «writing an autotest with AI» — link button
 `Feature · P3 · Erik → Claude · — · content`

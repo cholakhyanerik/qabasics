@@ -123,3 +123,26 @@ def test_video_is_a_link_button_only(render, lang):
 def test_video_link_must_be_https(render):
     assert 'id="video"' not in render("ru", {"about.video.url": "http://example.org/video"})
     assert 'id="video"' not in render("ru", {"about.video.url": "javascript:alert(1)"})
+
+
+# LND-22 · schedule and payment: a short block next to the prices + one FAQ question, from the same data
+@pytest.mark.parametrize("lang", LANGS)
+def test_schedule_hidden_without_data(render, lang):
+    html = render(lang, {"prices.schedule.when": "", "prices.schedule.pay": ""})
+    assert 'id="schedule"' not in html and 'id="faq-schedule"' not in html
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_schedule_block_and_faq_question(render, lang):
+    html = render(lang, {"prices.schedule.when": "WHEN-X", "prices.schedule.pay": "PAY-Y"})
+    prices = html[html.index('id="prices"'):html.index('id="faq"')]
+    faq = html[html.index('id="faq"'):html.index('id="contact"')]
+    for part in (prices, faq):
+        assert "WHEN-X" in part and "PAY-Y" in part
+    assert 'id="schedule"' in prices and 'id="faq-schedule"' in faq
+
+
+def test_schedule_with_payment_only(render):
+    html = render("ru", {"prices.schedule.when": "", "prices.schedule.pay": "PAY-Y"})
+    block = html[html.index('id="schedule"'):html.index("</ul>", html.index('id="schedule"'))]
+    assert "PAY-Y" in block and "Когда занятия:" not in block

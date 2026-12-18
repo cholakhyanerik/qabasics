@@ -103,6 +103,12 @@
       {% endif %}
     </div>
     <ul class="notes">{% for note in t.prices.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+    {% set sc = t.prices.schedule %}{% if sc.when or sc.pay %}
+    <ul class="notes" id="schedule">
+      {% if sc.when %}<li><strong>{{ sc.when_label }}</strong> {{ sc.when }}</li>{% endif %}
+      {% if sc.pay %}<li><strong>{{ sc.pay_label }}</strong> {{ sc.pay }}</li>{% endif %}
+    </ul>
+    {% endif %}
   </section>
 
   <section id="faq" aria-labelledby="faq-title">
@@ -113,6 +119,13 @@
       <p>{{ f.answer }}</p>
     </details>
     {% endfor %}
+    {% if sc.when or sc.pay %}
+    <details id="faq-schedule">
+      <summary>{{ sc.faq_q }}</summary>
+      {% if sc.when %}<p>{{ sc.when_label }} {{ sc.when }}</p>{% endif %}
+      {% if sc.pay %}<p>{{ sc.pay_label }} {{ sc.pay }}</p>{% endif %}
+    </details>
+    {% endif %}
   </section>
 
   <section id="contact" aria-labelledby="contact-title">

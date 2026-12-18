@@ -2,6 +2,13 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.5.0] - 2026-12-18
+
+### Added
+- **Schedule and payment** (LND-22): a short list next to the prices («When:», «Payment:») and a FAQ question built from
+  the same data (`prices.schedule`); each line only when it has a value, nothing when both are empty (now → hidden).
+  Waits for Erik's schedule and payment methods.
+
 ## [1.4.0] - 2026-12-18
 
 ### Added
