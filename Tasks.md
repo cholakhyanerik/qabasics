@@ -25,42 +25,12 @@ Done when:
 
 ## Waiting
 
-### LND-25 · Articles: «How to become a tester from zero», «Junior QA interview questions»
-`Feature · P1 · Erik → Claude · — · content, traffic (LND-16)`
-Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
-`sitemap.xml` (test updated, not removed); linked from the home page; facts about Erik only from `docs/facts.md`; RU texts
-approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
-Built 2026-12-18 (v1.7.0, not deployed). Waiting for Erik: OK on the Russian texts → Claude deploys (skill `deploy`), checks the live site, runs Lighthouse mobile; Erik requests indexing for the 6 article URLs.
-
-### LND-24 · Reviews — skeleton only
-`Feature · P3 · Erik → Claude · after the first students · trust`
-Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
-hidden. Never invented reviews: only real ones, with the student's consent to publish.
-Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
-
-### LND-23 · SQL basics in the programme
-`Decision · P3 · Erik · — · content`
-Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
-from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No → nothing changes, card deleted.
-2026-12-18: no answer yet → nothing changed (site, ad, facts, posts as they were).
-
-### LND-22 · Schedule and payment
-`Feature · P2 · Erik → Claude · — · prices`
-Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
-both shown only when the data is there; tests for both states.
-Skeleton done 2026-12-18 (v1.5.0, hidden). Waiting for Erik: when the lessons run and how students pay → Claude writes `prices.schedule.when` / `.pay` in three languages (translator) and deploys.
-
-### LND-21 · Video example «writing an autotest with AI» — link button
-`Feature · P3 · Erik → Claude · — · content`
-Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
-https link; tests for both states.
-Skeleton done 2026-12-18 (v1.4.0, hidden). Waiting for Erik: the video link (https) → Claude sets `about.video.url` (one per language, or the same) and deploys.
-
-### LND-20 · «What you will have at the end» — final portfolio project
-`Feature · P3 · Erik → Claude · — · content`
-Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
-shown only when `result.items` is not empty; the fact goes to `docs/facts.md` only after Erik answers «yes».
-Skeleton done 2026-12-18 (v1.3.0, hidden). Waiting for Erik: final project yes / no and its contents (proposed: test cases, bug reports, autotests on GitHub). Yes → Claude adds «final project» to `docs/facts.md` and the items (3 languages).
+### LND-18 · Study plan: lessons per stage and approximate cost
+`Feature · P2 · Erik → Claude · — · content`
+Done when: a block in «What you will learn» shows, per stage (manual; automation + AI), about how many lessons and the
+approximate cost at the ad's prices (one-to-one and group), worded "about", no job or time promises; shown only when
+`plan.lessons` has numbers in all three JSON files (same numbers), hidden otherwise; tests for both states.
+Skeleton done 2026-12-18 (v1.1.0, hidden). Waiting for Erik: lessons for manual and for automation + AI → Claude fills `learn.plan.count` in the three JSON files and deploys.
 
 ### LND-19 · Discounted package in «Format and prices»
 `Feature · P2 · Erik → Claude · — · prices`
@@ -69,12 +39,42 @@ the `amd` filter; shown only with data; the package is in `docs/ad.md` and a tes
 with it; Erik reminded to update the list.am ad himself.
 Skeleton done 2026-12-18 (v1.2.0, hidden). Waiting for Erik: lessons in the package, one-to-one price, group price per person → Claude adds the line to `docs/ad.md`, the numbers to the three JSON files and the package to `docs/posts.md`; Erik updates the list.am ad himself.
 
-### LND-18 · Study plan: lessons per stage and approximate cost
-`Feature · P2 · Erik → Claude · — · content`
-Done when: a block in «What you will learn» shows, per stage (manual; automation + AI), about how many lessons and the
-approximate cost at the ad's prices (one-to-one and group), worded "about", no job or time promises; shown only when
-`plan.lessons` has numbers in all three JSON files (same numbers), hidden otherwise; tests for both states.
-Skeleton done 2026-12-18 (v1.1.0, hidden). Waiting for Erik: lessons for manual and for automation + AI → Claude fills `learn.plan.count` in the three JSON files and deploys.
+### LND-20 · «What you will have at the end» — final portfolio project
+`Feature · P3 · Erik → Claude · — · content`
+Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
+shown only when `result.items` is not empty; the fact goes to `docs/facts.md` only after Erik answers «yes».
+Skeleton done 2026-12-18 (v1.3.0, hidden). Waiting for Erik: final project yes / no and its contents (proposed: test cases, bug reports, autotests on GitHub). Yes → Claude adds «final project» to `docs/facts.md` and the items (3 languages).
+
+### LND-21 · Video example «writing an autotest with AI» — link button
+`Feature · P3 · Erik → Claude · — · content`
+Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
+https link; tests for both states.
+Skeleton done 2026-12-18 (v1.4.0, hidden). Waiting for Erik: the video link (https) → Claude sets `about.video.url` (one per language, or the same) and deploys.
+
+### LND-22 · Schedule and payment
+`Feature · P2 · Erik → Claude · — · prices`
+Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
+both shown only when the data is there; tests for both states.
+Skeleton done 2026-12-18 (v1.5.0, hidden). Waiting for Erik: when the lessons run and how students pay → Claude writes `prices.schedule.when` / `.pay` in three languages (translator) and deploys.
+
+### LND-23 · SQL basics in the programme
+`Decision · P3 · Erik · — · content`
+Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
+from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No → nothing changes, card deleted.
+2026-12-18: no answer yet → nothing changed (site, ad, facts, posts as they were).
+
+### LND-24 · Reviews — skeleton only
+`Feature · P3 · Erik → Claude · after the first students · trust`
+Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
+hidden. Never invented reviews: only real ones, with the student's consent to publish.
+Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
+
+### LND-25 · Articles: «How to become a tester from zero», «Junior QA interview questions»
+`Feature · P1 · Erik → Claude · — · content, traffic (LND-16)`
+Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
+`sitemap.xml` (test updated, not removed); linked from the home page; facts about Erik only from `docs/facts.md`; RU texts
+approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
+Built 2026-12-18 (v1.7.0, not deployed). Waiting for Erik: OK on the Russian texts → Claude deploys (skill `deploy`), checks the live site, runs Lighthouse mobile; Erik requests indexing for the 6 article URLs.
 
 ## Backlog
 
