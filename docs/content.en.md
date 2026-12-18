@@ -34,6 +34,13 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - understand how a test automation framework is built: Page Object Model
   - write automated API tests
   - run tests automatically in GitHub Actions and read Allure reports
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `learn.plan.title`: How many lessons you will need
+  - `learn.plan.pace`: Pace: 2 lessons a week, 60 minutes each, about 8 a month.
+  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
+    "Lessons: about 16 · Duration: about 2 months · One-to-one: about 80 000 AMD · In a group: about 48 000 AMD per person";
+    "Lessons: about 24 · Duration: about 3 months · One-to-one: about 120 000 AMD · In a group: about 72 000 AMD per person"
+  - `learn.plan.note`: This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
 

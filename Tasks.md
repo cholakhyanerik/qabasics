@@ -6,6 +6,14 @@ Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS /
 Now: bring visitors (list.am forbids links from the ad to other sites, so traffic comes from search and posts — LND-16).
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
+## In progress
+
+### LND-18 · Study plan: lessons per stage and approximate cost
+`Feature · P2 · Claude → Erik · deploy after Erik's OK · content`
+Done in code 2026-12-18 (v1.9.0, not deployed): Erik's plan — pace 2 lessons a week × 60 min (about 8 a month); manual
+testing (with SQL basics, LND-23) about 16 lessons ≈ 2 months; automation + AI about 24 lessons ≈ 3 months; cost =
+lessons × the ad's prices, worded "about". Left: Erik approves the texts → deploy → live check (hy / ru / en) → delete the card.
+
 ## To do
 
 ### LND-16 · Traffic channels without a link in the ad — search and posts
@@ -33,13 +41,6 @@ Done when:
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
 ## Waiting
-
-### LND-18 · Study plan: lessons per stage and approximate cost
-`Feature · P2 · Erik → Claude · — · content`
-Done when: a block in «What you will learn» shows, per stage (manual; automation + AI), about how many lessons and the
-approximate cost at the ad's prices (one-to-one and group), worded "about", no job or time promises; shown only when
-`plan.lessons` has numbers in all three JSON files (same numbers), hidden otherwise; tests for both states.
-Skeleton done 2026-12-18 (v1.1.0, hidden). Waiting for Erik: lessons for manual and for automation + AI → Claude fills `learn.plan.count` in the three JSON files and deploys.
 
 ### LND-19 · Discounted package in «Format and prices»
 `Feature · P2 · Erik → Claude · — · prices`

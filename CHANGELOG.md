@@ -2,6 +2,21 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.9.0] - 2026-12-18
+
+### Added
+- **Study plan shown** (LND-18, Erik's numbers): «How many lessons you will need» in «What you will learn» — the pace
+  (2 lessons a week, 60 minutes each, about 8 a month), then per stage: lessons, about how many months and the approximate
+  cost at the ad's prices. Manual testing: about 16 lessons, about 2 months, about 80 000 AMD one-to-one / 48 000 AMD per
+  person in a group. Automation and AI: about 24 lessons, about 3 months, about 120 000 / 72 000 AMD.
+- `learn.plan.pace`, `learn.plan.months` («about {n} months»; months = lessons ÷ `per_month`, rounded half up) and
+  `learn.plan.per_month` (8) in AM / RU / EN; `docs/content.<lang>.md` list the new texts (waiting for Erik's approval).
+- Tests: lessons, months and cost per stage; half-up rounding (Jinja's `round` is banker's: 2.5 → 2); the pace sentence
+  names `per_month` and the lesson length; the live page's costs = lessons × the ad's prices (128 tests).
+
+Decision (rule 12): stage costs use the single-lesson prices (the upper estimate, as the card asked); the cheaper package
+comes with LND-19. Not deployed: waits for Erik's OK on the texts.
+
 ## [1.8.0] - 2026-12-18
 
 ### Added

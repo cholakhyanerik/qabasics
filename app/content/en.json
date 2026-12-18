@@ -53,14 +53,17 @@
     },
     "plan": {
       "title": "How many lessons you will need",
+      "pace": "Pace: 2 lessons a week, 60 minutes each, about 8 a month.",
       "lessons": "Lessons:",
       "about": "about",
+      "months": "Duration: about {n} months",
       "individual": "One-to-one:",
       "group": "In a group:",
       "note": "This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.",
+      "per_month": 8,
       "count": {
-        "manual": null,
-        "auto": null
+        "manual": 16,
+        "auto": 24
       }
     },
     "interview": {

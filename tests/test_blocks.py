@@ -7,35 +7,73 @@ import pytest
 from app import LANGS
 
 ABOUT = {"hy": "մոտ", "ru": "примерно", "en": "about"}
+MONTHS = {"hy": "մոտ {n} ամիս", "ru": "около {n} месяцев", "en": "about {n} months"}
 
 
-# LND-18 · study plan: lessons per stage and the approximate cost at the ad's prices
+def amd(n: int) -> str:
+    """Like the template's `amd` filter: 80000 → «80 000» with a non-breaking space."""
+    return f"{n:,}".replace(",", "\u00a0")
+
+
+def plan_block(html: str) -> str:
+    return html[html.index('id="plan"'):html.index("</div>\n      <p class=\"note\">")]
+
+
+# LND-18 · study plan: lessons per stage, about how long, and the approximate cost at the ad's prices
 @pytest.mark.parametrize("lang", LANGS)
 def test_plan_hidden_without_numbers(render, lang):
     assert 'id="plan"' not in render(lang, {"learn.plan.count.manual": None, "learn.plan.count.auto": None})
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_plan_shows_lessons_and_cost(render, lang):
-    html = render(lang, {"learn.plan.count.manual": 8, "learn.plan.count.auto": 10})
-    plan = html[html.index('id="plan"'):html.index("</div>\n      <p class=\"note\">")]
+def test_plan_shows_lessons_months_and_cost(render, lang):
+    html = render(lang, {"learn.plan.count.manual": 16, "learn.plan.count.auto": 24, "learn.plan.per_month": 8})
+    plan = plan_block(html)
     assert plan.count('class="card"') == 2
-    for n in (8, 10):  # lessons × the ad's prices: 5 000 one-to-one, 3 000 per person in a group
-        assert f"{ABOUT[lang]} {n}<" in plan
-        assert f"{n * 5:,}".replace(",", "\u00a0") + "\u00a0000" in plan and f"{n * 3:,}".replace(",", "\u00a0") + "\u00a0000" in plan
-    assert plan.count(ABOUT[lang]) == 6  # every number says "about"
+    for n, months in ((16, 2), (24, 3)):  # lessons × the ad's prices: 5 000 one-to-one, 3 000 per person in a group
+        assert f"{ABOUT[lang]} {n}<" in plan and MONTHS[lang].format(n=months) + "<" in plan
+        assert f"{ABOUT[lang]} {amd(n * 5000)}&nbsp;" in plan and f"{ABOUT[lang]} {amd(n * 3000)}&nbsp;" in plan
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_plan_months_are_rounded_to_whole_months(render, lang):
+    plan = plan_block(render(lang, {"learn.plan.count.manual": 20, "learn.plan.count.auto": None, "learn.plan.per_month": 8}))
+    assert MONTHS[lang].format(n=3) in plan  # half up: 2.5 → «about 3», never «2.5» or «2.0» (Jinja's round() would give 2)
 
 
 def test_plan_only_shows_stages_with_a_number(render):
-    html = render("ru", {"learn.plan.count.manual": 8, "learn.plan.count.auto": None})
+    html = render("ru", {"learn.plan.count.manual": 16, "learn.plan.count.auto": None})
     assert 'id="plan"' in html and html.count("Занятий: примерно") == 1
 
 
 def test_plan_numbers_are_the_same_in_every_language(app):
-    counts = {lang: app.extensions["content"][lang]["learn"]["plan"]["count"] for lang in LANGS}
-    assert counts["hy"] == counts["ru"] == counts["en"], counts
-    for n in counts["ru"].values():
+    plans = {lang: app.extensions["content"][lang]["learn"]["plan"] for lang in LANGS}
+    numbers = {lang: (p["count"], p["per_month"]) for lang, p in plans.items()}
+    assert numbers["hy"] == numbers["ru"] == numbers["en"], numbers
+    for n in plans["ru"]["count"].values():
         assert n is None or (isinstance(n, int) and 0 < n < 100), n
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_plan_pace_matches_its_numbers(app, lang):
+    """The pace sentence names the lessons a month used for «about N months», and the lesson length from the prices."""
+    plan = app.extensions["content"][lang]["learn"]["plan"]
+    minutes = {p["minutes"] for p in app.extensions["content"][lang]["prices"]["items"]}
+    assert str(plan["per_month"]) in plan["pace"] and all(str(m) in plan["pace"] for m in minutes)
+    for n in plan["count"].values():  # «месяцев» / «months» are right only from 2 on
+        assert n is None or int(n / plan["per_month"] + 0.5) >= 2
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_live_plan_costs_follow_the_ad_prices(client, app, lang):
+    """The real page: every stage with a number shows lessons × the one-to-one and the group price (both from the ad)."""
+    t = app.extensions["content"][lang]
+    price = {p["kind"]: p["amd"] for p in t["prices"]["items"]}
+    html = client.get(f"/{lang}/").get_data(as_text=True)
+    counts = [n for n in t["learn"]["plan"]["count"].values() if n]
+    assert ('id="plan"' in html) == bool(counts)
+    for n in counts:
+        assert f"{ABOUT[lang]} {amd(n * price['individual'])}&nbsp;" in html and f"{ABOUT[lang]} {amd(n * price['group'])}&nbsp;" in html
 
 
 @pytest.mark.parametrize("lang", LANGS)

@@ -34,6 +34,13 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - понимать, как устроен фреймворк автотестов: Page Object Model
   - писать API-автотесты
   - запускать тесты автоматически в GitHub Actions и читать отчёты Allure
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `learn.plan.title`: Сколько занятий понадобится
+  - `learn.plan.pace`: Темп: 2 занятия в неделю по 60 минут, около 8 в месяц.
+  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
+    «Занятий: примерно 16 · По времени: около 2 месяцев · Индивидуально: примерно 80 000 драм · В группе: примерно 48 000 драм с человека»;
+    «Занятий: примерно 24 · По времени: около 3 месяцев · Индивидуально: примерно 120 000 драм · В группе: примерно 72 000 драм с человека»
+  - `learn.plan.note`: Это примерный план: точнее скажу на бесплатных 30 минутах — всё зависит от вашего темпа и практики.
 - `learn.interview.title`: Подготовка к собеседованию
 - `learn.interview.text`: Разберём, что спрашивают на собеседовании на Junior QA и Junior QA Automation.
 

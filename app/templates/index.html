@@ -28,11 +28,13 @@
     {% if plan.count.manual or plan.count.auto %}
     <div id="plan">
       <h3>{{ plan.title }}</h3>
+      <p>{{ plan.pace }}</p>
       <div class="cards">
         {% for block in ("manual", "auto") if plan.count[block] %}{% set n = plan.count[block] %}
         <article class="card">
           <h4>{{ t.learn[block].title }}</h4>
           <p>{{ plan.lessons }} {{ plan.about }} {{ n }}</p>
+          <p>{{ plan.months.replace("{n}", (n / plan.per_month + 0.5) | int | string) }}</p>
           <p>{{ plan.individual }} {{ plan.about }} {{ (n * one.amd) | amd }}&nbsp;{{ t.prices.units.amd }}</p>
           <p>{{ plan.group }} {{ plan.about }} {{ (n * grp.amd) | amd }}&nbsp;{{ t.prices.units.amd }} {{ grp.per }}</p>
         </article>
