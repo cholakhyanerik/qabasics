@@ -45,6 +45,11 @@ paths:
 
 ## Languages (rule 14)
 - One template for all languages; texts in `app/content/<lang>.json` with the same keys; output `site/hy|ru|en/` holds the same files; `<html lang="hy|ru|en">`; `hreflang` links between them.
+- **A word after a number** (e.g. «2 месяца / 5 месяцев»): a dict of forms keyed by CLDR category, filled with
+  `{{ forms | plural(n, lang) }}` (`app.plural_form`): ru `one` / `few` / `many`, en `one` / `other`, hy `other` only (the
+  noun stays singular). The one allowed key difference between languages (tested); never «месяцев» for every n.
+- Sentences whose word order differs by language take placeholders (`{month}`, `{total}`, `{per}`) filled with `.format()`
+  in the template; the numbers come from data, never typed into the text (`learn.plan`).
 - `/` (`site/index.html`) sends the visitor to `/hy/` by default (`Accept-Language` is not available on static Pages →
   `static/pick-lang.js` picks `ru` / `en` from `navigator.languages`; without JS the page shows three language links).
 - Armenian terms as in the ad (`docs/ad.md`); English is plain and simple.

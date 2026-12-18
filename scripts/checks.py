@@ -134,13 +134,21 @@ def version(cmd: str) -> str:
         return "not found"
 
 
+# CLAUDE.md rule 1 names the versions as «Python (now 3.15.3, …» and «Node\n   (now 26.15.1)»: a line break may sit
+# between the name and «(now». Until 2026-12-19 the patterns matched neither, so a Node update went unnoticed.
+VERSION_NOTES = (("Python", sys.executable, r"Python\s+\(now ([\d.]+)"), ("Node", "node", r"Node\s+\(now ([\d.]+)"))
+
+
 def versions() -> list[str]:
     text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     warnings = []
-    for name, cmd, rx in (("Python", sys.executable, r"Python \(now ([\d.]+)\)"), ("Node", "node", r"Node \(now ([\d.]+)\)")):
+    for name, cmd, rx in VERSION_NOTES:
         m = re.search(rx, text)
+        if not m:
+            warnings.append(f"{name}: CLAUDE.md rule 1 lost its «{name} (now X.Y.Z)» note → restore it (rule 1)")
+            continue
         have = version(cmd)
-        if m and have != m.group(1):
+        if have != m.group(1):
             warnings.append(f"{name}: system {have}, CLAUDE.md says {m.group(1)} → run skill deps-check (rule 1)")
     return warnings
 

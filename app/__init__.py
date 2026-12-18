@@ -16,8 +16,20 @@ SITE_URL = "https://qabasics.com"  # own domain since 2026-12-18 (LND-0); qabasi
 AD_URL = "https://www.list.am/item/995486305"  # direct link to Erik's list.am ad (LND-7); empty → the ad title is shown instead
 
 
+def plural_form(lang: str, n: int) -> str:
+    """Which form of a noun follows the whole number n (CLDR category names): ru «1 месяц / 2 месяца / 5 месяцев»
+    (one / few / many by the last digits; 11–14 are «many»), en «1 month / 2 months» (one / other); Armenian keeps the
+    noun singular after any number (2 ամիս), so it has one form, «other». The JSON holds exactly these keys (tested)."""
+    if lang == "ru":
+        if n % 10 == 1 and n % 100 != 11:
+            return "one"
+        return "few" if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else "many"
+    return "one" if lang == "en" and n == 1 else "other"
+
+
 def load_content() -> dict[str, dict[str, Any]]:
-    """Texts per language from app/content/<lang>.json (same keys in every file)."""
+    """Texts per language from app/content/<lang>.json (same keys in every file, except the forms of a word after a
+    number: their keys are the language's `plural_form` categories)."""
     base = Path(__file__).parent / "content"
     return {lang: json.loads((base / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGS}
 
@@ -74,6 +86,11 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     def amd(n: int) -> str:
         """5000 → «5 000» with a non-breaking space, so a price never wraps."""
         return f"{n:,}".replace(",", "\u00a0")
+
+    @app.template_filter("plural")
+    def plural(forms: dict[str, str], n: int, lang: str) -> str:
+        """{"one": "Срок: {n} месяц", "few": …, "many": …} | plural(5, "ru") → «Срок: 5 месяцев»."""
+        return forms[plural_form(lang, n)].format(n=n)
 
     from .views import bp
     app.register_blueprint(bp)

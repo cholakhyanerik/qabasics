@@ -11,7 +11,7 @@ User-Agent and WebFetch both; never try to get around it. Claude cannot read the
 - **Individual lesson:** 60 min, 5 000 AMD · **Group (2–4 people):** 60 min, 3 000 AMD per person
 - **First 30 minutes free** (getting to know each other) · **Online** · **Language:** Armenian or Russian
 - **Package:** 8 lessons · 36 000 AMD one-to-one · 21 600 AMD per person in a group
-  (instead of 40 000 / 24 000; about a month at 2 lessons a week — Erik, 2026-12-18, LND-19). Same numbers in
+  (instead of 40 000 / 24 000; one month at 2 lessons a week — Erik, 2026-12-18, LND-19; exact since 2026-12-19). Same numbers in
   `prices.package` of the three JSON files and in `docs/posts.md` (tests compare them).
 
 ```

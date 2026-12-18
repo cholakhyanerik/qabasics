@@ -35,13 +35,20 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - understand how a test automation framework is built: Page Object Model
   - write automated API tests
   - run tests automatically in GitHub Actions and read Allure reports
-- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; approved by Erik 2026-12-18):
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; exact numbers and texts approved by Erik 2026-12-19):
   - `learn.plan.title`: How many lessons you will need
-  - `learn.plan.pace`: Usual pace: 2 lessons a week, 60 minutes each, about 8 a month.
-  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
-    "Lessons: about 16 · Duration: about 2 months · One-to-one: about 80 000 AMD · In a group: about 48 000 AMD per person";
-    "Lessons: about 24 · Duration: about 3 months · One-to-one: about 120 000 AMD · In a group: about 72 000 AMD per person"
-  - `learn.plan.note`: This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.
+  - `learn.plan.pace`: Pace: 2 lessons a week, 60 minutes each, 8 a month.
+  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (exact, computed in the template:
+    months = count ÷ per_month, must divide evenly — tested; a month = per_month × the lesson price, the total = count × the
+    lesson price, single-lesson prices from the ad, not the package, so a month × months = the total):
+    "Lessons: 16 · Duration: 2 months · One-to-one: 40 000 AMD a month, 80 000 AMD in total · In a group: 24 000 AMD a month
+    per person, 48 000 AMD in total";
+    "Lessons: 24 · Duration: 3 months · One-to-one: 40 000 AMD a month, 120 000 AMD in total · In a group: 24 000 AMD a month
+    per person, 72 000 AMD in total"
+  - `learn.plan.months`: one "Duration: {n} month" · other "Duration: {n} months"
+  - `learn.plan.individual`: One-to-one: {month} a month, {total} in total · `learn.plan.group`: In a group: {month} a month
+    {per}, {total} in total ({month} / {total} = amount + "AMD"; {per} = `prices` "per person")
+  - `learn.plan.note`: Need a different pace? We'll agree on it in the free 30 minutes.
   - `learn.plan.package` (only while there is a package; a link to its card): Lessons cost less in the 8-lesson package — see “Discount package”.
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
@@ -69,8 +76,8 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Format and prices
 - `prices.individual`: One-to-one lesson — 60 minutes, 5 000 AMD
 - `prices.group`: Group lesson (2–4 people) — 60 minutes, 3 000 AMD per person
-- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18):
-  "Discount package · Lessons in the package: 8 · About a month at 2 lessons a week. · 36 000 AMD one-to-one, for the whole
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18; exact «one month» approved 2026-12-19):
+  "Discount package · Lessons in the package: 8 · One month at 2 lessons a week. · 36 000 AMD one-to-one, for the whole
   package (instead of 40 000 AMD) · 21 600 AMD in a group, per person for the whole package (instead of 24 000 AMD)"
 - `prices.free`: The first 30 minutes are free — to get to know each other
 - `prices.format`: Online

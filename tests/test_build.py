@@ -108,3 +108,12 @@ def test_css_and_js_urls_change_with_their_content(built: Path):
         for path, v in re.findall(r'(?:href|src)="(/static/[^"?]+\.(?:css|js))\?v=([0-9a-f]+)"', html):
             assert hashlib.sha256((built / path.lstrip("/")).read_bytes()).hexdigest().startswith(v), (page, path)
         assert not re.search(r'(?:href|src)="/static/[^"?]+\.(?:css|js)"', html), f"unversioned CSS/JS in {page}"
+
+
+def test_rule_1_version_notes_are_found():
+    """checks.py compares the system Python and Node with CLAUDE.md rule 1, so both notes must match its patterns
+    (until 2026-12-19 neither did, and a Node update went unnoticed)."""
+    from scripts.checks import ROOT, VERSION_NOTES
+    text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    for name, _cmd, rx in VERSION_NOTES:
+        assert re.search(rx, text), f"CLAUDE.md rule 1 has no {name} version note"

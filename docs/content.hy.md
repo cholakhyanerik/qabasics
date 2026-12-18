@@ -36,13 +36,20 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - հասկանալ, թե ինչպես է կառուցված ավտոթեստերի ֆրեյմվորքը՝ Page Object Model
   - գրել API ավտոթեստեր
   - ավտոմատ գործարկել թեստերը GitHub Actions-ում և կարդալ Allure-ի հաշվետվությունները
-- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; approved by Erik 2026-12-18):
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; exact numbers and texts approved by Erik 2026-12-19):
   - `learn.plan.title`: Քանի դաս կպահանջվի
-  - `learn.plan.pace`: Սովորական տեմպը՝ շաբաթական 2 դաս՝ 60-ական րոպե, ամսական մոտ 8 դաս։
-  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
-    «Դասեր՝ մոտ 16 · Տևողությունը՝ մոտ 2 ամիս · Անհատական՝ մոտ 80 000 դրամ · Խմբով՝ մոտ 48 000 դրամ մեկ հոգու համար»;
-    «Դասեր՝ մոտ 24 · Տևողությունը՝ մոտ 3 ամիս · Անհատական՝ մոտ 120 000 դրամ · Խմբով՝ մոտ 72 000 դրամ մեկ հոգու համար»
-  - `learn.plan.note`: Սա մոտավոր պլան է։ Ավելի ճշգրիտ կասեմ անվճար 30 րոպեի ընթացքում՝ ամեն ինչ կախված է ձեր տեմպից և պրակտիկայից։
+  - `learn.plan.pace`: Տեմպը՝ շաբաթական 2 դաս՝ 60-ական րոպե, ամսական 8 դաս։
+  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (exact, computed in the template:
+    months = count ÷ per_month, must divide evenly — tested; a month = per_month × the lesson price, the total = count × the
+    lesson price, single-lesson prices from the ad, not the package, so a month × months = the total):
+    «Դասեր՝ 16 · Տևողությունը՝ 2 ամիս · Անհատական՝ ամսական 40 000 դրամ, ընդամենը՝ 80 000 դրամ · Խմբով՝ ամսական
+    24 000 դրամ մեկ հոգու համար, ընդամենը՝ 48 000 դրամ»;
+    «Դասեր՝ 24 · Տևողությունը՝ 3 ամիս · Անհատական՝ ամսական 40 000 դրամ, ընդամենը՝ 120 000 դրամ · Խմբով՝ ամսական
+    24 000 դրամ մեկ հոգու համար, ընդամենը՝ 72 000 դրամ»
+  - `learn.plan.months` (the noun stays singular after any number → one form): other «Տևողությունը՝ {n} ամիս»
+  - `learn.plan.individual`: Անհատական՝ ամսական {month}, ընդամենը՝ {total} · `learn.plan.group`: Խմբով՝ ամսական {month}
+    {per}, ընդամենը՝ {total} ({month} / {total} = amount + «դրամ»; {per} = `prices` «մեկ հոգու համար»)
+  - `learn.plan.note`: Եթե ձեզ այլ տեմպ է պետք, կքննարկենք անվճար 30 րոպեի ընթացքում։
   - `learn.plan.package` (only while there is a package; a link to its card): 8 դասի փաթեթով ավելի էժան է՝ տեսե՛ք «Զեղչված փաթեթ»։
 - `learn.interview.title`: Նախապատրաստում հարցազրույցին
 - `learn.interview.text`: Կքննարկենք, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում։
@@ -70,8 +77,8 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Ձևաչափ և գներ
 - `prices.individual`: Անհատական դաս՝ 60 րոպե, 5 000 դրամ
 - `prices.group`: Խմբային դաս (2–4 հոգի)՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար
-- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18):
-  «Զեղչված փաթեթ · Դասեր փաթեթում՝ 8 · Մոտ մեկ ամիս՝ շաբաթական 2 դասով։ · 36 000 դրամ անհատապես, ամբողջ փաթեթի դիմաց
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18; exact «one month» approved 2026-12-19):
+  «Զեղչված փաթեթ · Դասեր փաթեթում՝ 8 · Մեկ ամիս՝ շաբաթական 2 դասով։ · 36 000 դրամ անհատապես, ամբողջ փաթեթի դիմաց
   (40 000 դրամի փոխարեն) · 21 600 դրամ խմբով, մեկ հոգու համար, ամբողջ փաթեթի դիմաց (24 000 դրամի փոխարեն)»
 - `prices.free`: Առաջին 30 րոպեն՝ անվճար, ծանոթության համար
 - `prices.format`: Օնլայն

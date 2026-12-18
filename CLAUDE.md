@@ -14,7 +14,7 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
 ## Project rules (1–19)
 
 1. **Language version = system version.** The project runs on the system Python (now 3.15.3, `.python-version`); Node
-   (now 26.15.0) only runs `npx wrangler`. When the system version changes: `uv python pin <new>`, update `requires-python`,
+   (now 26.15.1) only runs `npx wrangler`. When the system version changes: `uv python pin <new>`, update `requires-python`,
    `uv sync` in the same session (skill `deps-check`). Why: no silent drift.
 2. **Dependencies first.** At session start check every dependency (`deps-check`: `uv tree --outdated`); update with
    `uv lock --upgrade` / `uv add pkg>=new`, adapt the code, re-run tests and build. `uv.lock` pins exact versions; each

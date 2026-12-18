@@ -35,13 +35,21 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - понимать, как устроен фреймворк автотестов: Page Object Model
   - писать API-автотесты
   - запускать тесты автоматически в GitHub Actions и читать отчёты Allure
-- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; approved by Erik 2026-12-18):
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; exact numbers and texts approved by Erik 2026-12-19):
   - `learn.plan.title`: Сколько занятий понадобится
-  - `learn.plan.pace`: Обычный темп: 2 занятия в неделю по 60 минут, около 8 в месяц.
-  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
-    «Занятий: примерно 16 · Срок: около 2 месяцев · Индивидуально: примерно 80 000 драм · В группе: примерно 48 000 драм с человека»;
-    «Занятий: примерно 24 · Срок: около 3 месяцев · Индивидуально: примерно 120 000 драм · В группе: примерно 72 000 драм с человека»
-  - `learn.plan.note`: Это примерный план: точнее скажу на бесплатных 30 минутах — всё зависит от вашего темпа и практики.
+  - `learn.plan.pace`: Темп: 2 занятия в неделю по 60 минут, 8 в месяц.
+  - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (exact, computed in the template:
+    months = count ÷ per_month, must divide evenly — tested; a month = per_month × the lesson price, the total = count × the
+    lesson price, single-lesson prices from the ad, not the package, so a month × months = the total):
+    «Занятий: 16 · Срок: 2 месяца · Индивидуально: 40 000 драм в месяц, всего 80 000 драм · В группе: 24 000 драм в месяц
+    с человека, всего 48 000 драм»;
+    «Занятий: 24 · Срок: 3 месяца · Индивидуально: 40 000 драм в месяц, всего 120 000 драм · В группе: 24 000 драм в месяц
+    с человека, всего 72 000 драм»
+  - `learn.plan.months` (the word changes with the number: «1 месяц · 2 месяца · 5 месяцев», 11–14 → «месяцев»):
+    one «Срок: {n} месяц» · few «Срок: {n} месяца» · many «Срок: {n} месяцев»
+  - `learn.plan.individual`: Индивидуально: {month} в месяц, всего {total} · `learn.plan.group`: В группе: {month} в месяц
+    {per}, всего {total} ({month} / {total} = amount + «драм»; {per} = `prices` «с человека»)
+  - `learn.plan.note`: Если вам нужен другой темп, обсудим на бесплатных 30 минутах.
   - `learn.plan.package` (only while there is a package; a link to its card): С пакетом из 8 занятий дешевле — смотрите «Пакет со скидкой».
 - `learn.interview.title`: Подготовка к собеседованию
 - `learn.interview.text`: Разберём, что спрашивают на собеседовании на Junior QA и Junior QA Automation.
@@ -69,8 +77,8 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Формат и цены
 - `prices.individual`: Индивидуальное занятие — 60 минут, 5 000 драм
 - `prices.group`: Групповое занятие (2–4 человека) — 60 минут, 3 000 драм с человека
-- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18):
-  «Пакет со скидкой · Занятий в пакете: 8 · Около месяца при 2 занятиях в неделю. · 36 000 драм индивидуально, за весь пакет
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18; exact «one month» approved 2026-12-19):
+  «Пакет со скидкой · Занятий в пакете: 8 · Один месяц при 2 занятиях в неделю. · 36 000 драм индивидуально, за весь пакет
   (вместо 40 000 драм) · 21 600 драм в группе, с человека за весь пакет (вместо 24 000 драм)»
 - `prices.free`: Первые 30 минут бесплатно — для знакомства
 - `prices.format`: Онлайн

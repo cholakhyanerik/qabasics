@@ -9,8 +9,14 @@ from app import LANGS
 from app.models import Price, db
 
 
+PLURAL_KEYS = {"zero", "one", "two", "few", "many", "other"}  # CLDR category names (app.plural_form)
+
+
 def shape(node: Any, path: str = "") -> set[str]:
-    """Every key path, with list lengths, so a missing key or list item in one language shows up."""
+    """Every key path, with list lengths, so a missing key or list item in one language shows up. The forms of a word
+    after a number count as one leaf: ru has 3, en 2, hy 1 (checked in test_blocks.test_month_forms_*)."""
+    if isinstance(node, dict) and node and set(node) <= PLURAL_KEYS:
+        return {f"{path}<plural>"}
     if isinstance(node, dict):
         return {path} | set().union(*(shape(v, f"{path}.{k}") for k, v in node.items()))
     if isinstance(node, list):

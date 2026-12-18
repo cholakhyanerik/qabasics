@@ -4,12 +4,28 @@ from __future__ import annotations
 
 import pytest
 
-from app import LANGS
+from app import LANGS, plural_form
 
-ABOUT = {"hy": "մոտ", "ru": "примерно", "en": "about"}
-MONTHS = {"hy": "մոտ {n} ամիս", "ru": "около {n} месяцев", "en": "about {n} months"}
-PACKAGE_NOTE = {"hy": "Մոտ մեկ ամիս՝ շաբաթական 2 դասով։", "ru": "Около месяца при 2 занятиях в неделю.",
-                "en": "About a month at 2 lessons a week."}
+# Erik's approved texts (2026-12-19): exact lessons, months and prices — the plan and the package say no «about».
+APPROX = {"hy": ("մոտ",), "ru": ("около", "примерно"), "en": ("about",)}
+UNIT = {"hy": "դրամ", "ru": "драм", "en": "AMD"}
+DURATION = {"hy": "Տևողությունը՝ {}", "ru": "Срок: {}", "en": "Duration: {}"}
+COST = {  # one-to-one, group; {month} / {total} = an amount and its unit, «40 000 драм»
+    "hy": ("Անհատական՝ ամսական {month}, ընդամենը՝ {total}", "Խմբով՝ ամսական {month} մեկ հոգու համար, ընդամենը՝ {total}"),
+    "ru": ("Индивидуально: {month} в месяц, всего {total}", "В группе: {month} в месяц с человека, всего {total}"),
+    "en": ("One-to-one: {month} a month, {total} in total", "In a group: {month} a month per person, {total} in total"),
+}
+MONTH_FORMS = {  # months → «N <noun>» in hy, ru, en: Russian picks the noun by the last digits (11–14 → «месяцев»)
+    1: ("1 ամիս", "1 месяц", "1 month"), 2: ("2 ամիս", "2 месяца", "2 months"), 3: ("3 ամիս", "3 месяца", "3 months"),
+    4: ("4 ամիս", "4 месяца", "4 months"), 5: ("5 ամիս", "5 месяцев", "5 months"),
+    11: ("11 ամիս", "11 месяцев", "11 months"), 12: ("12 ամիս", "12 месяцев", "12 months"),
+    14: ("14 ամիս", "14 месяцев", "14 months"), 21: ("21 ամիս", "21 месяц", "21 months"),
+    22: ("22 ամիս", "22 месяца", "22 months"), 25: ("25 ամիս", "25 месяцев", "25 months"),
+    101: ("101 ամիս", "101 месяц", "101 months"), 111: ("111 ամիս", "111 месяцев", "111 months"),
+    112: ("112 ամիս", "112 месяцев", "112 months"), 122: ("122 ամիս", "122 месяца", "122 months"),
+}
+PACKAGE_NOTE = {"hy": "Մեկ ամիս՝ շաբաթական 2 դասով։", "ru": "Один месяц при 2 занятиях в неделю.",
+                "en": "One month at 2 lessons a week."}
 
 
 def amd(n: int) -> str:
@@ -17,35 +33,70 @@ def amd(n: int) -> str:
     return f"{n:,}".replace(",", "\u00a0")
 
 
+def money(n: int, lang: str) -> str:
+    """An amount with its unit, never wrapped: «80 000 драм»."""
+    return f"{amd(n)}\u00a0{UNIT[lang]}"
+
+
 def plan_block(html: str) -> str:
+    """The plan's stage cards (up to its notes)."""
     return html[html.index('id="plan"'):html.index("</div>\n      <p class=\"note\">")]
 
 
-# LND-18 · study plan: lessons per stage, about how long, and the approximate cost at the ad's prices
+def plan_div(html: str) -> str:
+    """The whole plan block: pace, cards, notes and the link to the package."""
+    start = html.index('id="plan"')
+    return html[start:html.index("<h3>", html.index('class="note"', start))]
+
+
+def package_card(html: str) -> str:
+    card = html[html.index('id="package"'):]
+    return card[:card.index("</article>")]
+
+
+def stage_lines(lang: str, n: int, per_month: int, one: int, group: int) -> list[str]:
+    """What a stage card must say: duration, then a month and the total at the single-lesson prices."""
+    return [DURATION[lang].format(MONTH_FORMS[n // per_month][LANGS.index(lang)])] + [
+        line.format(month=money(per_month * price, lang), total=money(n * price, lang))
+        for line, price in zip(COST[lang], (one, group))]
+
+
+# LND-18 · study plan: lessons per stage, exact months, a month's and the total price, one-to-one and in a group
 @pytest.mark.parametrize("lang", LANGS)
 def test_plan_hidden_without_numbers(render, lang):
     assert 'id="plan"' not in render(lang, {"learn.plan.count.manual": None, "learn.plan.count.auto": None})
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_plan_shows_lessons_months_and_cost(render, lang):
+def test_plan_shows_lessons_months_and_prices(render, app, lang):
     html = render(lang, {"learn.plan.count.manual": 16, "learn.plan.count.auto": 24, "learn.plan.per_month": 8})
-    plan = plan_block(html)
+    plan, lessons = plan_block(html), app.extensions["content"][lang]["learn"]["plan"]["lessons"]
     assert plan.count('class="card"') == 2
-    for n, months in ((16, 2), (24, 3)):  # lessons × the ad's prices: 5 000 one-to-one, 3 000 per person in a group
-        assert f"{ABOUT[lang]} {n}<" in plan and MONTHS[lang].format(n=months) + "<" in plan
-        assert f"{ABOUT[lang]} {amd(n * 5000)}&nbsp;" in plan and f"{ABOUT[lang]} {amd(n * 3000)}&nbsp;" in plan
+    for n in (16, 24):  # the ad's prices: 5 000 one-to-one, 3 000 per person in a group
+        assert f">{lessons} {n}<" in plan
+        assert all(f">{line}<" in plan for line in stage_lines(lang, n, 8, 5000, 3000)), stage_lines(lang, n, 8, 5000, 3000)
+
+
+@pytest.mark.parametrize("months", sorted(MONTH_FORMS))
+@pytest.mark.parametrize("lang", LANGS)
+def test_plan_months_take_the_right_word_form(render, lang, months):
+    """«2 месяца», «5 месяцев», «21 месяц»; «1 month», «2 months»; Armenian keeps «ամիս» — for any number of months."""
+    plan = plan_block(render(lang, {"learn.plan.count.manual": months * 8, "learn.plan.count.auto": None,
+                                    "learn.plan.per_month": 8}))
+    assert ">" + DURATION[lang].format(MONTH_FORMS[months][LANGS.index(lang)]) + "<" in plan
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_plan_months_are_rounded_to_whole_months(render, lang):
-    plan = plan_block(render(lang, {"learn.plan.count.manual": 20, "learn.plan.count.auto": None, "learn.plan.per_month": 8}))
-    assert MONTHS[lang].format(n=3) in plan  # half up: 2.5 → «about 3», never «2.5» or «2.0» (Jinja's round() would give 2)
+def test_month_forms_are_the_ones_the_language_needs(app, lang):
+    """`learn.plan.months` holds one text per word form the language uses after a number: ru 3, en 2, hy 1."""
+    forms = app.extensions["content"][lang]["learn"]["plan"]["months"]
+    assert set(forms) == {plural_form(lang, n) for n in range(1000)}
+    assert all(text.count("{n}") == 1 for text in forms.values())
 
 
 def test_plan_only_shows_stages_with_a_number(render):
     html = render("ru", {"learn.plan.count.manual": 16, "learn.plan.count.auto": None})
-    assert 'id="plan"' in html and html.count("Занятий: примерно") == 1
+    assert 'id="plan"' in html and plan_block(html).count('class="card"') == 1
 
 
 def test_plan_numbers_are_the_same_in_every_language(app):
@@ -57,25 +108,42 @@ def test_plan_numbers_are_the_same_in_every_language(app):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_plan_pace_matches_its_numbers(app, lang):
-    """The pace sentence names the lessons a month used for «about N months», and the lesson length from the prices."""
+def test_plan_lessons_fill_whole_months(app, lang):
+    """Months are exact (16 ÷ 8 = 2, 24 ÷ 8 = 3): every stage is a whole number of months, never rounded."""
     plan = app.extensions["content"][lang]["learn"]["plan"]
-    minutes = {p["minutes"] for p in app.extensions["content"][lang]["prices"]["items"]}
-    assert str(plan["per_month"]) in plan["pace"] and all(str(m) in plan["pace"] for m in minutes)
-    for n in plan["count"].values():  # «месяцев» / «months» are right only from 2 on
-        assert n is None or int(n / plan["per_month"] + 0.5) >= 2
+    for block, n in plan["count"].items():
+        assert n is None or n % plan["per_month"] == 0, f"{block}: {n} lessons is not a whole number of months"
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_live_plan_costs_follow_the_ad_prices(client, app, lang):
-    """The real page: every stage with a number shows lessons × the one-to-one and the group price (both from the ad)."""
+def test_plan_pace_matches_its_numbers(app, lang):
+    """The pace sentence names the lessons a month the months are counted with, and the lesson length from the prices."""
+    plan = app.extensions["content"][lang]["learn"]["plan"]
+    minutes = {p["minutes"] for p in app.extensions["content"][lang]["prices"]["items"]}
+    assert str(plan["per_month"]) in plan["pace"] and all(str(m) in plan["pace"] for m in minutes)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_live_plan_prices_follow_the_ad(client, app, lang):
+    """The real page: every stage shows its exact months, and a month (lessons a month × price) and the total (lessons ×
+    price), one-to-one and in a group, at the ad's single-lesson prices — so a month × months = the total."""
     t = app.extensions["content"][lang]
-    price = {p["kind"]: p["amd"] for p in t["prices"]["items"]}
+    plan, price = t["learn"]["plan"], {p["kind"]: p["amd"] for p in t["prices"]["items"]}
     html = client.get(f"/{lang}/").get_data(as_text=True)
-    counts = [n for n in t["learn"]["plan"]["count"].values() if n]
+    counts = [n for n in plan["count"].values() if n]
     assert ('id="plan"' in html) == bool(counts)
     for n in counts:
-        assert f"{ABOUT[lang]} {amd(n * price['individual'])}&nbsp;" in html and f"{ABOUT[lang]} {amd(n * price['group'])}&nbsp;" in html
+        assert all(f">{line}<" in html for line in stage_lines(lang, n, plan["per_month"], price["individual"], price["group"]))
+    for total in (40000, 80000, 24000, 48000, 120000, 72000):  # Erik's numbers (2026-12-19) for 16 and 24 lessons
+        assert money(total, lang) in plan_block(html)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_plan_and_package_are_exact(client, lang):
+    """No «about / около / примерно / մոտ» left in the plan block or the package card (Erik, 2026-12-19)."""
+    html = client.get(f"/{lang}/").get_data(as_text=True)
+    text = (plan_div(html) + package_card(html)).lower()
+    assert not [word for word in APPROX[lang] if word in text]
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -94,16 +162,16 @@ def test_package_hidden_without_data(render, lang):
 @pytest.mark.parametrize("lang", LANGS)
 def test_package_card_shows_prices_and_saving(render, lang):
     html = render(lang, {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": 21600}})
-    card = html[html.index('id="package"'):]
-    card = card[:card.index("</article>")]
+    card = package_card(html)
     assert "36\u00a0000" in card and "21\u00a0600" in card  # numbers through the amd filter: never wrap
     assert "40\u00a0000" in card and "24\u00a0000" in card  # «instead of» = 8 × the single-lesson price
-    assert PACKAGE_NOTE[lang] in card  # 8 lessons ≈ a month at 2 a week
+    assert PACKAGE_NOTE[lang] in card  # 8 lessons = one month at 2 a week
 
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_plan_points_to_the_package_only_while_there_is_one(render, app, lang):
-    """The plan's costs use single-lesson prices (the upper estimate); with a package it adds one link to the cheaper card."""
+    """The plan's prices use the single-lesson price (so a month × months = the total); with a package it adds one link
+    to the cheaper card."""
     plan, pk = (app.extensions["content"][lang][k] for k in ("learn", "prices"))
     hint = plan["plan"]["package"]
     assert str(pk["package"]["count"]) in hint and pk["package"]["label"] in hint
@@ -116,7 +184,7 @@ def test_plan_points_to_the_package_only_while_there_is_one(render, app, lang):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_package_note_matches_the_plan(app, lang):
-    """«About a month at 2 lessons a week»: the package's lessons = the plan's lessons a month, and the per-week number in
+    """«One month at 2 lessons a week»: the package's lessons = the plan's lessons a month, and the per-week number in
     the note is the one in the pace sentence."""
     import re
     t = app.extensions["content"][lang]
@@ -128,8 +196,7 @@ def test_package_note_matches_the_plan(app, lang):
 
 def test_package_without_group_price(render):
     html = render("ru", {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": None}})
-    card = html[html.index('id="package"'):]
-    assert "с человека за весь пакет" not in card[:card.index("</article>")]
+    assert "с человека за весь пакет" not in package_card(html)
 
 
 # LND-20 · «what you will have at the end»: only after Erik confirms the final project (then also docs/facts.md)

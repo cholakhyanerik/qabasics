@@ -54,13 +54,15 @@
     },
     "plan": {
       "title": "How many lessons you will need",
-      "pace": "Usual pace: 2 lessons a week, 60 minutes each, about 8 a month.",
+      "pace": "Pace: 2 lessons a week, 60 minutes each, 8 a month.",
       "lessons": "Lessons:",
-      "about": "about",
-      "months": "Duration: about {n} months",
-      "individual": "One-to-one:",
-      "group": "In a group:",
-      "note": "This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.",
+      "months": {
+        "one": "Duration: {n} month",
+        "other": "Duration: {n} months"
+      },
+      "individual": "One-to-one: {month} a month, {total} in total",
+      "group": "In a group: {month} a month {per}, {total} in total",
+      "note": "Need a different pace? We'll agree on it in the free 30 minutes.",
       "package": "Lessons cost less in the 8-lesson package — see “Discount package”.",
       "per_month": 8,
       "count": {
@@ -132,7 +134,7 @@
     "package": {
       "label": "Discount package",
       "lessons": "Lessons in the package:",
-      "note": "About a month at 2 lessons a week.",
+      "note": "One month at 2 lessons a week.",
       "individual": "one-to-one, for the whole package",
       "group": "in a group, per person for the whole package",
       "instead": "instead of {n} AMD",

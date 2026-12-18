@@ -1,6 +1,6 @@
 # Tasks — qabasics
 
-**Next free ID: LND-27** · Updated: 2026-12-18 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-27** · Updated: 2026-12-19 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites, so traffic comes from search and posts — LND-16).

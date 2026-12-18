@@ -2,6 +2,34 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.14.0] - 2026-12-19
+
+### Changed
+- **Study plan (`#plan`) is exact, with a month's price** (Erik's task and texts, approved 2026-12-19): manual testing —
+  16 lessons, 2 months; automation — 24 lessons, 3 months. Each stage card shows the price a month and in total, one-to-one
+  and in a group, e.g. ru «Индивидуально: 40 000 драм в месяц, всего 80 000 драм» · «В группе: 24 000 драм в месяц
+  с человека, всего 48 000 драм». No «about / около / примерно / մոտ» left in the block (pace and note reworded too).
+- Numbers are computed in the template, never typed: months = `count` ÷ `per_month`; a month = `per_month` × the lesson
+  price; the total = `count` × the lesson price. The single-lesson price from the ad is used (not the package), so a month ×
+  months = the total. Amounts go through the `amd` filter with a non-breaking space before the unit.
+- `learn.plan.individual` / `group` are sentences with `{month}`, `{total}` and `{per}` (= `prices` «с человека»), because
+  the word order differs by language; the `about` key is gone; the half-up rounding of months is removed.
+- Discount package card: «One month at 2 lessons a week» (no «about») in AM / RU / EN; `docs/ad.md` note to match.
+- `docs/content.<lang>.md`: the plan and package texts as approved.
+
+### Added
+- `plural` template filter and `app.plural_form(lang, n)`: the right word after any number — ru «1 месяц · 2 месяца ·
+  5 месяцев · 11 месяцев · 21 месяц», en «1 month · 2 months», Armenian keeps «ամիս». `learn.plan.months` is a dict of
+  forms keyed by CLDR category (ru one / few / many, en one / other, hy other); the parity test treats it as one leaf.
+- Tests (197): exact approved sentences in the three languages, stage lessons divide evenly into months (replaces the
+  rounding test), month forms for 1–5, 11–14, 21, 22, 25, 101–122 months, the forms in the JSON = what the language needs,
+  Erik's six amounts on the live page, no «about»-word in the plan block or the package card.
+
+### Fixed
+- `scripts/checks.py` `versions()`: its patterns matched neither version note in CLAUDE.md rule 1 (a comma after the Python
+  version, a line break before Node's «(now»), so version drift was never reported. Now both match, a lost note is a
+  warning, and a test keeps them matching. It found Node 26.15.1 at once → CLAUDE.md rule 1 updated.
+
 ## [1.13.2] - 2026-12-18
 
 ### Changed
