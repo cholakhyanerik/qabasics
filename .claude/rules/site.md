@@ -59,7 +59,7 @@ paths:
   filled; empty = hidden, never invented (tests in `tests/test_blocks.py`). Reviews: only real ones, with the student's
   consent, first name only.
 - Honest: facts only from `docs/facts.md` (automation always "with AI tools"); editorial policy there (no job guarantee,
-  no mobile, no SQL). Personal data: only the published contacts in `app/content/contact.json` (rule 9) — phone (main button), Telegram,
+  no mobile). Personal data: only the published contacts in `app/content/contact.json` (rule 9) — phone (main button), Telegram,
   email, plus the list.am ad; one big button each in `#contact`.
 
 ## Articles (LND-25)

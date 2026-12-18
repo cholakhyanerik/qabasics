@@ -24,6 +24,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - write bug reports: steps, severity and priority (how serious and how urgent a bug is), screenshots
   - find errors in DevTools (the browser's developer tools): the Console and requests in Network
   - test APIs (how a website exchanges data with its server) and make simple checks in Postman
+  - write simple SQL queries (the language for working with a database): SELECT, WHERE, ORDER BY, JOIN, COUNT and GROUP BY — and check the data in the database after actions on the website (**new, LND-23 — waits for Erik's approval**)
   - keep tasks and test cases in Jira and TestRail, work in a Scrum team
 - `learn.auto.title`: Automation and AI — after the basics
 - `learn.auto.items`:

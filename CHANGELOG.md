@@ -2,6 +2,23 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.13.0] - 2026-12-18
+
+### Added
+- **SQL basics in the programme** (LND-23, Erik's «yes»): a new item in «Manual testing from zero», right after API testing —
+  write simple SQL queries (SELECT, WHERE, ORDER BY, JOIN, COUNT and GROUP BY) and check the data in the database after
+  actions on the website (AM / RU / EN). It belongs to the manual stage of the study plan (about 16 lessons).
+- `docs/ad.md`: the SQL bullet in the Armenian and Russian ad text (version 2.2 now = package + SQL; Erik updates list.am
+  himself). `docs/posts.md`: one SQL line in each post (waits for Erik's approval). `docs/facts.md`: SQL basics are a lesson
+  topic.
+- Tests: SQL topics in the manual stage of every language and not in automation; in the manual part of both ad texts;
+  facts no longer rule SQL out (139 tests).
+
+### Changed
+- Editorial policy (`docs/facts.md`, `site.md`, `site-reviewer` agent): «no SQL lessons» removed; «no mobile-app lessons» stays.
+
+Not deployed: waits for Erik's OK on the texts.
+
 ## [1.12.0] - 2026-12-18
 
 ### Added

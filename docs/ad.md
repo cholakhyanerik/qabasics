@@ -2,8 +2,8 @@
 
 Live ad on list.am (category «Մասնագիտական վերապատրաստում › Ծրագրավորում»), active until 2027-04-17.
 Title on list.am: `QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI`.
-The text below is version 2.2 (2026-12-18: package, LND-19) — **Erik updates the live ad himself**;
-until then list.am shows version 2.1 (the same text without it). list.am's autocorrect may change punctuation.
+The text below is version 2.2 (2026-12-18: package, LND-19; SQL basics, LND-23) — **Erik updates the live ad himself**;
+until then list.am shows version 2.1 (the same text without these). list.am's autocorrect may change punctuation.
 Change topics or prices here and in the ad together.
 
 - **Individual lesson:** 60 min, 5 000 AMD · **Group (2–4 people):** 60 min, 3 000 AMD per person
@@ -24,6 +24,7 @@ Manual թեստավորում՝ զրոյից
 • բագ-ռեպորտներ՝ քայլեր, severity և priority, սքրինշոթեր
 • DevTools՝ սխալներ Console-ում, հարցումներ Network-ում
 • API թեստավորում և պարզ ստուգումներ Postman-ում
+• SQL-ի հիմունքներ՝ SELECT, WHERE, ORDER BY, JOIN, COUNT և GROUP BY, տվյալների ստուգում բազայում՝ կայքում կատարված գործողություններից հետո
 • աշխատանք Jira-ում և TestRail-ում, Scrum
 
 Ավտոմատացում և AI՝ հիմունքներից հետո
@@ -57,6 +58,7 @@ Manual թեստավորում՝ զրոյից
 • баг-репорты — шаги, severity и priority, скриншоты
 • DevTools — ошибки в Console, запросы в Network
 • тестирование API и простые проверки в Postman
+• основы SQL — SELECT, WHERE, ORDER BY, JOIN, COUNT и GROUP BY: проверяем данные в базе после действий на сайте
 • работа в Jira и TestRail, Scrum
 
 Автоматизация и AI — после основ

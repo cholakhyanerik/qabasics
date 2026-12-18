@@ -34,6 +34,13 @@ Done in code 2026-12-18 (v1.12.0, not deployed): time chosen together with each 
 (new `checks.py` patterns catch them). Two lines under the prices + one FAQ question. Left: Erik approves the texts →
 deploy → live check → delete the card.
 
+### LND-23 · SQL basics in the programme
+`Decision · P3 · Claude → Erik · deploy after Erik's OK · content`
+Done in code 2026-12-18 (v1.13.0, not deployed): Erik's «yes» — SQL basics (SELECT, WHERE, ORDER BY, JOIN, COUNT, GROUP BY:
+check data in the database after actions on the website) in the manual-testing stage: `learn.manual.items` (AM / RU / EN),
+ad text 2.2 (AM / RU), `docs/posts.md`; «no SQL lessons» removed from `docs/facts.md` (no mobile stays). Left: Erik approves
+the texts → deploy → live check → **Erik updates the list.am ad himself** → delete the card.
+
 ## To do
 
 ### LND-16 · Traffic channels without a link in the ad — search and posts
@@ -61,12 +68,6 @@ Done when:
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
 ## Waiting
-
-### LND-23 · SQL basics in the programme
-`Decision · P3 · Erik · — · content`
-Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
-from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No → nothing changes, card deleted.
-2026-12-18: no answer yet → nothing changed (site, ad, facts, posts as they were).
 
 ### LND-24 · Reviews — skeleton only
 `Feature · P3 · Erik → Claude · after the first students · trust`

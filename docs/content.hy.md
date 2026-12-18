@@ -25,6 +25,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - գրել բագ-ռեպորտներ՝ քայլեր, severity և priority (որքան լուրջ և հրատապ է բագը), սքրինշոթեր
   - գտնել սխալներ DevTools-ում (բրաուզերի մշակողի գործիքներ)՝ Console-ում և Network-ի հարցումներում
   - թեստավորել API (ինչպես է կայքը տվյալներ փոխանակում սերվերի հետ) և պարզ ստուգումներ անել Postman-ում
+  - գրել պարզ SQL հարցումներ (տվյալների բազայի հետ աշխատելու լեզու)՝ SELECT, WHERE, ORDER BY, JOIN, COUNT և GROUP BY, և ստուգել տվյալները բազայում՝ կայքում կատարված գործողություններից հետո (**new, LND-23 — waits for Erik's approval**)
   - վարել առաջադրանքներ և թեստ-քեյսեր Jira-ում և TestRail-ում, աշխատել Scrum թիմում
 - `learn.auto.title`: Ավտոմատացում և AI՝ հիմունքներից հետո
 - `learn.auto.items`:

@@ -82,3 +82,27 @@ def test_search_snippet_lengths(app, lang):
     meta = app.extensions["content"][lang]["meta"]
     assert 20 <= len(meta["title"]) <= 70, meta["title"]
     assert 50 <= len(meta["description"]) <= 160, meta["description"]
+
+
+SQL_TOPICS = ("SQL", "SELECT", "WHERE", "ORDER BY", "JOIN", "COUNT", "GROUP BY")
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_sql_basics_are_part_of_manual_testing(app, lang):
+    """LND-23 (Erik, 2026-12-18): SQL basics are taught in the manual-testing stage, not in automation."""
+    learn = app.extensions["content"][lang]["learn"]
+    manual, auto = (" ".join(learn[block]["items"]) for block in ("manual", "auto"))
+    assert all(topic in manual for topic in SQL_TOPICS) and "SQL" not in auto
+
+
+@pytest.mark.parametrize("lang", ("hy", "ru"))
+def test_ad_text_teaches_sql_in_the_manual_part(ad, lang):
+    text = ad["text"][lang]
+    automation = text.index({"hy": "Ավտոմատացում և AI", "ru": "Автоматизация и AI"}[lang])
+    assert all(0 <= text.find(topic) < automation for topic in SQL_TOPICS)
+
+
+def test_facts_no_longer_rule_out_sql():
+    from pathlib import Path
+    facts = (Path(__file__).resolve().parent.parent / "docs" / "facts.md").read_text(encoding="utf-8")
+    assert "SQL lessons" not in facts and "no mobile-app lessons" in facts

@@ -14,7 +14,7 @@ Check, in this order:
    2026-12-18); any other phone or email is a finding.
 2. **Security:** `site/_headers` has CSP, nosniff, referrer policy, permissions policy; no third-party scripts or trackers.
 3. **Honesty:** every claim about Erik is in `docs/facts.md` (automation must say "with AI tools"); the editorial policy there
-   holds (no job guarantee, no mobile, no SQL). Topics and prices = `docs/ad.md`.
+   holds (no job guarantee, no mobile). Topics and prices = `docs/ad.md`.
 4. **Texts (`.claude/rules/writing.md`):** why read → what the student gets → what problem it solves → format,
    price, contact; short, plain, no jargon a beginner won't know.
 5. **Design and a11y (`.claude/rules/site.md`):** fonts incl. Armenian fallback, green accent from CSS variables,

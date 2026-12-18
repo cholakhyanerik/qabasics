@@ -24,6 +24,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - писать баг-репорты: шаги, severity и priority (насколько баг серьёзный и срочный), скриншоты
   - находить ошибки в DevTools (инструменты разработчика в браузере): Console и запросы в Network
   - тестировать API (как сайт обменивается данными с сервером) и делать простые проверки в Postman
+  - писать простые запросы на SQL (язык для работы с базой данных): SELECT, WHERE, ORDER BY, JOIN, COUNT и GROUP BY — и проверять данные в базе после действий на сайте (**new, LND-23 — waits for Erik's approval**)
   - вести задачи и тест-кейсы в Jira и TestRail, работать в команде по Scrum
 - `learn.auto.title`: Автоматизация и AI — после основ
 - `learn.auto.items`:
