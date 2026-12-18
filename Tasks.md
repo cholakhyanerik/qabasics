@@ -23,12 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-19 · Discounted package in «Format and prices»
-`Feature · P2 · Claude → Erik · — · prices`
-Done when: a separate price card (lessons in the package, one-to-one price, group price per person) with numbers in JSON and
-the `amd` filter; shown only with data; the package is in `docs/ad.md` and a test checks JSON = ad; `docs/posts.md` updated
-with it; Erik reminded to update the list.am ad himself.
-
 ### LND-20 · «What you will have at the end» — final portfolio project
 `Feature · P3 · Claude → Erik · — · content`
 Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
@@ -61,6 +55,13 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-19 · Discounted package in «Format and prices»
+`Feature · P2 · Erik → Claude · — · prices`
+Done when: a separate price card (lessons in the package, one-to-one price, group price per person) with numbers in JSON and
+the `amd` filter; shown only with data; the package is in `docs/ad.md` and a test checks JSON = ad; `docs/posts.md` updated
+with it; Erik reminded to update the list.am ad himself.
+Skeleton done 2026-12-18 (v1.2.0, hidden). Waiting for Erik: lessons in the package, one-to-one price, group price per person → Claude adds the line to `docs/ad.md`, the numbers to the three JSON files and the package to `docs/posts.md`; Erik updates the list.am ad himself.
 
 ### LND-18 · Study plan: lessons per stage and approximate cost
 `Feature · P2 · Erik → Claude · — · content`

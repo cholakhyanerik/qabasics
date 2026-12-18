@@ -111,6 +111,18 @@
         "per": "per person"
       }
     ],
+    "package": {
+      "label": "Discount package",
+      "lessons": "Lessons in the package:",
+      "individual": "one-to-one, for the whole package",
+      "group": "in a group, per person for the whole package",
+      "instead": "instead of {n} AMD",
+      "count": null,
+      "amd": {
+        "individual": null,
+        "group": null
+      }
+    },
     "notes": [
       "The first 30 minutes are free — to get to know each other",
       "Online",

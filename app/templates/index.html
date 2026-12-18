@@ -80,6 +80,15 @@
         <p>{{ p.minutes }}&nbsp;{{ t.prices.units.min }}</p>
       </article>
       {% endfor %}
+      {% set pk = t.prices.package %}{% if pk.count and (pk.amd.individual or pk.amd.group) %}
+      <article class="card price" data-kind="package" id="package">
+        <h3>{{ pk.label }}</h3>
+        <p>{{ pk.lessons }} {{ pk.count }}</p>
+        {% for kind in ("individual", "group") if pk.amd[kind] %}{% set full = (prices | selectattr("kind", "eq", kind) | first).amd * pk.count %}
+        <p><span class="amount">{{ pk.amd[kind] | amd }}&nbsp;{{ t.prices.units.amd }}</span> {{ pk[kind] }}{% if pk.amd[kind] < full %} <span class="was">{{ pk.instead.replace("{n}", full | amd) }}</span>{% endif %}</p>
+        {% endfor %}
+      </article>
+      {% endif %}
     </div>
     <ul class="notes">{% for note in t.prices.notes %}<li>{{ note }}</li>{% endfor %}</ul>
   </section>

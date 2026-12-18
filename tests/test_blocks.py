@@ -43,3 +43,41 @@ def test_plan_promises_no_job_or_deadline(app, lang):
     note = app.extensions["content"][lang]["learn"]["plan"]["note"].lower()
     for word in ("гарант", "работ", "guarantee", "job", "երաշխ", "աշխատանք"):
         assert word not in note
+
+
+# LND-19 · discount package: numbers in JSON = docs/ad.md, shown only with data
+def ad_package() -> tuple[int, int | None, int | None] | None:
+    """The package line of docs/ad.md, or None while there is no package."""
+    import re
+    from pathlib import Path
+    ad = (Path(__file__).resolve().parent.parent / "docs" / "ad.md").read_text(encoding="utf-8")
+    m = re.search(r"^- \*\*Package:\*\* (\d+) lessons(?: · ([\d ]+) AMD one-to-one)?(?: · ([\d ]+) AMD per person in a group)?$", ad, re.M)
+    num = lambda s: int(s.replace(" ", "")) if s else None  # noqa: E731
+    return (int(m.group(1)), num(m.group(2)), num(m.group(3))) if m else None
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_package_equals_the_ad(app, lang):
+    pk = app.extensions["content"][lang]["prices"]["package"]
+    ours = (pk["count"], pk["amd"]["individual"], pk["amd"]["group"])
+    assert ours == (ad_package() or (None, None, None))
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_package_hidden_without_data(render, lang):
+    assert 'id="package"' not in render(lang, {"prices.package.count": None})
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_package_card_shows_prices_and_saving(render, lang):
+    html = render(lang, {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": 20000}})
+    card = html[html.index('id="package"'):]
+    card = card[:card.index("</article>")]
+    assert "36\u00a0000" in card and "20\u00a0000" in card  # numbers through the amd filter: never wrap
+    assert "40\u00a0000" in card and "24\u00a0000" in card  # «instead of» = 8 × the single-lesson price
+
+
+def test_package_without_group_price(render):
+    html = render("ru", {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": None}})
+    card = html[html.index('id="package"'):]
+    assert "с человека за весь пакет" not in card[:card.index("</article>")]

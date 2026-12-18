@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.2.0] - 2026-12-18
+
+### Added
+- **Discount package card** (LND-19) in «Format and prices»: lessons in the package, one-to-one price and group price per
+  person (numbers in JSON, `amd` filter), plus «instead of …» computed from the single-lesson prices. Shown only with data;
+  empty now → hidden. `docs/ad.md` says how to add the package line; a test checks JSON = ad (both empty now).
+  Waits for Erik's numbers; then the list.am ad (Erik) and `docs/posts.md` change too.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

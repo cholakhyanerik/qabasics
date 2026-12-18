@@ -7,6 +7,9 @@ Change topics or prices here and in the ad together.
 
 - **Individual lesson:** 60 min, 5 000 AMD · **Group (2–4 people):** 60 min, 3 000 AMD per person
 - **First 30 minutes free** (getting to know each other) · **Online** · **Language:** Armenian or Russian
+- Discount package (LND-19): not offered yet. When Erik sets it, add one line here in exactly this form and the same numbers
+  to `prices.package` in the three JSON files (a test compares them): `- **Package:** 8 lessons · 36 000 AMD one-to-one ·
+  20 000 AMD per person in a group` (example numbers). Then update the list.am ad (Erik) and `docs/posts.md`.
 
 ```
 Կսովորեցնեմ թեստավորել կայքեր և վեբ հավելվածներ՝ զրոյից, օնլայն՝ նախ ձեռքով (manual) թեստավորում, հետո՝ ավտոմատացում և AI։

@@ -163,6 +163,7 @@ main > section + section { border-top: 1px solid var(--rule); }
 .why li + li { margin-top: var(--space); }
 
 .price .amount { font-size: 1.75rem; font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+.price .was { color: var(--muted); font-size: .9375rem; white-space: nowrap; }
 .notes { padding-left: 1.25rem; }
 .notes li::marker { color: var(--accent); }
 
