@@ -3,7 +3,7 @@
 Source for `app/content/ru.json` (LND-13); Armenian and English mirror it section by section (LND-2).
 Order follows the texts rule (`.claude/rules/writing.md`): why read → what you get → what problem it solves → format, prices, contact.
 Facts only from `docs/facts.md`, topics and prices only from `docs/ad.md`. Keys in backticks become JSON keys.
-Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's approval (only Erik approves the published text, rule 12).
+Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-reviewer`. Changes need Erik's approval again.
 
 ## 1. Hero — `hero`
 
@@ -88,6 +88,5 @@ Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's
 
 ## Notes for Erik (not on the page)
 
-- FAQ 2 ("компьютер с интернетом") and FAQ 5 ("решим, подходят ли занятия") are reasonable assumptions, not in the ad — confirm or change.
 - Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
 - The contact button needs the direct URL of the list.am ad (LND-7).

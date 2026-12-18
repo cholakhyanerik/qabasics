@@ -3,7 +3,7 @@
 Source for `app/content/en.json` (LND-13); mirrors `docs/content.ru.md` (the source language) section by section (LND-2).
 Order follows the texts rule (`.claude/rules/writing.md`): why read → what you get → what problem it solves → format, prices, contact.
 Facts only from `docs/facts.md`, topics and prices only from `docs/ad.md`. Keys in backticks become JSON keys.
-Status: translated from `content.ru.md` 2026-12-18; not yet reviewed by `site-reviewer`; draft for Erik's approval (only Erik approves the published text, rule 12).
+Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-reviewer`. Changes need Erik's approval again.
 
 ## 1. Hero — `hero`
 
@@ -88,7 +88,6 @@ Status: translated from `content.ru.md` 2026-12-18; not yet reviewed by `site-re
 
 ## Notes for Erik (not on the page)
 
-- FAQ 2 ("a computer with internet") and FAQ 5 ("we decide if the lessons suit you") are reasonable assumptions, not in the ad — confirm or change.
 - Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
 - The contact button needs the direct URL of the list.am ad (LND-7).
 - `prices.language` adds "(lessons are not in English)" so English-speaking visitors are not misled; the RU and HY lines do not need it.

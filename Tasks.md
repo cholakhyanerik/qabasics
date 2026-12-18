@@ -14,11 +14,10 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 `Waiting · P1 · Erik → Claude · — · deploy`
 Done when: skill `deploy` run; the site answers on `qabasics.pages.dev` in three languages; headers checked with `curl -sI`.
 Needs Erik once: `npx wrangler@latest login` if wrangler is not logged in.
-Status 2026-12-18: build ready (32 tests, Lighthouse 100 × 4, `site-reviewer` OK). Waits for **Erik's approval of the texts**
-(rule 12): `docs/content.ru.md` / `.hy.md` / `.en.md` or the local preview (`uv run flask --app app run`), incl. the two
-assumptions in FAQ 2 and 5. wrangler 4.176 is logged in, but its token lacks some OAuth scopes → if the deploy fails,
-Erik runs `npx wrangler@latest login` once.
-
+Status 2026-12-18: texts **approved by Erik** (incl. FAQ 2 and 5). Pages project `qabasics` created (classic Pages:
+wrangler 4.176 delegates `pages` commands to Workers unless the project exists → `--force` was needed once, never again).
+Deploy failed: wrangler's OAuth token expired. **Erik:** run `npx wrangler@latest login` once in a terminal → Claude deploys
+(`npx wrangler@latest pages deploy site --project-name qabasics --branch main`) and checks headers with `curl -sI`.
 ### LND-7 · Contact block without personal data
 `Waiting · P1 · Erik → Claude · — · security`
 Done when: the only contact is a button to the list.am ad (URL from Erik's ad page); no phone or email anywhere; `checks.py` green.

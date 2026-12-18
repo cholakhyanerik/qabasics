@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.13.2] - 2026-12-18
+
+### Changed
+- Page texts **approved by Erik** (AM / RU / EN, incl. FAQ 2 "a computer with internet" and FAQ 5 "we decide if the lessons
+  suit you"); status lines in `docs/content.<lang>.md` updated.
+- Cloudflare Pages project `qabasics` created (classic Pages, `qabasics.pages.dev`). First deploy stopped: wrangler's
+  OAuth token expired; waits for Erik's `wrangler login` (LND-11). Skill `deploy` notes the `--force` trap and token expiry.
+
 ## [0.13.1] - 2026-12-18
 
 ### Decisions
