@@ -32,3 +32,23 @@ def built(tmp_path_factory) -> Path:
     dest = tmp_path_factory.mktemp("site")
     build.build(dest)
     return dest
+
+
+@pytest.fixture
+def render(app):
+    """Render /<lang>/ with some texts changed ({"learn.plan.count.manual": 8}) or rows replaced (reviews=[...]):
+    every optional block is tested both with data (shown) and without (hidden)."""
+    import copy
+
+    from app.views import render_landing
+
+    def _render(lang: str, changes: dict | None = None, **data) -> str:
+        t = copy.deepcopy(app.extensions["content"][lang])
+        for path, value in (changes or {}).items():
+            node, keys = t, path.split(".")
+            for k in keys[:-1]:
+                node = node[k]
+            node[keys[-1]] = value
+        with app.test_request_context(f"/{lang}/"):
+            return render_landing(lang, t, **data)
+    return _render

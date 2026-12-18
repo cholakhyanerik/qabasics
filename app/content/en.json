@@ -51,6 +51,18 @@
         "run tests automatically in GitHub Actions and read Allure reports"
       ]
     },
+    "plan": {
+      "title": "How many lessons you will need",
+      "lessons": "Lessons:",
+      "about": "about",
+      "individual": "One-to-one:",
+      "group": "In a group:",
+      "note": "This is a rough plan: I will tell you more precisely in the free 30 minutes — it depends on your pace and practice.",
+      "count": {
+        "manual": null,
+        "auto": null
+      }
+    },
     "interview": {
       "title": "Interview preparation",
       "text": "We'll go through what they ask at Junior QA and Junior QA Automation interviews."

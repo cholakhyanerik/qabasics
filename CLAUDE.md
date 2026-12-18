@@ -72,7 +72,7 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 | `app/` | Flask app: `__init__.py` (app factory, seeds the in-memory SQLite, `SITE_URL`, `AD_URL`), `models.py` (Flask-SQLAlchemy `Topic`, `Price`, `Faq`), `views.py`, `content/<lang>.json`, `templates/` (Jinja), `static/` (CSS, vanilla JS, fonts) |
 | `build.py` | Freezes the app to `site/` (Frozen-Flask; `build(dest)` is reused by the tests) |
 | `site/` | Build output = what gets deployed (git-ignored): `hy/`, `ru/`, `en/`, `static/`, `_headers`, `robots.txt`, `sitemap.xml` |
-| `tests/` | pytest: build per language, prices = the ad, no personal data, links |
+| `tests/` | pytest: build per language, prices = the ad, no personal data, links; `test_blocks.py` — optional blocks shown with data, hidden without (`render` fixture) |
 | `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social post drafts, LND-16), `assets/og-source.png` (ad image) |
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
 | `scripts/og.py` | Renders the 1200×630 sharing previews per language with headless Chrome / Edge (stdlib) |

@@ -2,6 +2,16 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- **Study plan block** (LND-18) in «What you will learn»: per stage (manual; automation + AI) about how many lessons and the
+  approximate cost at the ad's prices (one-to-one and group, computed from the price rows, `amd` filter), with a note that it
+  is a rough plan — no job or deadline promises. Shown only when `learn.plan.count` has numbers (same in all three
+  languages); empty now → hidden. Waits for Erik's numbers.
+- Tests can render the landing page with changed texts or rows (`render` fixture, `render_landing` in `views.py`), so
+  every optional block is tested both shown and hidden (`tests/test_blocks.py`, 53 tests). `h4` joins the heading scale.
+
 ## [1.0.3] - 2026-12-18
 
 ### Changed

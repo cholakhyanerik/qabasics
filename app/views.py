@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import mimetypes
+from typing import Any
 
 from flask import Blueprint, Response, abort, current_app, render_template
 
@@ -29,12 +30,18 @@ def not_found(_error: Exception) -> tuple[str, int]:
     return not_found_page(), 404
 
 
+def render_landing(lang: str, t: dict[str, Any] | None = None, **data: Any) -> str:
+    """The landing page; tests pass changed texts (`t`) or rows (`data`) to check a block both shown and hidden."""
+    content = current_app.extensions["content"]
+    return render_template("index.html", lang=lang, langs=LANGS, t=t or content[lang], content=content,
+                           **(page_data(lang) | data))
+
+
 @bp.get("/<lang>/")
 def page(lang: str) -> str:
     if lang not in LANGS:
         abort(404)
-    return render_template("index.html", lang=lang, langs=LANGS, t=current_app.extensions["content"][lang],
-                           content=current_app.extensions["content"], **page_data(lang))
+    return render_landing(lang)
 
 
 def _file(template: str, name: str) -> Response:

@@ -23,12 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-18 · Study plan: lessons per stage and approximate cost
-`Feature · P2 · Claude → Erik · — · content`
-Done when: a block in «What you will learn» shows, per stage (manual; automation + AI), about how many lessons and the
-approximate cost at the ad's prices (one-to-one and group), worded "about", no job or time promises; shown only when
-`plan.lessons` has numbers in all three JSON files (same numbers), hidden otherwise; tests for both states.
-
 ### LND-19 · Discounted package in «Format and prices»
 `Feature · P2 · Claude → Erik · — · prices`
 Done when: a separate price card (lessons in the package, one-to-one price, group price per person) with numbers in JSON and
@@ -67,6 +61,13 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-18 · Study plan: lessons per stage and approximate cost
+`Feature · P2 · Erik → Claude · — · content`
+Done when: a block in «What you will learn» shows, per stage (manual; automation + AI), about how many lessons and the
+approximate cost at the ad's prices (one-to-one and group), worded "about", no job or time promises; shown only when
+`plan.lessons` has numbers in all three JSON files (same numbers), hidden otherwise; tests for both states.
+Skeleton done 2026-12-18 (v1.1.0, hidden). Waiting for Erik: lessons for manual and for automation + AI → Claude fills `learn.plan.count` in the three JSON files and deploys.
 
 ## Backlog
 
