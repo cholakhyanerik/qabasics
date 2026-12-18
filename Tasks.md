@@ -7,10 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-8 · Security headers, robots, sitemap
-`Task · P2 · Claude · — · security, seo`
-Done when: `_headers` per `.claude/rules/deploy.md`, `robots.txt`, `sitemap.xml` (three language URLs) — generated or copied by `build.py`.
-
 ### LND-9 · SEO and sharing preview
 `Task · P2 · Claude · — · seo`
 Done when: title and description per language, Open Graph / Twitter tags, OG image 1200×630 (WebP + PNG) from

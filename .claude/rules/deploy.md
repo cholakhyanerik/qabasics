@@ -16,8 +16,12 @@ paths:
   Never store an API token in a file.
 - **Domain:** `qabasics.com` (Erik's choice 2026-12-18; ≈ $11.17/yr in Cloudflare Registrar) — Erik buys it, then Pages →
   Custom domains (apex + `www` redirect). Until then the site lives on `qabasics.pages.dev`.
-- **Headers** (`app/static/_headers` → copied to `site/_headers` by `build.py`): `Content-Security-Policy` (self only; no inline scripts), `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, mic, geolocation off),
-  long cache for `/static/*`, short for HTML.
+- **Headers:** template `app/templates/_headers.txt` → route `/_headers` → frozen to `site/_headers` (also `robots.txt`,
+  `sitemap.xml` from `SITE_URL`). `/*`: CSP `default-src 'none'` + `'self'` for scripts, styles, fonts, images (no inline
+  script, style or handler — tested), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS.
+  Cache: HTML = Pages default (revalidate); `/static/*` 1 h (file names carry no hash); `/static/fonts/*` 1 year immutable —
+  rename a font file when it changes. ⚠ Pages **joins** a header set by several matching rules with commas → a narrower
+  rule detaches first (`! Cache-Control`), and it must come after the broader rule. Once `SITE_URL` is the own domain, the
+  template adds `X-Robots-Tag: noindex` for `qabasics.pages.dev` (no duplicate in search).
 - **Before every deploy:** `uv run pytest` and `uv run scripts/checks.py all` green; the three languages opened locally
   (`uv run flask --app app run --debug` for development, `uv run -m http.server -d site 8000` for the built output).

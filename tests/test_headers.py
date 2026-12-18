@@ -1,0 +1,57 @@
+"""Security headers, robots.txt and sitemap.xml at the site root (LND-8, .claude/rules/deploy.md)."""
+from __future__ import annotations
+
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from app import LANGS
+
+
+def rules(text: str) -> dict[str, list[str]]:
+    """Parse _headers: path pattern → header lines."""
+    out: dict[str, list[str]] = {}
+    current = None
+    for line in text.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        if line[0].isspace():
+            out[current].append(line.strip())
+        else:
+            current = line.strip()
+            out[current] = []
+    return out
+
+
+def test_security_headers(built: Path):
+    r = rules((built / "_headers").read_text(encoding="utf-8"))
+    every = "\n".join(r["/*"])
+    for header in ("Content-Security-Policy:", "X-Content-Type-Options: nosniff", "Referrer-Policy: strict-origin-when-cross-origin",
+                   "Permissions-Policy:", "X-Frame-Options: DENY"):
+        assert header in every
+    csp = next(h for h in r["/*"] if h.startswith("Content-Security-Policy:"))
+    assert "unsafe-inline" not in csp and "unsafe-eval" not in csp and "script-src 'self'" in csp
+    assert all(len(line) <= 2000 for lines in r.values() for line in lines)  # Pages limit per line
+
+
+def test_no_conflicting_cache_control(built: Path):
+    """Pages joins a header set by several matching rules → the fonts rule detaches Cache-Control first."""
+    r = rules((built / "_headers").read_text(encoding="utf-8"))
+    assert not any(h.startswith("Cache-Control") for h in r["/*"])
+    assert r["/static/fonts/*"][0] == "! Cache-Control"
+
+
+def test_html_has_no_inline_script_or_style(built: Path):
+    """The CSP allows only files from the site itself."""
+    for page in built.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), page
+        assert "<style" not in html and " style=" not in html and " on" + "click=" not in html, page
+
+
+def test_robots_and_sitemap(app, built: Path):
+    site = app.config["SITE_URL"]
+    assert f"Sitemap: {site}/sitemap.xml" in (built / "robots.txt").read_text(encoding="utf-8")
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [e.text for e in ET.parse(built / "sitemap.xml").getroot().findall("s:url/s:loc", ns)]
+    assert locs == [f"{site}/{lang}/" for lang in LANGS]
