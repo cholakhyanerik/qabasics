@@ -21,6 +21,13 @@ All notable changes to qabasics (the QA lessons landing page). Format: [Keep a C
   every rule that sets `Cache-Control` detaches it first; page scripts are local only (119 tests).
 - LND-16: indexing of the 6 article URLs requested by Erik (2026-12-18); check in a few days. LND-26 closed.
 
+Deployed 2026-12-18. Live check on `qabasics.com` (headless Chrome with a desktop Chrome user agent): home and both articles
+in AM / RU / EN — no console errors, beacon loaded (200), `POST /cdn-cgi/rum` 204; 404 pages (`/hy|ru|en/no-such-page/`)
+— 404, beacon 200, rum 204, only the browser's own «Failed to load resource: 404» for the page itself (expected for a 404).
+HTML compressed again (`br`; `gzip` for gzip-only clients). `www` → 301 to the apex (path and query kept),
+`qabasics.pages.dev` sends `X-Robots-Tag: noindex`, the own domain does not. Lighthouse 13.9 mobile (`/hy/`,
+`/ru/articles/junior-qa-interview-questions/`): **100 / 100 / 100 / 100**, LCP 0.9 s, CLS 0.
+
 ## [1.7.2] - 2026-12-18
 
 ### Fixed
