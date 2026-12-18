@@ -3,12 +3,72 @@
 {% block description %}{{ t.meta.description }}{% endblock %}
 {% block head %}<link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">{% endblock %}
 {% block body %}
-<header>
-  <p>qabasics</p>
+<header class="site-header">
+  <p class="brand">qabasics</p>
 </header>
 <main>
-  <section id="hero" aria-labelledby="hero-title">
+  <section id="hero" class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">{{ t.hero.title }}</h1>
+    <p class="lead">{{ t.hero.lead }}</p>
+    <p><a class="button" href="#contact">{{ t.hero.cta }}</a></p>
+    <p class="note">{{ t.hero.note }}</p>
+  </section>
+
+  <section id="learn" aria-labelledby="learn-title">
+    <h2 id="learn-title">{{ t.learn.title }}</h2>
+    <div class="cards">
+      {% for block, topics in (("manual", manual), ("auto", auto)) %}
+      <article class="card" id="learn-{{ block }}">
+        <h3>{{ t.learn[block].title }}</h3>
+        <ul>{% for topic in topics %}<li>{{ topic.text }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+    <h3>{{ t.learn.interview.title }}</h3>
+    <p>{{ t.learn.interview.text }}</p>
+  </section>
+
+  <section id="why" aria-labelledby="why-title">
+    <h2 id="why-title">{{ t.why.title }}</h2>
+    <ul class="why">{% for item in t.why["items"] %}<li><strong>{{ item.title }}</strong> {{ item.text }}</li>{% endfor %}</ul>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">{{ t.about.title }}</h2>
+    <p>{{ t.about.text }}</p>
+  </section>
+
+  <section id="prices" aria-labelledby="prices-title">
+    <h2 id="prices-title">{{ t.prices.title }}</h2>
+    <div class="cards">
+      {% for p in prices %}
+      <article class="card price" data-kind="{{ p.kind }}">
+        <h3>{{ p.label }}</h3>
+        <p><span class="amount">{{ p.amd | amd }}&nbsp;{{ t.prices.units.amd }}</span>{% if p.per %} {{ p.per }}{% endif %}</p>
+        <p>{{ p.minutes }}&nbsp;{{ t.prices.units.min }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <ul class="notes">{% for note in t.prices.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{{ t.faq.title }}</h2>
+    {% for f in faqs %}
+    <details>
+      <summary>{{ f.question }}</summary>
+      <p>{{ f.answer }}</p>
+    </details>
+    {% endfor %}
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{{ t.contact.title }}</h2>
+    <p>{{ t.contact.text }}</p>
+    {% if config.AD_URL %}<p><a class="button" href="{{ config.AD_URL }}" rel="noopener">{{ t.contact.cta }}</a></p>{% endif %}
   </section>
 </main>
+<footer class="site-footer">
+  <p>{{ t.footer.text }}</p>
+</footer>
 {% endblock %}

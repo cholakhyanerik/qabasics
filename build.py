@@ -1,13 +1,17 @@
 """Freeze the Flask app to static HTML in site/ (run: `uv run build.py`)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 from flask_frozen import Freezer
 
 from app import LANGS, create_app
+from app.models import db
 
 
-def build() -> list[str]:
-    app = create_app()
+def build(destination: Path | None = None) -> list[str]:
+    """Freeze to site/ (or `destination`, used by the tests); returns the built URLs."""
+    app = create_app({"FREEZER_DESTINATION": str(destination)} if destination else None)
     freezer = Freezer(app)
 
     @freezer.register_generator
@@ -15,7 +19,10 @@ def build() -> list[str]:
         for lang in LANGS:
             yield "main.page", {"lang": lang}
 
-    return sorted(freezer.freeze())
+    urls = sorted(freezer.freeze())
+    with app.app_context():
+        db.engine.dispose()  # close the in-memory SQLite cleanly
+    return urls
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 
 ## Structure
 - `app/` — Flask app: models, views, `content/<lang>.json`, Jinja `templates/`, `static/`.
-- `build.py` — seeds the in-memory database and freezes the site to `site/` (git-ignored).
+- `build.py` — freezes the site to `site/` (git-ignored); the app seeds its in-memory database from `app/content/`.
 - `tests/` — pytest. `scripts/checks.py` — guard rails (`all`, `session-start`, `post-edit`, `clean`).
 - `pyproject.toml`, `uv.lock`, `.python-version` — the uv project. `docs/` — ad text, allowed facts, ad image.
 - `.githooks/pre-commit` — blocks personal data and rule breaks before every commit (the repo is public).

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("hy", "ru", "en")  # Armenian first: the default language (rule 14)
 DEFAULT_LANG = "hy"
 SITE_URL = "https://qabasics.pages.dev"  # switch to https://qabasics.com once the domain is live (LND-0)
+AD_URL = ""  # direct link to Erik's list.am ad (LND-7); empty → the contact button is not rendered
 
 
 def load_content() -> dict[str, dict[str, Any]]:
@@ -23,13 +24,26 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__)
     app.config.update(
         SITE_URL=SITE_URL,
+        AD_URL=AD_URL,
+        SQLALCHEMY_DATABASE_URI="sqlite://",  # in-memory, seeded from app/content/ at start-up
         FREEZER_DESTINATION=str(ROOT / "site"),
         FREEZER_RELATIVE_URLS=False,  # root-relative /hy/ links: relative ones end in index.html → extra 308 on Pages
         FREEZER_REMOVE_EXTRA_FILES=True,
     )
     if config:
         app.config.update(config)
-    app.extensions["content"] = load_content()
+    content = app.extensions["content"] = load_content()
+
+    from .models import db, seed
+    db.init_app(app)
+    with app.app_context():
+        db.create_all()
+        seed(content)
+
+    @app.template_filter("amd")
+    def amd(n: int) -> str:
+        """5000 → «5 000» with a non-breaking space, so a price never wraps."""
+        return f"{n:,}".replace(",", "\u00a0")
 
     from .views import bp
     app.register_blueprint(bp)

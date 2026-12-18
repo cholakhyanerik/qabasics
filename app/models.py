@@ -1,0 +1,65 @@
+"""Content models (Flask-SQLAlchemy, SQLAlchemy 2 style). Data comes from app/content/<lang>.json and is seeded into an
+in-memory SQLite when the app starts — no .db file in git, no database on the server (the site is frozen to HTML)."""
+from __future__ import annotations
+
+from typing import Any
+
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+db = SQLAlchemy(model_class=Base)
+
+
+class Topic(db.Model):
+    """One line of «what you will learn»; `block` = manual | auto."""
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), index=True)
+    block: Mapped[str] = mapped_column(String(10))
+    position: Mapped[int]
+    text: Mapped[str]
+
+
+class Price(db.Model):
+    """A lesson format: label, length and price in AMD (numbers are data, formatted by the template)."""
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), index=True)
+    position: Mapped[int]
+    kind: Mapped[str] = mapped_column(String(20))  # individual | group
+    label: Mapped[str]
+    minutes: Mapped[int]
+    amd: Mapped[int]
+    per: Mapped[str | None]  # e.g. «с человека»; None for the individual lesson
+
+
+class Faq(db.Model):
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), index=True)
+    position: Mapped[int]
+    question: Mapped[str]
+    answer: Mapped[str]
+
+
+def seed(content: dict[str, dict[str, Any]]) -> None:
+    """Fill the tables from the per-language JSON (one pass, positions = list order)."""
+    rows: list[db.Model] = []
+    for lang, t in content.items():
+        for block in ("manual", "auto"):
+            rows += [Topic(lang=lang, block=block, position=i, text=x) for i, x in enumerate(t["learn"][block]["items"])]
+        rows += [Price(lang=lang, position=i, **p) for i, p in enumerate(t["prices"]["items"])]
+        rows += [Faq(lang=lang, position=i, question=f["q"], answer=f["a"]) for i, f in enumerate(t["faq"]["items"])]
+    db.session.add_all(rows)
+    db.session.commit()
+
+
+def page_data(lang: str) -> dict[str, Any]:
+    """Everything the landing page needs from the database, in page order."""
+    def rows(model: type[db.Model], **where: str) -> list[Any]:
+        return list(db.session.scalars(db.select(model).filter_by(lang=lang, **where).order_by(model.position)))
+    return {"manual": rows(Topic, block="manual"), "auto": rows(Topic, block="auto"),
+            "prices": rows(Price), "faqs": rows(Faq)}

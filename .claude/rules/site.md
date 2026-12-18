@@ -12,8 +12,9 @@ paths:
 - **Flask** app factory in `app/__init__.py`; one route `/<lang>/` (+ `/` → language pick); **Jinja** templates with a `base.html`
   and autoescape on (never `|safe` on content).
 - **Flask-SQLAlchemy** models (`Topic`, `Price`, `Faq`, each with `lang` and `position`) in SQLAlchemy 2 style (`Mapped`,
-  `mapped_column`, `db.select`). Data lives in `app/content/<lang>.json` (reviewable in git); `build.py` seeds an in-memory
-  SQLite (`sqlite://`) and freezes — no `.db` file in git, no server database.
+  `mapped_column`, `db.select`). Data lives in `app/content/<lang>.json` (reviewable in git); `create_app()` seeds an in-memory
+  SQLite (`sqlite://`, so `flask run` and the build see the same data); `build.py` freezes. Prices are numbers
+  (`amd`, `minutes`), formatted by the `amd` filter (non-breaking space) — no `.db` file in git, no server database.
 - Python tooling: **uv only** (rule 19) — `uv add` / `uv remove` / `uv sync` / `uv run`; no pip, no requirements.txt.
 - **Frozen-Flask** writes `site/` with root-relative URLs (`/hy/`; `FREEZER_RELATIVE_URLS` off: relative links end in
   `index.html`, which Pages answers with a 308); a register generator yields the three languages. Language pick on `/` is

@@ -2,6 +2,18 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.6.0] - 2026-12-18
+
+### Added
+- Content models (LND-13): `app/models.py` — Flask-SQLAlchemy `Topic`, `Price`, `Faq` (SQLAlchemy 2 style, `lang` + `position`),
+  `seed()` and `page_data()`; `app/content/hy|ru|en.json` hold the full texts from `docs/content.<lang>.md` (same keys);
+  `index.html` renders every section (hero, learn, why, about, prices, FAQ as `<details>`, contact, footer) from the models.
+- Template filter `amd`: prices are numbers in JSON and get a non-breaking space (`5 000`), so they never wrap.
+- `AD_URL` config: the contact button appears only once the list.am ad link is set (LND-7).
+
+### Decisions
+- Seeding happens in `create_app()`, not in `build.py`, so `flask run` and the frozen build show the same data.
+
 ## [0.5.1] - 2026-12-18
 
 ### Added

@@ -7,11 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-13 · Content models and data
-`Task · P1 · Claude · — · site, content`
-Done when: `app/models.py` — Flask-SQLAlchemy `Topic`, `Price`, `Faq` (`lang`, `position`, SQLAlchemy 2 style);
-`app/content/hy|ru|en.json` with the texts from LND-1/2 (same keys); `build.py` seeds `sqlite://` from them; templates read from the models.
-
 ### LND-14 · Tests
 `Task · P1 · Claude · — · quality`
 Done when: `tests/` with pytest: every language page returns 200 and has its `lang`; the three JSON files have the same keys;

@@ -1,8 +1,130 @@
 {
   "lang_name": "English",
   "meta": {
-    "title": "QA lessons: manual, automation, AI | qabasics",
-    "description": "Learn to test websites and web apps from zero, online."
+    "title": "QA lessons from zero: manual testing, automation and AI | qabasics",
+    "description": "Learn to test websites and web apps from zero, online, in Armenian or Russian. The first 30 minutes are free."
   },
-  "hero": {"title": "QA lessons"}
+  "hero": {
+    "title": "Want to get into QA but don't know where to start?",
+    "lead": "I'll teach you to test websites and web apps from zero — online, in Armenian or Russian. First manual testing, then automation and AI.",
+    "cta": "Book a free intro session",
+    "note": "The first 30 minutes are free"
+  },
+  "learn": {
+    "title": "What you will be able to do",
+    "manual": {
+      "title": "Manual testing from zero",
+      "items": [
+        "understand what a tester does: types of testing, smoke and regression (a quick re-check and a full one)",
+        "come up with checks using test design: equivalence classes, boundary values",
+        "write checklists and test cases",
+        "write bug reports: steps, severity and priority (how serious and how urgent a bug is), screenshots",
+        "find errors in DevTools: the Console and requests in Network",
+        "test APIs (how a website exchanges data with its server) and make simple checks in Postman",
+        "work in Jira and TestRail, in a Scrum team"
+      ]
+    },
+    "auto": {
+      "title": "Automation and AI — after the basics",
+      "items": [
+        "understand why automated tests are needed, and what is worth automating and what is not",
+        "use AI in a tester's work: test cases, test data, analysing failed tests",
+        "write automated tests in Python + Pytest + Selenium with the help of AI (Claude Code, Cursor)",
+        "check and fix code that AI wrote",
+        "understand how a test automation framework is built: Page Object Model",
+        "write automated API tests",
+        "run tests in GitHub Actions and read Allure reports"
+      ]
+    },
+    "interview": {
+      "title": "Interview preparation",
+      "text": "We'll go through what they ask at Junior QA and Junior QA Automation interviews."
+    }
+  },
+  "why": {
+    "title": "What stops you from starting — and how we fix it",
+    "items": [
+      {
+        "title": "A clear path.",
+        "text": "No guessing what to learn and in what order: first the basics, then automation."
+      },
+      {
+        "title": "Code is not scary.",
+        "text": "We write code together with AI, and I teach you to read, check and fix it."
+      },
+      {
+        "title": "No experience needed.",
+        "text": "We start from zero and explain things in simple words."
+      }
+    ]
+  },
+  "about": {
+    "title": "Who teaches the lessons",
+    "text": "I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I use in my testing work."
+  },
+  "prices": {
+    "title": "Format and prices",
+    "units": {
+      "min": "minutes",
+      "amd": "AMD"
+    },
+    "items": [
+      {
+        "kind": "individual",
+        "label": "One-to-one lesson",
+        "minutes": 60,
+        "amd": 5000,
+        "per": null
+      },
+      {
+        "kind": "group",
+        "label": "Group lesson (2–4 people)",
+        "minutes": 60,
+        "amd": 3000,
+        "per": "per person"
+      }
+    ],
+    "notes": [
+      "The first 30 minutes are free — to get to know each other",
+      "Online",
+      "Language: Armenian or Russian (lessons are not in English)"
+    ]
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Do I need IT experience?",
+        "a": "No. We start from zero: what a tester does and how to check a website."
+      },
+      {
+        "q": "What do I need for the lessons?",
+        "a": "A computer with internet. Testing websites and writing automated tests on a phone is not convenient."
+      },
+      {
+        "q": "How do you write automated tests?",
+        "a": "With AI — Claude Code and Cursor — and that is how I teach you too. The main thing you will learn: to understand code that AI wrote, check it and fix it."
+      },
+      {
+        "q": "Do you guarantee a job after the lessons?",
+        "a": "No. To be honest, nobody can promise that. I'll teach you the basics and prepare you for a Junior QA interview, and after that a lot depends on your own practice."
+      },
+      {
+        "q": "What happens in the free 30 minutes?",
+        "a": "We get to know each other, you tell me where you are starting from and what you want, and we decide if the lessons suit you."
+      },
+      {
+        "q": "One-to-one or in a group?",
+        "a": "Whichever suits you: one-to-one or in a group of 2–4 people. Prices are in “Format and prices”."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Sign up",
+    "text": "Message me through the ad on list.am, and we'll agree on a time for the free 30 minutes.",
+    "cta": "Open the ad on list.am"
+  },
+  "footer": {
+    "text": "Online QA lessons: manual testing, automation and AI."
+  }
 }

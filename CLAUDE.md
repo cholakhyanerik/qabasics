@@ -67,11 +67,11 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 
 | Path | Purpose |
 |---|---|
-| `app/` | Flask app (to be written, LND-3+): `__init__.py` (app factory), `models.py` (Flask-SQLAlchemy), `views.py`, `content/<lang>.json`, `templates/` (Jinja), `static/` (CSS, vanilla JS, fonts) |
-| `build.py` | Seeds the in-memory SQLite from `app/content/` and freezes the app to `site/` (Frozen-Flask) |
+| `app/` | Flask app: `__init__.py` (app factory, seeds the in-memory SQLite, `SITE_URL`, `AD_URL`), `models.py` (Flask-SQLAlchemy `Topic`, `Price`, `Faq`), `views.py`, `content/<lang>.json`, `templates/` (Jinja), `static/` (CSS, vanilla JS, fonts) |
+| `build.py` | Freezes the app to `site/` (Frozen-Flask; `build(dest)` is reused by the tests) |
 | `site/` | Build output = what gets deployed (git-ignored): `hy/`, `ru/`, `en/`, `static/`, `_headers`, `robots.txt`, `sitemap.xml` |
 | `tests/` | pytest: build per language, prices = the ad, no personal data, links |
-| `docs/` | `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `assets/og-source.png` (ad image) |
+| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `assets/og-source.png` (ad image) |
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
 | `scripts/checks.py` | Guard rails (stdlib): CLAUDE.md size, rules frontmatter, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |
 | `.githooks/` | `pre-commit` → `checks.py pre-commit` (set once: `git config core.hooksPath .githooks`) |
