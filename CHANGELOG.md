@@ -2,6 +2,17 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.9.0] - 2026-12-18
+
+### Added
+- Self-hosted fonts (LND-5): IBM Plex Sans 400/600/700 (Latin + Cyrillic subsets) and Noto Sans Armenian 400/600/700,
+  WOFF2 from Fontsource 5.3.1, `@font-face` with `unicode-range` (a page downloads only the scripts it uses) and
+  `font-display: swap`; each language page preloads its main text font. Total 140 KB (budget 150 KB). OFL licences in
+  `app/static/fonts/`, noted in README. Checked by screenshots in HY and RU.
+
+### Removed
+- `--mono` (IBM Plex Mono) variable: the page has no code, so no mono font is shipped.
+
 ## [0.8.1] - 2026-12-18
 
 ### Added

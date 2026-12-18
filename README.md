@@ -27,5 +27,9 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - Build: `uv run build.py` · Deploy: `npx wrangler@latest pages deploy site --project-name qabasics --branch main`
 - Dependencies: `uv add <pkg>` · `uv add --dev <pkg>` · `uv remove <pkg>` · `uv tree --outdated` · `uv lock --upgrade`
 
+## Licences
+- Fonts: IBM Plex Sans (© IBM) and Noto Sans Armenian (© The Noto Project Authors), SIL Open Font License 1.1 —
+  texts in `app/static/fonts/OFL-*.txt`; WOFF2 subsets from Fontsource 5.3.1.
+
 ## Rules
 - Project rules 1–19: `CLAUDE.md`. No personal data on the site; texts follow the "reader's benefit" rule; uv for everything Python.

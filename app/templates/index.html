@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ t.meta.title }}{% endblock %}
 {% block description %}{{ t.meta.description }}{% endblock %}
-{% block head %}<link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">{% endblock %}
+{% block head %}<link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">
+  {% set main_font = {"hy": "noto-sans-armenian-400", "ru": "plex-sans-cyrillic-400", "en": "plex-sans-latin-400"}[lang] %}<link rel="preload" href="{{ url_for('static', filename='fonts/' ~ main_font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block body %}
 <a class="skip" href="#main">{{ t.skip }}</a>
 <header class="site-header">

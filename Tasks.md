@@ -7,11 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-5 · Fonts: IBM Plex + Noto Sans Armenian
-`Task · P2 · Claude · — · design, speed`
-Done when: WOFF2 subsets self-hosted in `app/static/fonts/` (Latin + Cyrillic for Plex, Armenian for Noto), `font-display: swap`,
-total fonts ≤ 150 KB, licences (OFL) noted in README.
-
 ### LND-6 · Language switcher
 `Task · P2 · Claude · — · i18n, ux`
 Done when: a switcher in the header on every page goes to the same section in the other language; works without JS.

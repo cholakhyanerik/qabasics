@@ -24,8 +24,10 @@ paths:
   first (Cloudflare Pages Function or Worker), never a self-run server.
 
 ## Design (rule 15) — same family as Erik's other materials (A4 docs: IBM Plex, green accent)
-- Fonts: **IBM Plex Sans** for text, IBM Plex Mono for code. ⚠ IBM Plex has **no Armenian glyphs** → Armenian falls back to
-  **Noto Sans Armenian** (same weight range). Self-host WOFF2 subsets in `app/static/fonts/`, `font-display: swap`.
+- Fonts: **IBM Plex Sans** 400/600/700 (Latin + Cyrillic) and **Noto Sans Armenian** 400/600/700 (IBM Plex has no Armenian),
+  WOFF2 subsets from Fontsource in `app/static/fonts/` with `unicode-range` and `font-display: swap`; each page preloads
+  its main text font. Budget: all fonts ≤ 150 KB (now 140 KB). IBM Plex Mono is not shipped (no code on the page).
+  Update: `npm pack @fontsource/ibm-plex-sans @fontsource/noto-sans-armenian` in the scratchpad, copy the 9 files + LICENSE.
 - Colours: one **green accent** for links, buttons and highlights; dark text on white; light grey cards. Colours and spacing
   as CSS custom properties in one place (`app/static/style.css` `:root`), never literals elsewhere.
 - Calm, readable layout: one column on phones, max ~70 characters per line, big tap targets (≥ 44 px).
