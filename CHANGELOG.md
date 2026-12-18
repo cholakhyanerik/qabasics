@@ -30,6 +30,13 @@ All notable changes to qabasics (the QA lessons landing page). Format: [Keep a C
   version, a line break before Node's «(now»), so version drift was never reported. Now both match, a lost note is a
   warning, and a test keeps them matching. It found Node 26.15.1 at once → CLAUDE.md rule 1 updated.
 
+Deployed 2026-12-19 (wrangler direct upload). Live check on https://qabasics.com/, AM / RU / EN: 200; every approved plan
+sentence (16 lessons · 2 months · 40 000 a month / 80 000 in total one-to-one · 24 000 / 48 000 per person in a group;
+24 lessons · 3 months · 40 000 / 120 000 · 24 000 / 72 000), the new pace and note, and the package's «one month» are on
+the page, no «about»-word in the plan or the package; `www` → 301 to the apex, `qabasics.pages.dev` sends
+`X-Robots-Tag: noindex`, the own domain does not; CSP unchanged. Lighthouse 13.9 mobile on `/hy/`, `/ru/`, `/en/`:
+**100 / 100 / 100 / 100**, LCP 0.9 s, CLS 0, no console errors.
+
 ## [1.13.2] - 2026-12-18
 
 ### Changed
