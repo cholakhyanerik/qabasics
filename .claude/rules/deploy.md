@@ -19,8 +19,10 @@ paths:
 - **Headers:** template `app/templates/_headers.txt` → route `/_headers` → frozen to `site/_headers` (also `robots.txt`,
   `sitemap.xml` from `SITE_URL`). `/*`: CSP `default-src 'none'` + `'self'` for scripts, styles, fonts, images (no inline
   script, style or handler — tested), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS.
-  Cache: HTML = Pages default (revalidate); `/static/*` 1 h (file names carry no hash); `/static/fonts/*` 1 year immutable —
-  rename a font file when it changes. ⚠ Pages **joins** a header set by several matching rules with commas → a narrower
+  Cache: HTML = Pages default (revalidate); CSS / JS linked as `file?v=<content hash>` (`bust_cache` in `app/__init__.py`)
+  → 1 year immutable; fonts 1 year immutable (rename a font file when it changes; no `?v` — the preload URL must equal
+  the CSS one); other static 1 day. Trap (2026-12-18): fixed names + 1 h cache let Chrome pair new HTML with an old
+  `style.css` → the theme button broke. ⚠ Pages **joins** a header set by several matching rules with commas → a narrower
   rule detaches first (`! Cache-Control`), and it must come after the broader rule. Once `SITE_URL` is the own domain, the
   template adds `X-Robots-Tag: noindex` for `qabasics.pages.dev` (no duplicate in search).
 - **404:** `site/404.html` (route `/404.html`, three languages, `noindex`) — without it Pages serves the home page with 200

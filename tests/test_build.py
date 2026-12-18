@@ -7,7 +7,7 @@ from pathlib import Path
 from app import LANGS
 from scripts.checks import personal_hits
 
-LINK = re.compile(r'(?:href|src)="(/[^"#]*)"')
+LINK = re.compile(r'(?:href|src)="(/[^"#?]*)')
 
 
 def test_every_language_is_built(built: Path):
@@ -80,3 +80,13 @@ def test_contact_button_opens_the_ad_in_the_page_language(built: Path):
         html = (built / lang / "index.html").read_text(encoding="utf-8")
         prefix = "" if lang == "hy" else f"{lang}/"
         assert f'href="https://www.list.am/{prefix}item/{item}"' in html, lang
+
+
+def test_css_and_js_urls_change_with_their_content(built: Path):
+    """Every CSS / JS link carries ?v=<hash of the file>, so new HTML never meets an old cached file."""
+    import hashlib
+    for page in built.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for path, v in re.findall(r'(?:href|src)="(/static/[^"?]+\.(?:css|js))\?v=([0-9a-f]+)"', html):
+            assert hashlib.sha256((built / path.lstrip("/")).read_bytes()).hexdigest().startswith(v), (page, path)
+        assert not re.search(r'(?:href|src)="/static/[^"?]+\.(?:css|js)"', html), f"unversioned CSS/JS in {page}"

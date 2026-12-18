@@ -2,6 +2,16 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.16.1] - 2026-12-18
+
+### Fixed
+- **Theme toggle broken in Chrome** (Erik): after the theme deploy Chrome used its cached old `style.css` (1 h cache,
+  fixed file name) with the new HTML, so the button had no styles and the dark palette was missing. CSS and JS are now
+  linked as `file?v=<content hash>` (`url_defaults` in the app factory) and cached for a year as immutable; HTML still
+  revalidates, so a new page always loads its own CSS. Other static files 1 day; fonts unchanged.
+- Theme icons have `width` / `height` in the HTML, so the button keeps its size even without CSS.
+- Test: every CSS / JS link carries the hash of the file it points to (41 tests). Deployed and checked live.
+
 ## [0.16.0] - 2026-12-18
 
 ### Added

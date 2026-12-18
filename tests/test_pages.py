@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from app import LANGS
@@ -53,7 +55,7 @@ def test_theme_toggle(client, lang):
     html = client.get(f"/{lang}/").get_data(as_text=True)
     assert '<button class="theme" type="button" aria-pressed="false" aria-label="' in html and " hidden>" in html
     head = html[:html.index("</head>")]
-    assert '<script src="/static/theme.js"></script>' in head  # classic, blocking: no flash of the wrong theme
+    assert re.search(r'<script src="/static/theme\.js\?v=[0-9a-f]+"></script>', head)  # classic, blocking: no flash
     assert head.count('name="theme-color"') == 2
 
 

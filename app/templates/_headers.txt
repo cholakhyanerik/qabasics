@@ -11,9 +11,18 @@
   Strict-Transport-Security: max-age=31536000
 
 /static/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=86400
 
 /static/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS and JS are linked as file.css?v=<content hash> (app/__init__.py bust_cache) → a change means a new URL.
+/static/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/static/*.js
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 {% if not config.SITE_URL.endswith(".pages.dev") %}

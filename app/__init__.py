@@ -1,7 +1,9 @@
 """qabasics — Flask app factory. The app is frozen to static HTML by `build.py` (Cloudflare Pages serves files only)."""
 from __future__ import annotations
 
+import hashlib
 import json
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +48,18 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     with app.app_context():
         db.create_all()
         seed(content)
+
+    @cache
+    def fingerprint(filename: str) -> str:
+        return hashlib.sha256((Path(app.static_folder) / filename).read_bytes()).hexdigest()[:10]
+
+    @app.url_defaults
+    def bust_cache(endpoint: str, values: dict[str, Any]) -> None:
+        """CSS and JS get ?v=<content hash>: a changed file gets a new URL, so a browser never pairs new HTML with an old
+        cached style.css (2026-12-18: Chrome kept the old CSS and the theme button broke). Fonts are left alone: the
+        preload URL must equal the one in style.css."""
+        if endpoint == "static" and values.get("filename", "").endswith((".css", ".js")) and "v" not in values:
+            values["v"] = fingerprint(values["filename"])
 
     @app.template_filter("amd")
     def amd(n: int) -> str:
