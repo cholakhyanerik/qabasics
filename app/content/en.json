@@ -1,5 +1,7 @@
 {
   "lang_name": "English",
+  "lang_short": "Eng",
+  "lang_nav": "Language",
   "skip": "Skip to content",
   "meta": {
     "title": "QA lessons from zero: manual testing, automation and AI | qabasics",

@@ -2,6 +2,17 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.10.0] - 2026-12-18
+
+### Added
+- Language switcher (LND-6) in the header of every page: «Հայ / Рус / Eng» links with `hreflang`, `lang`, full name in
+  `title`, `aria-current="page"` on the current one, 44 px tap targets; works without JS. `static/switch-lang.js` adds the
+  section in view (`#prices`, `#faq` …) to the link, so the visitor lands on the same section in the other language.
+- Test: every page links to all three languages and marks exactly its own as current (23 tests).
+
+### Fixed
+- `style.css`: button text colour was a literal `#fff` outside `:root` (design rule) → `--on-accent`.
+
 ## [0.9.0] - 2026-12-18
 
 ### Added

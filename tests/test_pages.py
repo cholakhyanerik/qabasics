@@ -23,3 +23,14 @@ def test_root_offers_every_language(client):
 
 def test_unknown_language_is_404(client):
     assert client.get("/de/").status_code == 404
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_language_switcher(client, lang):
+    """Every page links to all three languages and marks its own one as current (works without JS)."""
+    html = client.get(f"/{lang}/").get_data(as_text=True)
+    nav = html[html.index('<ul class="langs">'):html.index("</nav>")]
+    for other in LANGS:
+        assert f'href="/{other}/"' in nav
+    assert nav.count('aria-current="page"') == 1
+    assert f'href="/{lang}/" hreflang="{lang}" lang="{lang}" title=' in nav.split('aria-current="page"')[0].rsplit("<li>", 1)[1]

@@ -7,10 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-6 · Language switcher
-`Task · P2 · Claude · — · i18n, ux`
-Done when: a switcher in the header on every page goes to the same section in the other language; works without JS.
-
 ### LND-8 · Security headers, robots, sitemap
 `Task · P2 · Claude · — · security, seo`
 Done when: `_headers` per `.claude/rules/deploy.md`, `robots.txt`, `sitemap.xml` (three language URLs) — generated or copied by `build.py`.

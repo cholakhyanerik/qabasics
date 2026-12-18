@@ -1,12 +1,19 @@
 {% extends "base.html" %}
 {% block title %}{{ t.meta.title }}{% endblock %}
 {% block description %}{{ t.meta.description }}{% endblock %}
-{% block head %}<link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">
+{% block head %}<script type="module" src="{{ url_for('static', filename='switch-lang.js') }}"></script>
+  <link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">
   {% set main_font = {"hy": "noto-sans-armenian-400", "ru": "plex-sans-cyrillic-400", "en": "plex-sans-latin-400"}[lang] %}<link rel="preload" href="{{ url_for('static', filename='fonts/' ~ main_font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block body %}
 <a class="skip" href="#main">{{ t.skip }}</a>
 <header class="site-header">
   <p class="brand">qa<span>basics</span></p>
+  <nav aria-label="{{ t.lang_nav }}">
+    <ul class="langs">
+      {% for l in langs %}<li><a href="{{ url_for('main.page', lang=l) }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ content[l].lang_name }}"{% if l == lang %} aria-current="page"{% endif %}>{{ content[l].lang_short }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
 </header>
 <main id="main">
   <section id="hero" class="hero" aria-labelledby="hero-title">
