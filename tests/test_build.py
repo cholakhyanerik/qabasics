@@ -42,3 +42,14 @@ def test_no_direct_contact_links(built: Path):
 def test_ad_url_is_a_list_am_ad():
     from app import AD_URL
     assert AD_URL == "" or re.fullmatch(r"https://www\.list\.am/(?:[a-z]{2}/)?item/\d+", AD_URL), AD_URL
+
+
+def test_sharing_preview(built: Path):
+    """Every page names its own 1200×630 PNG preview, and the file exists with that size."""
+    import struct
+    for lang in LANGS:
+        html = (built / lang / "index.html").read_text(encoding="utf-8")
+        assert f'/static/og/og-{lang}.png"' in html and 'property="og:title"' in html and "summary_large_image" in html
+        png = (built / "static" / "og" / f"og-{lang}.png").read_bytes()
+        assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630)
+    assert (built / "static" / "favicon.svg").is_file()

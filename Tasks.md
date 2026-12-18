@@ -7,11 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-9 · SEO and sharing preview
-`Task · P2 · Claude · — · seo`
-Done when: title and description per language, Open Graph / Twitter tags, OG image 1200×630 (WebP + PNG) from
-`docs/assets/og-source.png`.
-
 ### LND-10 · Review and Lighthouse
 `Task · P2 · Claude · — · quality`
 Done when: agent `site-reviewer` says "OK to deploy"; Lighthouse mobile ≥ 95 in all four categories (local), results in CHANGELOG.

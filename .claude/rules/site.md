@@ -50,5 +50,8 @@ paths:
 
 ## Speed and accessibility (rule 3)
 - Target: Lighthouse ≥ 95 in all four categories on mobile. No front-end framework; JS only where it helps (language pick).
-- Images: WebP/AVIF with width/height set; the OG image is made from `docs/assets/og-source.png` (converted).
+- Images: WebP/AVIF with width/height set. Sharing previews `app/static/og/og-<lang>.png` (1200×630, PNG because link
+  scrapers read it everywhere) are made by `uv run scripts/og.py` from `meta.og` in the JSON, in the look of
+  `docs/assets/og-source.png` (4:3, so not cropped); re-run after changing `meta.og` or the palette.
+- SEO: per-language `meta.title` ≤ 70 and `meta.description` ≤ 160 chars (tested); OG + Twitter tags live in `base.html`, so `/` has a preview too.
 - Semantic HTML (`header`, `main`, `section`, `h1`–`h3` in order), alt texts, visible focus, contrast ≥ 4.5:1.

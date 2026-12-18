@@ -41,3 +41,11 @@ def test_price_never_wraps(client, lang):
 @pytest.mark.parametrize("lang", LANGS)
 def test_first_30_minutes_free_is_said(app, lang):
     assert any("30" in note for note in app.extensions["content"][lang]["prices"]["notes"])
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_search_snippet_lengths(app, lang):
+    """Titles and descriptions short enough not to be cut in search results and link previews."""
+    meta = app.extensions["content"][lang]["meta"]
+    assert 20 <= len(meta["title"]) <= 70, meta["title"]
+    assert 50 <= len(meta["description"]) <= 160, meta["description"]

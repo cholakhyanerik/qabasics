@@ -5,7 +5,18 @@
   "skip": "Skip to content",
   "meta": {
     "title": "QA lessons from zero: manual testing, automation and AI | qabasics",
-    "description": "Learn to test websites and web apps from zero, online, in Armenian or Russian. The first 30 minutes are free."
+    "description": "Learn to test websites and web apps from zero, online, in Armenian or Russian. The first 30 minutes are free.",
+    "og": {
+      "title": "QA lessons from zero",
+      "subtitle": "Manual testing, automation and AI · online",
+      "chips": [
+        "Test cases",
+        "DevTools",
+        "API, Postman",
+        "Junior QA"
+      ],
+      "alt": "QA lessons from zero: manual testing, automation and AI, online"
+    }
   },
   "hero": {
     "title": "Want to get into QA but don't know where to start?",

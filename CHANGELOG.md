@@ -2,6 +2,20 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.12.0] - 2026-12-18
+
+### Added
+- SEO and sharing preview (LND-9): per-language title and description (≤ 70 / ≤ 160 chars, tested); Open Graph
+  (type, site name, title, description, URL, image 1200×630 + alt, locale + alternates) and `twitter:card` in `base.html`,
+  so `/` has a preview too; `favicon.svg` (white check mark on the green accent) and `theme-color`.
+- `scripts/og.py` (stdlib + headless Chrome / Edge): renders `app/static/og/og-<lang>.png` (≈ 39 KB each) from `meta.og`
+  in the look of `docs/assets/og-source.png`, with the site fonts as data URIs.
+- Tests: preview tag and a real 1200×630 PNG for every language, favicon present, snippet lengths (31 tests).
+
+### Decisions
+- PNG only for previews (no WebP): every link scraper reads PNG. The 4:3 source image is not cropped; the card is
+  re-composed at 1.91:1 in the same design.
+
 ## [0.11.0] - 2026-12-18
 
 ### Added
