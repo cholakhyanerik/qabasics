@@ -2,6 +2,15 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.8.0] - 2026-12-18
+
+### Added
+- `app/static/style.css` (LND-4): project design — palette of Erik's CV (`--accent #0f6e52`, ink, text, muted, rule) and
+  spacing as `:root` variables only; mobile-first single column, two cards side by side from 48 rem; cards for the learning
+  blocks (automation card on the light-green box colour) and prices; pill buttons ≥ 48 px; FAQ on native `<details>`
+  (no JS); visible `:focus-visible` ring; skip link (`skip` text in all three languages); reduced-motion respected.
+- Checked by screenshots at 360 px (iframe: headless Chrome won't go below ~500 px) and 1280 px in RU and HY.
+
 ## [0.7.0] - 2026-12-18
 
 ### Added

@@ -7,11 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-4 · Styles in the project design
-`Task · P1 · Claude · — · design`
-Done when: `app/static/style.css` with `:root` variables (green accent, greys, spacing), mobile-first one column, cards for
-the two blocks and prices, visible focus; looks right at 360 px and 1280 px.
-
 ### LND-5 · Fonts: IBM Plex + Noto Sans Armenian
 `Task · P2 · Claude · — · design, speed`
 Done when: WOFF2 subsets self-hosted in `app/static/fonts/` (Latin + Cyrillic for Plex, Armenian for Noto), `font-display: swap`,
