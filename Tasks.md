@@ -18,7 +18,7 @@ Done when:
 - [x] Sitemap submitted 2026-12-18 as the **full URL** `https://qabasics.com/sitemap.xml` (a Domain property has no prefix:
       a first try with `https://qabasics.com/` gave "1 error" — remove it via the sitemap's own page → ⋮ → Remove).
       "Couldn't fetch" with an empty "Last read" right after submitting = not read yet → recheck in 1–3 days for Success, 3 pages.
-- [ ] URL inspection → Request indexing for `https://qabasics.com/hy/`, `/ru/`, `/en/` (Erik).
+- [x] Indexing requested for `https://qabasics.com/hy/`, `/ru/`, `/en/` (Erik, 2026-12-18) → check in a few days: Pages report / `site:qabasics.com`.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
