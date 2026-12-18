@@ -23,12 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-17 · Block email spoofing from @qabasics.com
-`Task · P2 · Erik · — · security`
-Why: the domain has no mailboxes, so anyone could send mail "from" `…@qabasics.com` (e.g. fake payment requests to students).
-Done when: Cloudflare → `qabasics.com` → DNS → Records → two TXT records: name `@`, content `v=spf1 -all`; name `_dmarc`,
-content `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;` — and Claude sees both via DNS (missing on 2026-12-18).
-
 ## Waiting
 
 ## Backlog

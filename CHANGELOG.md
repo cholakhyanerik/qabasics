@@ -2,6 +2,15 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.0.2] - 2026-12-18
+
+### Security
+- **No spoofed mail from `@qabasics.com`** (LND-17): Erik added TXT `v=spf1 -all` and `_dmarc`
+  `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;` in Cloudflare DNS; checked via Cloudflare and Google DNS.
+
+### Changed
+- LND-16: Search Console verified, sitemap submitted (full URL), indexing requested for the three language pages.
+
 ## [1.0.1] - 2026-12-18
 
 ### Changed

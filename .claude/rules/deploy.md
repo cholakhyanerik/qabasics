@@ -19,6 +19,8 @@ paths:
   `A www 192.0.2.1` (placeholder) + Redirect Rule (wildcard) `http*://www.*` → `https://${2}`, 301, preserve query string.
   The dashboard warns "may not apply to http" for `http*` — ignore and deploy (tested: http and https www → 301).
   `SITE_URL = https://qabasics.com`; `qabasics.pages.dev` stays reachable but sends `X-Robots-Tag: noindex`.
+  Other TXT records: `google-site-verification=…` (Search Console, keep), `v=spf1 -all` and `_dmarc`
+  `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;` — the domain sends no mail, so nobody can send mail "from" it.
 - **Trap (2026-12-18):** a domain looked up before it was registered stays "not found" in the laptop's / ISP's DNS cache
   for a while (`curl: (6) Could not resolve host`). Test with `curl --doh-url https://cloudflare-dns.com/dns-query …`
   before debugging; `ipconfig /flushdns` needs an admin shell. The home router (`192.168.15.1`) cached it too: Chrome showed
