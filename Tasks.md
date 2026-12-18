@@ -12,8 +12,11 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ### LND-0 · Buy qabasics.com
 `Waiting · P1 · Erik · — · domain`
-Done when: Erik buys `qabasics.com` in Cloudflare Registrar (≈ $11.17/yr; still free on 2026-12-18 at the last recheck — Claude rechecks right before);
-Claude connects it (skill `deploy`, step 5) and switches `SITE_URL` in `app/__init__.py` (canonical, hreflang, sitemap).
+**Bought by Erik 2026-12-18** (Cloudflare Registrar, auto-renew on, Cloudflare nameservers). `SITE_URL` switched to
+`https://qabasics.com` and deployed the same day (canonical, hreflang, sitemap, OG; `pages.dev` answers `noindex`).
+Done when: Erik attaches the domain in the dashboard (Workers & Pages → qabasics → Custom domains → `qabasics.com`; then
+`www` → apex redirect: proxied `A www 192.0.2.1` + Redirect Rule `http*://www.*` → `https://${2}`, 301) and
+`https://qabasics.com/hy/` answers 200.
 **Version 1.0 = this card** (site is live on qabasics.pages.dev since 2026-12-18); LND-16 can follow 1.0.
 
 ## Backlog

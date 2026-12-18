@@ -2,6 +2,16 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.17.0] - 2026-12-18
+
+### Changed
+- **Own domain** (LND-0): Erik bought `qabasics.com` (Cloudflare Registrar). `SITE_URL` is now `https://qabasics.com`, so
+  canonical, hreflang, sitemap, robots and OG links point to it; `qabasics.pages.dev` answers `X-Robots-Tag: noindex`
+  (no duplicate in search). Deployed; the domain is being attached to the Pages project.
+
+### Added
+- Test: only the `pages.dev` copy carries `noindex`, never the real site (42 tests).
+
 ## [0.16.3] - 2026-12-18
 
 ### Changed

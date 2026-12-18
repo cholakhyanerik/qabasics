@@ -12,7 +12,7 @@ from flask import Flask
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("hy", "ru", "en")  # Armenian first: the default language (rule 14)
 DEFAULT_LANG = "hy"
-SITE_URL = "https://qabasics.pages.dev"  # switch to https://qabasics.com once the domain is live (LND-0)
+SITE_URL = "https://qabasics.com"  # own domain since 2026-12-18 (LND-0); qabasics.pages.dev gets noindex (_headers)
 AD_URL = "https://www.list.am/item/995486305"  # direct link to Erik's list.am ad (LND-7); empty → the ad title is shown instead
 
 

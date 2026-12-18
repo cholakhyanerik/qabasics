@@ -57,6 +57,15 @@ def test_robots_and_sitemap(app, built: Path):
     assert locs == [f"{site}/{lang}/" for lang in LANGS]
 
 
+def test_pages_dev_copy_is_kept_out_of_search(app, built: Path):
+    """Own domain live (LND-0) → only qabasics.pages.dev says noindex, never the real site (no duplicate in search)."""
+    assert not app.config["SITE_URL"].endswith(".pages.dev")
+    r = rules((built / "_headers").read_text(encoding="utf-8"))
+    assert r["https://qabasics.pages.dev/*"] == ["X-Robots-Tag: noindex"]
+    others = [h for pattern, hs in r.items() if pattern != "https://qabasics.pages.dev/*" for h in hs]
+    assert not any(h.lower().startswith("x-robots-tag") for h in others)
+
+
 def test_csp_lets_the_page_read_its_own_robots_txt(built: Path):
     """Lighthouse fetches /robots.txt from the page; with default-src 'none' that needs connect-src 'self'."""
     csp = next(h for h in rules((built / "_headers").read_text(encoding="utf-8"))["/*"] if h.startswith("Content-Security-Policy:"))
