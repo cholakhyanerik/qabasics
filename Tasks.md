@@ -11,12 +11,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 `Task · P1 · Claude · — · content, i18n`
 Done when: `docs/content.hy.md` and `docs/content.en.md` mirror LND-1 section by section (agent `translator`); Armenian checked against the ad's terms.
 
-### LND-3 · Flask app skeleton + build
-`Task · P1 · Claude · — · site`
-Done when: `app/__init__.py` (app factory, config), `app/views.py` (`/<lang>/` for hy, ru, en; `/` → language pick),
-`templates/base.html` + `index.html` (semantic sections, `<html lang>`, `hreflang`), `build.py` freezes to `site/`;
-`uv run flask --app app run` and `uv run build.py` work; `checks.py all` green.
-
 ### LND-13 · Content models and data
 `Task · P1 · Claude · — · site, content`
 Done when: `app/models.py` — Flask-SQLAlchemy `Topic`, `Price`, `Faq` (`lang`, `position`, SQLAlchemy 2 style);
@@ -73,5 +67,5 @@ Done when: list.am rules on external links checked (Claude); if allowed, Erik ad
 ### LND-0 · Buy qabasics.com
 `Waiting · P1 · Erik · — · domain`
 Done when: Erik buys `qabasics.com` in Cloudflare Registrar (≈ $11.17/yr; free on 2026-12-18 — Claude rechecks right before);
-Claude connects it (skill `deploy`, step 5).
+Claude connects it (skill `deploy`, step 5) and switches `SITE_URL` in `app/__init__.py` (canonical, hreflang, sitemap).
 Version 1.0 = this card + LND-1…LND-14 done.

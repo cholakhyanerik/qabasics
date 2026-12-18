@@ -16,7 +16,7 @@ paths:
   Never store an API token in a file.
 - **Domain:** `qabasics.com` (Erik's choice 2026-12-18; ≈ $11.17/yr in Cloudflare Registrar) — Erik buys it, then Pages →
   Custom domains (apex + `www` redirect). Until then the site lives on `qabasics.pages.dev`.
-- **Headers** (`app/static/_headers` → copied to `site/_headers` by `build.py`): `Content-Security-Policy` (self only; inline script hashed), `X-Content-Type-Options: nosniff`,
+- **Headers** (`app/static/_headers` → copied to `site/_headers` by `build.py`): `Content-Security-Policy` (self only; no inline scripts), `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, mic, geolocation off),
   long cache for `/static/*`, short for HTML.
 - **Before every deploy:** `uv run pytest` and `uv run scripts/checks.py all` green; the three languages opened locally

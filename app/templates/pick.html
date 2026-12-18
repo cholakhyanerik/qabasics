@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set lang = default %}
+{% block title %}{{ content[default].meta.title }}{% endblock %}
+{% block description %}{{ content[default].meta.description }}{% endblock %}
+{% block head %}<script type="module" src="{{ url_for('static', filename='pick-lang.js') }}"></script>{% endblock %}
+{% block body %}
+<main>
+  <h1>qabasics</h1>
+  <ul>
+    {% for l in langs %}<li><a href="{{ url_for('main.page', lang=l) }}" hreflang="{{ l }}" lang="{{ l }}">{{ content[l].lang_name }}</a></li>
+    {% endfor %}
+  </ul>
+</main>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t.meta.title }}{% endblock %}
+{% block description %}{{ t.meta.description }}{% endblock %}
+{% block head %}<link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">{% endblock %}
+{% block body %}
+<header>
+  <p>qabasics</p>
+</header>
+<main>
+  <section id="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">{{ t.hero.title }}</h1>
+  </section>
+</main>
+{% endblock %}

@@ -15,7 +15,9 @@ paths:
   `mapped_column`, `db.select`). Data lives in `app/content/<lang>.json` (reviewable in git); `build.py` seeds an in-memory
   SQLite (`sqlite://`) and freezes — no `.db` file in git, no server database.
 - Python tooling: **uv only** (rule 19) — `uv add` / `uv remove` / `uv sync` / `uv run`; no pip, no requirements.txt.
-- **Frozen-Flask** writes `site/` with `FREEZER_RELATIVE_URLS`; a register generator yields the three languages.
+- **Frozen-Flask** writes `site/` with root-relative URLs (`/hy/`; `FREEZER_RELATIVE_URLS` off: relative links end in
+  `index.html`, which Pages answers with a 308); a register generator yields the three languages. Language pick on `/` is
+  `static/pick-lang.js` (a file, not inline: CSP stays `script-src 'self'` without hashes).
 - Front end: plain HTML, CSS, vanilla JS (ES modules, no bundler); **no Angular / React / Vue / jQuery / CSS frameworks**.
 - If a dynamic feature is ever needed (e.g. a sign-up form), store no student data without a privacy note; decide with Erik
   first (Cloudflare Pages Function or Worker), never a self-run server.
@@ -30,8 +32,8 @@ paths:
 
 ## Languages (rule 14)
 - One template for all languages; texts in `app/content/<lang>.json` with the same keys; output `site/hy|ru|en/` holds the same files; `<html lang="hy|ru|en">`; `hreflang` links between them.
-- `/` (`site/index.html`) sends the visitor to `/hy/` by default (`Accept-Language` is not available on static Pages → a tiny
-  inline script picks `ru` / `en` from `navigator.languages`, with a visible language switcher as the fallback).
+- `/` (`site/index.html`) sends the visitor to `/hy/` by default (`Accept-Language` is not available on static Pages →
+  `static/pick-lang.js` picks `ru` / `en` from `navigator.languages`; without JS the page shows three language links).
 - Armenian terms as in the ad (`docs/ad.md`); English is plain and simple.
 - `scripts/checks.py` fails when a file exists in one language only.
 

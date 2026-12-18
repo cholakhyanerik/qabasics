@@ -2,6 +2,19 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.5.0] - 2026-12-18
+
+### Added
+- Flask app skeleton (LND-3): `app/__init__.py` (app factory, `LANGS`, `SITE_URL`), `app/views.py` (`/` language pick,
+  `/<lang>/` page, 404 for other languages), Jinja `base.html` (`<html lang>`, `hreflang` + `x-default`), `index.html`
+  (canonical, first section), `pick.html` + `static/pick-lang.js` (browser language → `/hy|ru|en/`; plain links without JS),
+  placeholder `app/content/<lang>.json`; `build.py` freezes everything to `site/` with Frozen-Flask.
+
+### Decisions
+- Root-relative URLs (`/hy/`), not `FREEZER_RELATIVE_URLS`: relative links end in `index.html`, which Pages answers with a 308.
+- Language pick is a static JS file, not an inline script, so the CSP stays `script-src 'self'` with no hashes.
+- `SITE_URL` = `https://qabasics.pages.dev` until `qabasics.com` is live (LND-0).
+
 ## [0.4.1] - 2026-12-18
 
 ### Added
