@@ -2,6 +2,20 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.0.0] - 2026-12-18
+
+### Added
+- **Version 1.0 — https://qabasics.com is live** in Armenian, Russian and English. Erik attached the domain to the Pages
+  project (`CNAME @ → qabasics.pages.dev`, proxied) and added the `www` redirect (proxied `A www 192.0.2.1` + Redirect Rule
+  `http*://www.*` → `https://${2}`, 301, query string kept). Checked live: `/hy/`, `/ru/`, `/en/`, sitemap, robots and
+  OG image 200; unknown URL 404; `http://` and `www` → 301 to `https://qabasics.com/…`; CSP, HSTS, nosniff,
+  `X-Frame-Options` present; canonical = own domain; only `qabasics.pages.dev` sends `noindex`.
+- Card LND-17: SPF `-all` + DMARC `reject` so nobody can send mail "from" `@qabasics.com`.
+
+### Changed
+- LND-16 (Search Console, posts) moved to To do — it can start now. Deploy rule and skill describe the live domain setup
+  and the DNS-cache trap (a domain checked before purchase stays "not found" locally for a while).
+
 ## [0.17.0] - 2026-12-18
 
 ### Changed

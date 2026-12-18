@@ -14,8 +14,14 @@ paths:
   deploy a conscious step after the checks.
 - **Login:** `npx wrangler@latest whoami`; not logged in → Erik runs `npx wrangler@latest login` once (browser).
   Never store an API token in a file.
-- **Domain:** `qabasics.com` (Erik's choice 2026-12-18; ≈ $11.17/yr in Cloudflare Registrar) — Erik buys it, then Pages →
-  Custom domains (apex + `www` redirect). Until then the site lives on `qabasics.pages.dev`.
+- **Domain:** `qabasics.com` — Erik's, Cloudflare Registrar (bought 2026-12-18, ≈ $11.17/yr, auto-renew, Cloudflare nameservers).
+  Pages → Custom domains → `qabasics.com` (Cloudflare made `CNAME @ → qabasics.pages.dev`, proxied). `www`: proxied
+  `A www 192.0.2.1` (placeholder) + Redirect Rule (wildcard) `http*://www.*` → `https://${2}`, 301, preserve query string.
+  The dashboard warns "may not apply to http" for `http*` — ignore and deploy (tested: http and https www → 301).
+  `SITE_URL = https://qabasics.com`; `qabasics.pages.dev` stays reachable but sends `X-Robots-Tag: noindex`.
+- **Trap (2026-12-18):** a domain looked up before it was registered stays "not found" in the laptop's / ISP's DNS cache
+  for a while (`curl: (6) Could not resolve host`). Test with `curl --doh-url https://cloudflare-dns.com/dns-query …`
+  before debugging; `ipconfig /flushdns` needs an admin shell.
 - **Headers:** template `app/templates/_headers.txt` → route `/_headers` → frozen to `site/_headers` (also `robots.txt`,
   `sitemap.xml` from `SITE_URL`). `/*`: CSP `default-src 'none'` + `'self'` for scripts, styles, fonts, images (no inline
   script, style or handler — tested), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS.

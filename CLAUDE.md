@@ -1,6 +1,6 @@
 # qabasics — landing page for Erik's QA lessons
 
-**qabasics** (domain `qabasics.com`, Erik's choice 2026-12-18 — not bought yet) is a one-page site for Erik Cholakhyan's paid
+**qabasics** (live at https://qabasics.com since 2026-12-18, version 1.0) is a one-page site for Erik Cholakhyan's paid
 QA lessons (manual testing, automation and AI; online; AM / RU). The page explains what students will learn, the format
 and prices, and how to sign up: phone, Telegram, email or the list.am ad (list.am forbids links from ads to sites → traffic: search, posts).
 **Stack (Erik, 2026-12-18): Python + Flask + Jinja + Flask-SQLAlchemy, managed with uv; plain HTML, CSS and JavaScript — no
@@ -52,7 +52,7 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
     default. Why: Armenian and Russian-speaking students, plus the world.
 15. **Follow the project design** (`.claude/rules/site.md`: IBM Plex + an Armenian-capable fallback, green accent, calm
     cards). Improve UI/UX within that design when possible; never restyle.
-16. **Web = Cloudflare.** Hosting on Cloudflare Pages (project `qabasics`), domain `qabasics.com` via Cloudflare Registrar (Erik buys it).
+16. **Web = Cloudflare.** Hosting on Cloudflare Pages (project `qabasics`), domain `qabasics.com` in Cloudflare Registrar (Erik's, auto-renew).
 17. **CLAUDE.md stays short:** about 200 lines, 400 at most (`checks.py` fails above 400). Only these rules, the architecture
     and pointers; details go to `.claude/rules/*.md` with mandatory `paths:` frontmatter (no `@import`); history goes to
     CHANGELOG and git; README uses short lists. Why: this file loads every session.
