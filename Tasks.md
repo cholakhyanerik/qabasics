@@ -23,11 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-23 · SQL basics in the programme
-`Decision · P3 · Erik · — · content`
-Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
-from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No → nothing changes, card deleted.
-
 ### LND-24 · Reviews — skeleton only
 `Feature · P3 · Claude · — · trust`
 Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
@@ -40,6 +35,12 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-23 · SQL basics in the programme
+`Decision · P3 · Erik · — · content`
+Done when: Erik answers yes / no. Yes → topics in `docs/ad.md` and `learn.manual.items` (3 languages), «no SQL lessons» removed
+from `docs/facts.md`, `docs/posts.md` updated, Erik updates the list.am ad. No → nothing changes, card deleted.
+2026-12-18: no answer yet → nothing changed (site, ad, facts, posts as they were).
 
 ### LND-22 · Schedule and payment
 `Feature · P2 · Erik → Claude · — · prices`
