@@ -6,41 +6,6 @@ Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS /
 Now: bring visitors (list.am forbids links from the ad to other sites, so traffic comes from search and posts — LND-16).
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
-## In progress
-
-### LND-18 · Study plan: lessons per stage and approximate cost
-`Feature · P2 · Claude → Erik · deploy after Erik's OK · content`
-Done in code 2026-12-18 (v1.9.0, not deployed): Erik's plan — pace 2 lessons a week × 60 min (about 8 a month); manual
-testing (with SQL basics, LND-23) about 16 lessons ≈ 2 months; automation + AI about 24 lessons ≈ 3 months; cost =
-lessons × the ad's prices, worded "about". Left: Erik approves the texts → deploy → live check (hy / ru / en) → delete the card.
-
-### LND-19 · Discounted package in «Format and prices»
-`Feature · P2 · Claude → Erik · deploy after Erik's OK · prices`
-Done in code 2026-12-18 (v1.10.0, not deployed): 8 lessons (about a month at 2 a week) — 36 000 AMD one-to-one (instead of
-40 000), 21 600 AMD per person in a group (instead of 24 000); line in `docs/ad.md` (ad text 2.2, AM / RU) and `docs/posts.md`,
-tests compare JSON = ad = posts. Left: Erik approves the texts → deploy → live check → **Erik updates the list.am ad
-himself** (text from `docs/ad.md`) → delete the card.
-
-### LND-20 · «What you will have at the end» — final portfolio project
-`Feature · P3 · Claude → Erik · deploy after Erik's OK · content`
-Done in code 2026-12-18 (v1.11.0, not deployed): Erik's «yes» — test cases, bug reports, automated tests on GitHub; lead
-«a final project you can show at an interview»; fact added to `docs/facts.md`. Left: Erik approves the texts → deploy →
-live check → delete the card.
-
-### LND-22 · Schedule and payment
-`Feature · P2 · Claude → Erik · deploy after Erik's OK · prices`
-Done in code 2026-12-18 (v1.12.0, not deployed): time chosen together with each student; bank transfer to Erik's IP
-(ԱՁ / ИП / individual entrepreneur), details given personally after sign-up — no account number, bank or ՀՎՀՀ anywhere
-(new `checks.py` patterns catch them). Two lines under the prices + one FAQ question. Left: Erik approves the texts →
-deploy → live check → delete the card.
-
-### LND-23 · SQL basics in the programme
-`Decision · P3 · Claude → Erik · deploy after Erik's OK · content`
-Done in code 2026-12-18 (v1.13.0, not deployed): Erik's «yes» — SQL basics (SELECT, WHERE, ORDER BY, JOIN, COUNT, GROUP BY:
-check data in the database after actions on the website) in the manual-testing stage: `learn.manual.items` (AM / RU / EN),
-ad text 2.2 (AM / RU), `docs/posts.md`; «no SQL lessons» removed from `docs/facts.md` (no mobile stays). Left: Erik approves
-the texts → deploy → live check → **Erik updates the list.am ad himself** → delete the card.
-
 ## To do
 
 ### LND-16 · Traffic channels without a link in the ad — search and posts

@@ -14,6 +14,15 @@ All notable changes to qabasics (the QA lessons landing page). Format: [Keep a C
 - `docs/content.<lang>.md` and `docs/posts.md`: «waits for Erik's approval» markers replaced by «approved 2026-12-18».
 - Test: the ad text (AM / RU) lists the page's final-project items word for word (145 tests).
 
+Deployed 2026-12-18 (1.9.0–1.13.2 go live together). Live check on `qabasics.com`, AM / RU / EN (browser user agent):
+200; the plan (16 / 24 lessons, about 2 / 3 months, 80 000 / 48 000 and 120 000 / 72 000 AMD), the package card
+(36 000 / 21 600, instead of 40 000 / 24 000), the final project, schedule and payment (+ FAQ question) and the SQL item
+are shown; no video block; reviews hidden; Erik's hy wording live. `www` → 301 to the apex (path and query kept),
+`qabasics.pages.dev` sends `X-Robots-Tag: noindex`, the own domain does not; CSP unchanged. Lighthouse 13.9 mobile on
+`/hy/`, `/ru/`, `/en/`: **100 / 100 / 100 / 100**, LCP 0.9 s, CLS 0, no console errors, Web Analytics beacon 200 and
+`/cdn-cgi/rum` 204. Cards LND-18, 19, 20, 22, 23 closed. The live list.am ad could not be checked (list.am answers
+automated fetches with 403) — Erik compares it himself.
+
 ## [1.13.1] - 2026-12-18
 
 ### Changed

@@ -5,6 +5,8 @@ Title on list.am: `QA դասեր manual, automation, AI / Уроки QA: manual,
 The text below is version 2.2 (2026-12-18: package, LND-19; SQL basics, LND-23; final project, LND-20) — **Erik updated
 the live ad with it on 2026-12-18** (approved together with site 1.13.2). list.am's autocorrect may change punctuation.
 Change topics or prices here and in the ad together.
+**Trap (2026-12-18):** list.am answers automated fetches with 403 (a Cloudflare challenge) — curl with an honest
+User-Agent and WebFetch both; never try to get around it. Claude cannot read the live ad: Erik compares it himself.
 
 - **Individual lesson:** 60 min, 5 000 AMD · **Group (2–4 people):** 60 min, 3 000 AMD per person
 - **First 30 minutes free** (getting to know each other) · **Online** · **Language:** Armenian or Russian
