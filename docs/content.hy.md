@@ -38,12 +38,12 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - ավտոմատ գործարկել թեստերը GitHub Actions-ում և կարդալ Allure-ի հաշվետվությունները
 - `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
   - `learn.plan.title`: Քանի դաս կպահանջվի
-  - `learn.plan.pace`: Տեմպը՝ շաբաթական 2 դաս՝ 60-ական րոպե, ամսական մոտ 8 դաս։
+  - `learn.plan.pace`: Սովորական տեմպը՝ շաբաթական 2 դաս՝ 60-ական րոպե, ամսական մոտ 8 դաս։
   - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
     «Դասեր՝ մոտ 16 · Տևողությունը՝ մոտ 2 ամիս · Անհատական՝ մոտ 80 000 դրամ · Խմբով՝ մոտ 48 000 դրամ մեկ հոգու համար»;
     «Դասեր՝ մոտ 24 · Տևողությունը՝ մոտ 3 ամիս · Անհատական՝ մոտ 120 000 դրամ · Խմբով՝ մոտ 72 000 դրամ մեկ հոգու համար»
   - `learn.plan.note`: Սա մոտավոր պլան է։ Ավելի ճշգրիտ կասեմ անվճար 30 րոպեի ընթացքում՝ ամեն ինչ կախված է ձեր տեմպից և պրակտիկայից։
-  - `learn.plan.package` (only while there is a package; a link to its card): 8 դասի փաթեթով ավելի էժան է՝ տե՛ս «Զեղչված փաթեթ»։
+  - `learn.plan.package` (only while there is a package; a link to its card): 8 դասի փաթեթով ավելի էժան է՝ տեսե՛ք «Զեղչված փաթեթ»։
 - `learn.interview.title`: Նախապատրաստում հարցազրույցին
 - `learn.interview.text`: Կքննարկենք, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում։
 - `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
@@ -77,8 +77,8 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.format`: Օնլայն
 - `prices.language`: Լեզուն՝ հայերեն կամ ռուսերեն
 - `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
-  - `when_label` + `when`: Երբ են դասերը՝ ժամը ընտրում ենք ձեզ հետ միասին։
-  - `pay_label` + `pay`: Վճարում՝ բանկային փոխանցում իմ ԱՁ-ի հաշվին։ Հաշվի տվյալները կտամ անձամբ՝ գրանցվելուց հետո։
+  - `when_label` + `when`: Դասերի ժամը՝ ընտրում ենք ձեզ հետ միասին։
+  - `pay_label` + `pay`: Վճարում՝ բանկային փոխանցումով իմ ԱՁ-ի հաշվեհամարին։ Հաշվի տվյալները կտամ անձամբ՝ գրանցվելուց հետո։
   - `faq_q` (answer = the two lines): Ե՞րբ են դասերը, և ինչպե՞ս վճարել։
 
 ## 6. Հարցեր — `faq`

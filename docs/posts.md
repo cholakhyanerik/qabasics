@@ -30,7 +30,7 @@ Erik's approval:** the package lines (LND-19) and the SQL line (LND-23). Wording
 • գրել չեկ-լիստեր, թեստ-քեյսեր և բագ-ռեպորտներ
 • գտնել սխալներ DevTools-ում (բրաուզերի մշակողի գործիքներ)
 • թեստավորել API (ինչպես է կայքը տվյալներ փոխանակում սերվերի հետ) և պարզ ստուգումներ անել Postman-ում
-• գրել պարզ SQL հարցումներ և ստուգել տվյալները բազայում
+• գրել պարզ SQL հարցումներ (տվյալների բազայի հետ աշխատելու լեզու) և ստուգել տվյալները բազայում
 • վարել առաջադրանքներ և թեստ-քեյսեր Jira-ում և TestRail-ում
 • AI-ի օգնությամբ (Claude Code, Cursor) գրել ավտոթեստեր՝ Python + Pytest + Selenium, և ստուգել AI-ի գրած կոդը
 • իմանալ, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում
@@ -62,7 +62,7 @@ IT-ում փորձ պետք չէ։ Սկսում ենք զրոյից և բացա�
 • писать чек-листы, тест-кейсы и баг-репорты
 • находить ошибки в DevTools (инструменты разработчика в браузере)
 • тестировать API (как сайт обменивается данными с сервером) и делать простые проверки в Postman
-• писать простые SQL-запросы и проверять данные в базе
+• писать простые запросы на SQL (язык для работы с базой данных) и проверять данные в базе
 • вести задачи и тест-кейсы в Jira и TestRail
 • писать автотесты на Python + Pytest + Selenium с помощью AI (Claude Code, Cursor) и проверять код, который написал AI
 • знать, что спрашивают на собеседовании на Junior QA и Junior QA Automation
@@ -94,7 +94,7 @@ What you will be able to do:
 • write checklists, test cases and bug reports
 • find errors in DevTools (the browser's developer tools)
 • test APIs (how a website exchanges data with its server) and make simple checks in Postman
-• write simple SQL queries and check the data in the database
+• write simple SQL queries (the language for working with databases) and check the data in the database
 • keep tasks and test cases in Jira and TestRail
 • write automated tests in Python + Pytest + Selenium with the help of AI (Claude Code, Cursor), and check the code AI wrote
 • know what they ask at Junior QA and Junior QA Automation interviews

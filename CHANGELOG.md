@@ -2,6 +2,25 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.13.1] - 2026-12-18
+
+### Changed
+- Texts after an independent review (site-reviewer + translator, before Erik's approval):
+  - hy payment: «բանկային փոխանցումով իմ ԱՁ-ի հաշվեհամարին» (the old «հաշվին» could read as «at my IP's expense»);
+    label «Դասերի ժամը՝» instead of the question-like «Երբ են դասերը՝»; polite «տեսե՛ք» in the plan's package link.
+  - Pace: «Обычный темп» / «Սովորական տեմպը» / "Usual pace" — the plan's note says everything depends on the student's pace.
+  - ru «Срок: около {n} месяцев» instead of «По времени»; en SQL item and package link reworded.
+  - `docs/ad.md` (hy SQL bullet: no comma that read as one more keyword); `docs/posts.md`: the SQL line explains SQL for
+    beginners, like the API line; `docs/facts.md`: the final project can be shown «e.g. at an interview».
+
+### Security
+- `scripts/checks.py` also catches Armenian bank names (Latin, Armenian, Cyrillic), SWIFT codes of Armenian banks and
+  10–12-digit or spaced tax IDs — Erik: no account number, bank or ՀՎՀՀ anywhere. CLAUDE.md rule 9 names bank details.
+- Tests: bank names, SWIFT and long tax IDs caught, ordinary text not; the package card's «about a month» = the plan's
+  lessons a month (143 tests).
+
+Not deployed: waits for Erik's OK on the texts.
+
 ## [1.13.0] - 2026-12-18
 
 ### Added

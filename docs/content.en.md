@@ -24,7 +24,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - write bug reports: steps, severity and priority (how serious and how urgent a bug is), screenshots
   - find errors in DevTools (the browser's developer tools): the Console and requests in Network
   - test APIs (how a website exchanges data with its server) and make simple checks in Postman
-  - write simple SQL queries (the language for working with a database): SELECT, WHERE, ORDER BY, JOIN, COUNT and GROUP BY — and check the data in the database after actions on the website (**new, LND-23 — waits for Erik's approval**)
+  - write simple SQL queries (the language for working with databases): SELECT, WHERE, ORDER BY, JOIN, COUNT and GROUP BY — and check the data in the database after you do something on the website (**new, LND-23 — waits for Erik's approval**)
   - keep tasks and test cases in Jira and TestRail, work in a Scrum team
 - `learn.auto.title`: Automation and AI — after the basics
 - `learn.auto.items`:
@@ -37,12 +37,12 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - run tests automatically in GitHub Actions and read Allure reports
 - `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
   - `learn.plan.title`: How many lessons you will need
-  - `learn.plan.pace`: Pace: 2 lessons a week, 60 minutes each, about 8 a month.
+  - `learn.plan.pace`: Usual pace: 2 lessons a week, 60 minutes each, about 8 a month.
   - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
     "Lessons: about 16 · Duration: about 2 months · One-to-one: about 80 000 AMD · In a group: about 48 000 AMD per person";
     "Lessons: about 24 · Duration: about 3 months · One-to-one: about 120 000 AMD · In a group: about 72 000 AMD per person"
   - `learn.plan.note`: This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.
-  - `learn.plan.package` (only while there is a package; a link to its card): The 8-lesson package costs less — see “Discount package”.
+  - `learn.plan.package` (only while there is a package; a link to its card): Lessons cost less in the 8-lesson package — see “Discount package”.
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
 - `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):

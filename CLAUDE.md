@@ -34,7 +34,7 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
    `pyproject.toml` `version` stay equal. Why: docs never lag.
 8. **Commit and push after every task, without asking** (`gh` is logged in; remote `origin` = the public repo above).
    Conventional Commits with scope `site`, e.g. `feat(site): …`; never `--no-verify`. Why: nothing gets lost.
-9. **Security is a top priority.** The repo and the site are public: no address, ID numbers, private documents, secrets or
+9. **Security is a top priority.** The repo and the site are public: no address, ID numbers, bank details (account, bank, ՀՎՀՀ), private documents, secrets or
    tokens — in files or commit messages. **Only exception: Erik's published contacts** (phone, Telegram, email — Erik,
    2026-12-18) in `app/content/contact.json`; checks and tests allow exactly those values, any other phone or email fails.
    Strict security headers (`_headers`).

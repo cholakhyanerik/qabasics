@@ -114,6 +114,18 @@ def test_plan_points_to_the_package_only_while_there_is_one(render, app, lang):
     assert 'href="#package"' not in hidden
 
 
+@pytest.mark.parametrize("lang", LANGS)
+def test_package_note_matches_the_plan(app, lang):
+    """«About a month at 2 lessons a week»: the package's lessons = the plan's lessons a month, and the per-week number in
+    the note is the one in the pace sentence."""
+    import re
+    t = app.extensions["content"][lang]
+    pk, plan = t["prices"]["package"], t["learn"]["plan"]
+    if pk["count"]:
+        assert pk["count"] == plan["per_month"]
+        assert set(re.findall(r"\d+", pk["note"])) <= set(re.findall(r"\d+", plan["pace"]))
+
+
 def test_package_without_group_price(render):
     html = render("ru", {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": None}})
     card = html[html.index('id="package"'):]

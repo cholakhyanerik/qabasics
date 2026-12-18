@@ -55,6 +55,15 @@ def test_bank_details_are_caught():
     assert hits == ["bank account or card number", "bank account or card number", "tax ID (ՀՎՀՀ / ИНН / TIN)"]
     assert not personal_hits("8 lessons · 36 000 AMD · 21 600 AMD · 2026-12-18 · 60 minutes")
 
+
+def test_bank_names_swift_and_long_tax_ids_are_caught():
+    """Erik, 2026-12-18: not even the bank's name goes on the site or into the repo."""
+    names = ["Amer" + "iabank", "Ards" + "hinbank", "AC" + "BA", "Ինեկո" + "բանկ", "Эвока" + " Банк", "Convers" + "e Bank"]
+    swift, tin = "ARMI" + "AM22", "ИНН" + ": 0123" + " 4567 89"
+    for text in [*names, f"SWIFT {swift}", tin]:
+        assert personal_hits(f"pay at {text} please"), text
+    assert not personal_hits("Bank transfer to my account · банковским переводом · բանկային փոխանցումով · PROGRAMME · STREAMING")
+
 def test_ad_url_is_a_list_am_ad():
     from app import AD_URL
     assert AD_URL == "" or re.fullmatch(r"https://www\.list\.am/(?:[a-z]{2}/)?item/\d+", AD_URL), AD_URL

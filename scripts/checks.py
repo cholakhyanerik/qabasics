@@ -33,7 +33,14 @@ PERSONAL = {
     "email address": re.compile(r"\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b", re.I),
     "passport-like number": re.compile(r"\b[A-Z]{2}\d{7}\b"),
     "bank account or card number": re.compile(r"\b\d{4}(?:[ -]?\d{4}){3}\b"),  # 16 digits (Armenian accounts, cards)
-    "tax ID (ՀՎՀՀ / ИНН / TIN)": re.compile(r"(?:ՀՎՀՀ|ИНН|\bTIN\b|tax ID)\D{0,5}\d{8}\b", re.I),
+    "tax ID (ՀՎՀՀ / ИНН / TIN)": re.compile(r"(?:ՀՎՀՀ|ИНН|\bTIN\b|tax ID)\D{0,15}\d(?:[ -]?\d){7,11}\b", re.I),
+    "SWIFT code of an Armenian bank": re.compile(r"\b[A-Z]{4}AM[A-Z0-9]{2}(?:[A-Z0-9]{3})?\b"),
+    "bank name (bank details are given in person)": re.compile(
+        r"\b(?:ameria\s?bank|ameria|ardshin\s?bank|ardshin|acba|ineco\s?bank|evoca\s?bank|converse\s?bank|unibank|id\s?bank"
+        r"|ararat\s?bank|armeconombank|fast\s?bank|artsakhbank|armswissbank|amio\s?bank|byblos|hsbc|vtb|mellat"
+        r"|Ամերիա\s?բանկ|Արդշին\s?բանկ|ԱԿԲԱ|Ինեկո\s?բանկ|Էվոկա\s?բանկ|Կոնվերս\s?բանկ|Յունի\s?բանկ|Արարատ\s?բանկ"
+        r"|Հայէկոնոմ\s?բանկ|Ֆասթ\s?բանկ|Ամիո\s?բանկ|Америя?\s?банк|Ардшин\s?банк|АКБА|Инеко\s?банк|Эвока\s?банк"
+        r"|Конверс\s?банк|Юни\s?банк|Арарат\s?банк|Армэконом\s?банк|Фаст\s?банк|Амио\s?банк|ВТБ)\b", re.I),
     "token-like string": re.compile(r"\b(?:ghp_|github_pat_|sk-[a-z0-9]|AKIA|xox[bp]-)[A-Za-z0-9_-]{10,}"),
 }
 

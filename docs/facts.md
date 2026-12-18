@@ -11,7 +11,7 @@ don't write it; ask Erik first.
 - Languages for lessons: Armenian (native) and Russian.
 - **SQL basics are a lesson topic** (Erik, 2026-12-18, LND-23) in the manual-testing stage: SELECT, WHERE, ORDER BY, JOIN,
   COUNT, GROUP BY — to check data in the database after actions on the website (topic as in `docs/ad.md`).
-- **Final project** (Erik, 2026-12-18, LND-20): the lessons end with a final project the student can show —
+- **Final project** (Erik, 2026-12-18, LND-20): the lessons end with a final project the student can show (e.g. at an interview) —
   test cases, bug reports and automated tests on GitHub.
 - **Schedule and payment** (Erik, 2026-12-18, LND-22): the lesson time is chosen together with each student; payment by
   bank transfer to Erik's IP account (individual entrepreneur — hy ԱՁ, ru ИП). **Bank details (account number, bank,
