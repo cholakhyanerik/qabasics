@@ -10,4 +10,5 @@ Only these facts (all also stated in his public CV and the ad). Anything else ab
 - Languages for lessons: Armenian (native) and Russian.
 
 **Editorial policy for the site:** no job guarantee; no mobile-app or SQL lessons; no claims of years of teaching;
-lessons are online; contact only through the list.am ad (no phone or email on the site).
+lessons are online; contacts on the site: only those in `app/content/contact.json` (phone, Telegram, email — Erik, 2026-12-18)
+and the list.am ad.

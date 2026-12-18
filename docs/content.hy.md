@@ -81,13 +81,13 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 ## 7. Կապ — `contact`
 
 - `contact.title`: Գրանցվել
-- `contact.text`: Գրեք ինձ list.am-ի հայտարարության միջոցով, և կպայմանավորվենք անվճար 30 րոպեի ժամը։
+- `contact.text`: Զանգահարեք կամ գրեք Telegram-ով, էլ. փոստով կամ list.am-ի միջոցով, և կպայմանավորվենք անվճար 30 րոպեի ժամը։
+- `contact.call` / `contact.telegram` / `contact.email`: Զանգահարել / Գրել Telegram-ով / Գրել էլ. փոստով (values from `app/content/contact.json`)
 - `contact.find` (shown while there is no ad link): Գտեք այն list.am-ում՝ «QA դասեր manual, automation, AI» անունով։
-- `contact.cta`: Բացել հայտարարությունը list.am-ում
+- `contact.cta`: Հայտարարությունը list.am-ում
 - `footer.text`: QA օնլայն դասեր՝ manual թեստավորում, ավտոմատացում և AI։
 
 ## Notes for Erik (not on the page)
 
 - Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
-- The contact button needs the direct URL of the list.am ad (LND-7).
 - Terms follow the Armenian half of the ad (manual, smoke, regression, severity, priority stay in English, as there); questions carry `՞` on the stressed word and end with `։`.

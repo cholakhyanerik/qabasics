@@ -81,12 +81,12 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 ## 7. Связаться — `contact`
 
 - `contact.title`: Записаться
-- `contact.text`: Напишите мне через объявление на list.am — договоримся о времени бесплатных 30 минут.
+- `contact.text`: Позвоните или напишите в Telegram, на почту или через list.am — договоримся о времени бесплатных 30 минут.
+- `contact.call` / `contact.telegram` / `contact.email`: Позвонить / Написать в Telegram / Написать на почту (values from `app/content/contact.json`)
 - `contact.find` (shown while there is no ad link): Найдите его на list.am по названию «Уроки QA: manual, automation, AI».
-- `contact.cta`: Открыть объявление на list.am
+- `contact.cta`: Объявление на list.am
 - `footer.text`: Онлайн-уроки QA: ручное тестирование, автоматизация и AI.
 
 ## Notes for Erik (not on the page)
 
 - Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
-- The contact button needs the direct URL of the list.am ad (LND-7).

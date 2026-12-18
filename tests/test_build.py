@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from app import LANGS
-from scripts.checks import PERSONAL
+from scripts.checks import personal_hits
 
 LINK = re.compile(r'(?:href|src)="(/[^"#]*)"')
 
@@ -20,8 +20,7 @@ def test_no_personal_data(built: Path):
     for path in built.rglob("*"):
         if path.is_file():
             text = path.read_text(encoding="utf-8", errors="replace")
-            for what, rx in PERSONAL.items():
-                assert not rx.search(text), f"{what} in {path.relative_to(built)}"
+            assert not personal_hits(text), f"{personal_hits(text)} in {path.relative_to(built)}"
 
 
 def test_internal_links_resolve(built: Path):
@@ -31,13 +30,22 @@ def test_internal_links_resolve(built: Path):
             assert (target / "index.html" if url.endswith("/") else target).is_file(), f"{page.relative_to(built)} → {url}"
 
 
-def test_no_direct_contact_links(built: Path):
-    """Contact goes only through the list.am ad (rule 9): no tel:, mailto: or messenger links."""
-    for page in built.rglob("*.html"):
-        html = page.read_text(encoding="utf-8")
-        for scheme in ("tel:", "mailto:", "sms:", "t.me/", "wa.me/", "viber:"):
-            assert scheme not in html, f"{scheme} in {page.relative_to(built)}"
+def test_contact_links_are_only_the_published_ones(app, built: Path):
+    """Contacts (rule 9): exactly Erik's published phone, Telegram and email (app/content/contact.json) — no others."""
+    c = app.config["CONTACT"]
+    for lang in LANGS:
+        html = (built / lang / "index.html").read_text(encoding="utf-8")
+        assert re.findall(r'href="tel:([^"]+)"', html) == [c["phone"]]
+        assert re.findall(r'href="mailto:([^"]+)"', html) == [c["email"]]
+        assert re.findall(r'href="https://t\.me/([^"]+)"', html) == [c["telegram"]]
+        for scheme in ("sms:", "wa.me/", "viber:"):
+            assert scheme not in html
 
+
+def test_other_phones_and_emails_are_still_caught():
+    fake_phone, fake_mail = "+374" + " 99 12 34 56", "someone" + "@" + "example.com"  # split: the repo scan must not see them
+    assert len(personal_hits(f"call {fake_phone}, mail {fake_mail}")) == 2
+    assert not personal_hits("+374 41 176 871 · +37441176871 · cholakhyanerik@gmail.com")
 
 def test_ad_url_is_a_list_am_ad():
     from app import AD_URL

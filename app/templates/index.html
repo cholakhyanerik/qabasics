@@ -80,8 +80,16 @@
   <section id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">{{ t.contact.title }}</h2>
     <p>{{ t.contact.text }}</p>
-    {% if config.AD_URL %}{% set ad = config.AD_URL if lang == "hy" else config.AD_URL.replace("/item/", "/" ~ lang ~ "/item/") %}<p><a class="button" href="{{ ad }}" rel="noopener">{{ t.contact.cta }}</a></p>
-    {% else %}<p>{{ t.contact.find }}</p>{% endif %}
+    {% set c = config.CONTACT %}
+    <ul class="contacts">
+      <li><a class="button" href="tel:{{ c.phone }}"><span>{{ t.contact.call }}</span> <span class="value">{{ c.phone_display }}</span></a></li>
+      <li><a class="button secondary" href="https://t.me/{{ c.telegram }}" rel="noopener"><span>{{ t.contact.telegram }}</span> <span class="value">@{{ c.telegram }}</span></a></li>
+      <li><a class="button secondary" href="mailto:{{ c.email }}"><span>{{ t.contact.email }}</span> <span class="value">{{ c.email }}</span></a></li>
+      {% if config.AD_URL %}{% set ad = config.AD_URL if lang == "hy" else config.AD_URL.replace("/item/", "/" ~ lang ~ "/item/") %}
+      <li><a class="button secondary" href="{{ ad }}" rel="noopener"><span>{{ t.contact.cta }}</span> <span class="value">list.am</span></a></li>
+      {% endif %}
+    </ul>
+    {% if not config.AD_URL %}<p>{{ t.contact.find }}</p>{% endif %}
   </section>
 </main>
 <footer class="site-footer">

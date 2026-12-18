@@ -2,6 +2,21 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.16.0] - 2026-12-18
+
+### Added
+- **Sign-up contacts** (Erik's request): the «Sign up» block has one big button per way — call (main, `tel:`),
+  Telegram, email (`mailto:`) and the list.am ad — with the value shown next to the label; text in AM / RU / EN.
+  Single source: `app/content/contact.json`. Deployed to https://qabasics.pages.dev/.
+- Tests: the pages link exactly the published phone, Telegram and email and nothing else (no WhatsApp / Viber / SMS);
+  any other phone or email is still caught (40 tests).
+
+### Changed
+- **Rule 9** (Erik, 2026-12-18): Erik's phone, Telegram and email may be published; they are the only allowed personal
+  contacts. `checks.py` (site scan and git pre-commit) and the tests allow exactly the values in `contact.json` and fail
+  on any other. CLAUDE.md, `site.md`, `writing.md`, `docs/facts.md`, agent `site-reviewer`, README updated; decision of
+  LND-7 ("list.am only") replaced.
+
 ## [0.15.0] - 2026-12-18
 
 ### Added

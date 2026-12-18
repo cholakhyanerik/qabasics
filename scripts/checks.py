@@ -9,6 +9,7 @@ Modes:
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -25,13 +26,37 @@ TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".txt", ".xml", ".md", ".svg",
 JUNK_DIRS = {"__pycache__", ".pytest_cache"}
 JUNK_SUFFIXES = {".pyc", ".tmp", ".bak"}
 
-# Personal data and secrets that must never reach the public site (rule 9).
+# Personal data and secrets that must never reach the public site (rule 9). Exception: the published contacts
+# in app/content/contact.json (Erik, 2026-12-18) — allowed by exact value, see is_published().
 PERSONAL = {
     "Armenian phone number": re.compile(r"(?:\+374|\b0)[\s()-]*\d{2}[\s()-]*\d{2}[\s-]*\d{2}[\s-]*\d{2}\b"),
     "email address": re.compile(r"\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b", re.I),
     "passport-like number": re.compile(r"\b[A-Z]{2}\d{7}\b"),
     "token-like string": re.compile(r"\b(?:ghp_|github_pat_|sk-[a-z0-9]|AKIA|xox[bp]-)[A-Za-z0-9_-]{10,}"),
 }
+
+
+def published_contacts() -> tuple[str, set[str]]:
+    """Erik's public phone (national digits) and email from app/content/contact.json — the only ones allowed (rule 9)."""
+    path = APP / "content" / "contact.json"
+    if not path.exists():
+        return "", set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return re.sub(r"\D", "", data.get("phone", ""))[-8:], {data.get("email", "").lower()} - {""}
+
+
+PHONE_OK, EMAILS_OK = published_contacts()
+
+
+def is_published(what: str, found: str) -> bool:
+    if what == "Armenian phone number":
+        return bool(PHONE_OK) and re.sub(r"\D", "", found)[-8:] == PHONE_OK
+    return what == "email address" and found.lower() in EMAILS_OK
+
+
+def personal_hits(text: str) -> list[tuple[str, str]]:
+    """(kind, match) for every phone, email, ID-like number or token that is not one of the published contacts."""
+    return [(what, m.group(0)) for what, rx in PERSONAL.items() for m in rx.finditer(text) if not is_published(what, m.group(0))]
 
 
 def claude_md() -> tuple[list[str], list[str]]:
@@ -70,9 +95,9 @@ def personal_data(whole_repo: bool = False) -> list[str]:
     errors = []
     for path in (repo_files() if whole_repo else public_files()):
         text = path.read_text(encoding="utf-8", errors="replace")
-        for what, rx in PERSONAL.items():
-            if m := rx.search(text):
-                errors.append(f"{path.relative_to(ROOT).as_posix()}: {what} «{m.group(0)}» must not be on the public site (rule 9)")
+        for what, found in personal_hits(text)[:1]:
+            errors.append(f"{path.relative_to(ROOT).as_posix()}: {what} «{found}» must not be on the public site (rule 9;"
+                          " only the contacts in app/content/contact.json are allowed)")
     return errors
 
 

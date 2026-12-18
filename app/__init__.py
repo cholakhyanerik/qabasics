@@ -20,6 +20,12 @@ def load_content() -> dict[str, dict[str, Any]]:
     return {lang: json.loads((base / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGS}
 
 
+def load_contact() -> dict[str, str]:
+    """Erik's public contacts (app/content/contact.json) — the only personal data allowed on the site (rule 9)."""
+    data = json.loads((Path(__file__).parent / "content" / "contact.json").read_text(encoding="utf-8"))
+    return {k: v for k, v in data.items() if not k.startswith("_")}
+
+
 def create_app(config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__)
     app.config.update(
@@ -33,6 +39,7 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     if config:
         app.config.update(config)
     content = app.extensions["content"] = load_content()
+    app.config["CONTACT"] = load_contact()
 
     from .models import db, seed
     db.init_app(app)

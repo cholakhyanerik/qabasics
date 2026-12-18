@@ -137,6 +137,14 @@ main > section + section { border-top: 1px solid var(--rule); }
 }
 .button:hover { background: var(--accent-dark); color: var(--on-accent); }
 
+/* Contacts: one big button per way to reach Erik; the phone is the main one */
+.contacts { list-style: none; padding: 0; display: grid; gap: .75rem; max-width: 36rem; }
+.contacts li + li { margin-top: 0; }
+.contacts .button { width: 100%; justify-content: space-between; gap: .125rem 1rem; flex-wrap: wrap; border-radius: var(--radius); text-align: left; }
+.contacts .value { font-weight: 400; overflow-wrap: anywhere; }
+.button.secondary { background: var(--accent-bg); color: var(--accent-dark); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--rule)); }
+.button.secondary:hover { background: var(--accent-bg); color: var(--ink); border-color: var(--accent); }
+
 /* Cards: the two learning blocks and the prices */
 .cards { display: grid; gap: var(--space); margin-bottom: calc(var(--space) * 1.5); }
 .card {

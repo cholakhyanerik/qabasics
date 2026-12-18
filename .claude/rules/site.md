@@ -51,7 +51,8 @@ paths:
   language, how to get in touch.
 - Prices and topics exactly as in the live ad; change both together.
 - Honest: facts only from `docs/facts.md` (automation always "with AI tools"); editorial policy there (no job guarantee,
-  no mobile, no SQL). Personal data: none (rule 9) — contact = link to the list.am ad.
+  no mobile, no SQL). Personal data: only the published contacts in `app/content/contact.json` (rule 9) — phone (main button), Telegram,
+  email, plus the list.am ad; one big button each in `#contact`.
 
 ## Speed and accessibility (rule 3)
 - Target: Lighthouse ≥ 95 in all four categories on mobile. No front-end framework; JS only where it helps (language pick).

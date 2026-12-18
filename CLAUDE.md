@@ -2,7 +2,7 @@
 
 **qabasics** (domain `qabasics.com`, Erik's choice 2026-12-18 — not bought yet) is a one-page site for Erik Cholakhyan's paid
 QA lessons (manual testing, automation and AI; online; AM / RU). The page explains what students will learn, the format
-and prices, and sends them to the list.am ad to get in touch (list.am forbids links from ads to sites → traffic: search, posts).
+and prices, and how to sign up: phone, Telegram, email or the list.am ad (list.am forbids links from ads to sites → traffic: search, posts).
 **Stack (Erik, 2026-12-18): Python + Flask + Jinja + Flask-SQLAlchemy, managed with uv; plain HTML, CSS and JavaScript — no
 Angular, React, Vue or other front-end frameworks.** The Flask app is frozen to static HTML (Frozen-Flask) for Cloudflare Pages.
 **Always talk to Erik in Russian.** Open this folder as the workspace for qabasics sessions.
@@ -32,8 +32,10 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
    `pyproject.toml` `version` stay equal. Why: docs never lag.
 8. **Commit and push after every task, without asking** (`gh` is logged in; remote `origin` = the public repo above).
    Conventional Commits with scope `site`, e.g. `feat(site): …`; never `--no-verify`. Why: nothing gets lost.
-9. **Security is a top priority.** The repo and the site are public: no phone, email, address, ID numbers, private documents,
-   secrets or tokens — in files or commit messages. Contact goes through the list.am ad. Strict security headers (`_headers`).
+9. **Security is a top priority.** The repo and the site are public: no address, ID numbers, private documents, secrets or
+   tokens — in files or commit messages. **Only exception: Erik's published contacts** (phone, Telegram, email — Erik,
+   2026-12-18) in `app/content/contact.json`; checks and tests allow exactly those values, any other phone or email fails.
+   Strict security headers (`_headers`).
    `scripts/checks.py` scans `app/` and `site/`; the git pre-commit hook (`.githooks/`) scans every staged file. Why: anything
    published can be copied forever.
 10. **Clean up after task + push:** `uv run scripts/checks.py clean`; temp files go to the session scratchpad.

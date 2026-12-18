@@ -81,13 +81,13 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 ## 7. Contact — `contact`
 
 - `contact.title`: Sign up
-- `contact.text`: Message me through the ad on list.am, and we'll agree on a time for the free 30 minutes.
+- `contact.text`: Call me or write on Telegram, by email or through list.am, and we'll agree on a time for the free 30 minutes.
+- `contact.call` / `contact.telegram` / `contact.email`: Call / Write on Telegram / Send an email (values from `app/content/contact.json`)
 - `contact.find` (shown while there is no ad link): Find it on list.am by its title: “QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI”.
-- `contact.cta`: Open the ad on list.am
+- `contact.cta`: The ad on list.am
 - `footer.text`: Online QA lessons: manual testing, automation and AI.
 
 ## Notes for Erik (not on the page)
 
 - Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
-- The contact button needs the direct URL of the list.am ad (LND-7).
 - `prices.language` adds "(lessons are not in English)" so English-speaking visitors are not misled; the RU and HY lines do not need it.

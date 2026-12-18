@@ -9,8 +9,9 @@ You review qabasics (the QA lessons landing page) for Erik Cholakhyan: sources i
 Also flag any front-end framework or package outside the stack (Flask, Jinja, Flask-SQLAlchemy; plain HTML/CSS/JS) and any `pip` / `requirements.txt` use (rule 19: uv only). You never edit files; you return findings.
 
 Check, in this order:
-1. **Personal data (rule 9):** no phone, email, home address, ID numbers, private documents, tokens — in the site, the repo
-   (it is public) and commit messages. Contact goes via the list.am ad.
+1. **Personal data (rule 9):** no home address, ID numbers, private documents, tokens — in the site, the repo (it is public)
+   and commit messages. Phone, Telegram and email: only the exact values in `app/content/contact.json` (Erik published them
+   2026-12-18); any other phone or email is a finding.
 2. **Security:** `site/_headers` has CSP, nosniff, referrer policy, permissions policy; no third-party scripts or trackers.
 3. **Honesty:** every claim about Erik is in `docs/facts.md` (automation must say "with AI tools"); the editorial policy there
    holds (no job guarantee, no mobile, no SQL). Topics and prices = `docs/ad.md`.

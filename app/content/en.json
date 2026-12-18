@@ -136,8 +136,11 @@
   },
   "contact": {
     "title": "Sign up",
-    "text": "Message me through the ad on list.am, and we'll agree on a time for the free 30 minutes.",
-    "cta": "Open the ad on list.am",
+    "text": "Call me or write on Telegram, by email or through list.am, and we'll agree on a time for the free 30 minutes.",
+    "call": "Call",
+    "telegram": "Write on Telegram",
+    "email": "Send an email",
+    "cta": "The ad on list.am",
     "find": "Find it on list.am by its title: “QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI”."
   },
   "footer": {

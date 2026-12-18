@@ -33,4 +33,4 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
   texts in `app/static/fonts/OFL-*.txt`; WOFF2 subsets from Fontsource 5.3.1.
 
 ## Rules
-- Project rules 1–19: `CLAUDE.md`. No personal data on the site; texts follow the "reader's benefit" rule; uv for everything Python.
+- Project rules 1–19: `CLAUDE.md`. No personal data on the site except Erik's published contacts (`app/content/contact.json`); texts follow the "reader's benefit" rule; uv for everything Python.
