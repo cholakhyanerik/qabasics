@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.11.1] - 2026-12-18
+
+### Removed
+- **Video example block** (LND-21 cancelled by Erik, 2026-12-18): the hidden «watch how I write an autotest with AI» link
+  button — its template block, the `about.video` keys (text, button, url) in AM / RU / EN and its three tests. It was
+  never shown (no link), so the live page does not change. Card LND-21 deleted; `site.md` lists the optional blocks
+  without it. The CSP (`default-src 'none'`, no frames) is unchanged (133 tests).
+
 ## [1.11.0] - 2026-12-18
 
 ### Added

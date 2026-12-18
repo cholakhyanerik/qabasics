@@ -63,12 +63,6 @@
   <section id="about" aria-labelledby="about-title">
     <h2 id="about-title">{{ t.about.title }}</h2>
     <p>{{ t.about.text }}</p>
-    {% if t.about.video.url.startswith("https://") %}
-    <div id="video">
-      <p>{{ t.about.video.text }}</p>
-      <p><a class="button secondary" href="{{ t.about.video.url }}" rel="noopener">{{ t.about.video.button }}</a></p>
-    </div>
-    {% endif %}
   </section>
 
   {% if reviews %}

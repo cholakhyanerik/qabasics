@@ -55,7 +55,7 @@ paths:
   interview prep) → what problem it solves (don't know where to start, fear of code) → format, prices, first 30 min free,
   language, how to get in touch.
 - Prices and topics exactly as in the live ad; change both together.
-- **Optional blocks** (plan, package, final project, video, schedule, reviews) render only when their JSON data is
+- **Optional blocks** (plan, package, final project, schedule, reviews) render only when their JSON data is
   filled; empty = hidden, never invented (tests in `tests/test_blocks.py`). Reviews: only real ones, with the student's
   consent, first name only.
 - Honest: facts only from `docs/facts.md` (automation always "with AI tools"); editorial policy there (no job guarantee,

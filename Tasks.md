@@ -55,12 +55,6 @@ Done when:
 
 ## Waiting
 
-### LND-21 · Video example «writing an autotest with AI» — link button
-`Feature · P3 · Erik → Claude · — · content`
-Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
-https link; tests for both states.
-Skeleton done 2026-12-18 (v1.4.0, hidden). Waiting for Erik: the video link (https) → Claude sets `about.video.url` (one per language, or the same) and deploys.
-
 ### LND-22 · Schedule and payment
 `Feature · P2 · Erik → Claude · — · prices`
 Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
