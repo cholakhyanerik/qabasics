@@ -23,11 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-21 · Video example «writing an autotest with AI» — link button
-`Feature · P3 · Claude → Erik · — · content`
-Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
-https link; tests for both states.
-
 ### LND-22 · Schedule and payment
 `Feature · P2 · Claude → Erik · — · prices`
 Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
@@ -50,6 +45,12 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-21 · Video example «writing an autotest with AI» — link button
+`Feature · P3 · Erik → Claude · — · content`
+Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
+https link; tests for both states.
+Skeleton done 2026-12-18 (v1.4.0, hidden). Waiting for Erik: the video link (https) → Claude sets `about.video.url` (one per language, or the same) and deploys.
 
 ### LND-20 · «What you will have at the end» — final portfolio project
 `Feature · P3 · Erik → Claude · — · content`

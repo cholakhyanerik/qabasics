@@ -91,7 +91,12 @@
   },
   "about": {
     "title": "Who teaches the lessons",
-    "text": "I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I used on real projects."
+    "text": "I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I used on real projects.",
+    "video": {
+      "text": "Watch how I write an autotest with the help of AI.",
+      "button": "Watch the video",
+      "url": ""
+    }
   },
   "prices": {
     "title": "Format and prices",

@@ -2,6 +2,13 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.4.0] - 2026-12-18
+
+### Added
+- **Video example link** (LND-21) in «Who teaches»: a short line and a link button, shown only when `about.video.url` is an
+  `https://` link; no iframe and no third-party script, so the CSP and Lighthouse stay unchanged (tested). Empty now →
+  hidden; waits for Erik's video link.
+
 ## [1.3.0] - 2026-12-18
 
 ### Added

@@ -103,3 +103,23 @@ def test_result_needs_the_fact_first(app):
     facts = (Path(__file__).resolve().parent.parent / "docs" / "facts.md").read_text(encoding="utf-8").lower()
     if any(app.extensions["content"][lang]["learn"]["result"]["items"] for lang in LANGS):
         assert "final project" in facts
+
+
+# LND-21 · video example: a plain link button — no iframe, no third-party script (CSP and Lighthouse stay as they are)
+@pytest.mark.parametrize("lang", LANGS)
+def test_video_hidden_without_a_link(render, lang):
+    assert 'id="video"' not in render(lang, {"about.video.url": ""})
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_video_is_a_link_button_only(render, lang):
+    url = "https://www.youtube.com/watch?v=abc123"
+    html = render(lang, {"about.video.url": url})
+    block = html[html.index('id="video"'):html.index("</div>", html.index('id="video"'))]
+    assert f'href="{url}" rel="noopener"' in block
+    assert "<iframe" not in html and "youtube.com/embed" not in html
+
+
+def test_video_link_must_be_https(render):
+    assert 'id="video"' not in render("ru", {"about.video.url": "http://example.org/video"})
+    assert 'id="video"' not in render("ru", {"about.video.url": "javascript:alert(1)"})
