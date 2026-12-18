@@ -74,6 +74,10 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.free`: The first 30 minutes are free — to get to know each other
 - `prices.format`: Online
 - `prices.language`: Language: Armenian or Russian (lessons are not in English)
+- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `when_label` + `when`: When: we choose the time together.
+  - `pay_label` + `pay`: Payment: bank transfer to my account as an individual entrepreneur. I'll give you the bank details personally after you sign up.
+  - `faq_q` (answer = the two lines): When are the lessons and how do I pay?
 
 ## 6. Questions — `faq`
 

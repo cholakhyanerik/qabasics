@@ -74,6 +74,10 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.free`: Первые 30 минут бесплатно — для знакомства
 - `prices.format`: Онлайн
 - `prices.language`: Язык — армянский или русский
+- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `when_label` + `when`: Когда занятия: время выбираем вместе с вами.
+  - `pay_label` + `pay`: Оплата: банковским переводом на счёт моего ИП. Реквизиты дам лично после записи.
+  - `faq_q` (answer = the two lines): Когда проходят занятия и как их оплатить?
 
 ## 6. Вопросы — `faq`
 

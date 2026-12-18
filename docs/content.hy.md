@@ -75,6 +75,10 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.free`: Առաջին 30 րոպեն՝ անվճար, ծանոթության համար
 - `prices.format`: Օնլայն
 - `prices.language`: Լեզուն՝ հայերեն կամ ռուսերեն
+- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `when_label` + `when`: Երբ են դասերը՝ ժամը ընտրում ենք ձեզ հետ միասին։
+  - `pay_label` + `pay`: Վճարում՝ բանկային փոխանցում իմ ԱՁ-ի հաշվին։ Հաշվի տվյալները կտամ անձամբ՝ գրանցվելուց հետո։
+  - `faq_q` (answer = the two lines): Ե՞րբ են դասերը, և ինչպե՞ս վճարել։
 
 ## 6. Հարցեր — `faq`
 

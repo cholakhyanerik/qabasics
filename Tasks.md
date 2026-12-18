@@ -27,6 +27,13 @@ Done in code 2026-12-18 (v1.11.0, not deployed): Erik's «yes» — test cases, 
 «a final project you can show at an interview»; fact added to `docs/facts.md`. Left: Erik approves the texts → deploy →
 live check → delete the card.
 
+### LND-22 · Schedule and payment
+`Feature · P2 · Claude → Erik · deploy after Erik's OK · prices`
+Done in code 2026-12-18 (v1.12.0, not deployed): time chosen together with each student; bank transfer to Erik's IP
+(ԱՁ / ИП / individual entrepreneur), details given personally after sign-up — no account number, bank or ՀՎՀՀ anywhere
+(new `checks.py` patterns catch them). Two lines under the prices + one FAQ question. Left: Erik approves the texts →
+deploy → live check → delete the card.
+
 ## To do
 
 ### LND-16 · Traffic channels without a link in the ad — search and posts
@@ -54,12 +61,6 @@ Done when:
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
 ## Waiting
-
-### LND-22 · Schedule and payment
-`Feature · P2 · Erik → Claude · — · prices`
-Done when: a short block next to the prices (when lessons run, how to pay) and a FAQ question built from the same data,
-both shown only when the data is there; tests for both states.
-Skeleton done 2026-12-18 (v1.5.0, hidden). Waiting for Erik: when the lessons run and how students pay → Claude writes `prices.schedule.when` / `.pay` in three languages (translator) and deploys.
 
 ### LND-23 · SQL basics in the programme
 `Decision · P3 · Erik · — · content`

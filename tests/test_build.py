@@ -47,6 +47,14 @@ def test_other_phones_and_emails_are_still_caught():
     assert len(personal_hits(f"call {fake_phone}, mail {fake_mail}")) == 2
     assert not personal_hits("+374 41 176 871 · +37441176871 · cholakhyanerik@gmail.com")
 
+
+def test_bank_details_are_caught():
+    """Erik gives bank details only personally (LND-22): an account / card number or a tax ID fails the checks."""
+    account, tin = "2470" + "0123 4567 8901", "ՀՎՀՀ" + " 0123" + "4567"  # split: the repo scan must not see them
+    hits = [kind for kind, _ in personal_hits(f"pay to {account} / {account.replace(' ', '')}, {tin}")]
+    assert hits == ["bank account or card number", "bank account or card number", "tax ID (ՀՎՀՀ / ИНН / TIN)"]
+    assert not personal_hits("8 lessons · 36 000 AMD · 21 600 AMD · 2026-12-18 · 60 minutes")
+
 def test_ad_url_is_a_list_am_ad():
     from app import AD_URL
     assert AD_URL == "" or re.fullmatch(r"https://www\.list\.am/(?:[a-z]{2}/)?item/\d+", AD_URL), AD_URL

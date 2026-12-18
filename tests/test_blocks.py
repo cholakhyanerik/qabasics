@@ -170,6 +170,18 @@ def test_schedule_block_and_faq_question(render, lang):
     assert 'id="schedule"' in prices and 'id="faq-schedule"' in faq
 
 
+@pytest.mark.parametrize("lang", LANGS)
+def test_schedule_is_eriks_and_has_no_bank_details(client, app, lang):
+    """Erik, 2026-12-18: time chosen together; bank transfer to his IP (ԱՁ / ИП). Account number, bank and ՀՎՀՀ never go on
+    the site (rule 9) — he gives them personally, so the texts hold no digits at all."""
+    import re
+    sc = app.extensions["content"][lang]["prices"]["schedule"]
+    assert {"hy": "ԱՁ", "ru": "ИП", "en": "individual entrepreneur"}[lang] in sc["pay"]
+    assert not re.search(r"\d", sc["when"] + sc["pay"])
+    html = client.get(f"/{lang}/").get_data(as_text=True)
+    assert 'id="schedule"' in html and 'id="faq-schedule"' in html
+
+
 def test_schedule_with_payment_only(render):
     html = render("ru", {"prices.schedule.when": "", "prices.schedule.pay": "PAY-Y"})
     block = html[html.index('id="schedule"'):html.index("</ul>", html.index('id="schedule"'))]

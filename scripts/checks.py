@@ -32,6 +32,8 @@ PERSONAL = {
     "Armenian phone number": re.compile(r"(?:\+374|\b0)[\s()-]*\d{2}[\s()-]*\d{2}[\s-]*\d{2}[\s-]*\d{2}\b"),
     "email address": re.compile(r"\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b", re.I),
     "passport-like number": re.compile(r"\b[A-Z]{2}\d{7}\b"),
+    "bank account or card number": re.compile(r"\b\d{4}(?:[ -]?\d{4}){3}\b"),  # 16 digits (Armenian accounts, cards)
+    "tax ID (ՀՎՀՀ / ИНН / TIN)": re.compile(r"(?:ՀՎՀՀ|ИНН|\bTIN\b|tax ID)\D{0,5}\d{8}\b", re.I),
     "token-like string": re.compile(r"\b(?:ghp_|github_pat_|sk-[a-z0-9]|AKIA|xox[bp]-)[A-Za-z0-9_-]{10,}"),
 }
 

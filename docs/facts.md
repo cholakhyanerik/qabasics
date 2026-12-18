@@ -11,6 +11,9 @@ don't write it; ask Erik first.
 - Languages for lessons: Armenian (native) and Russian.
 - **Final project** (Erik, 2026-12-18, LND-20): the lessons end with a final project the student can show —
   test cases, bug reports and automated tests on GitHub.
+- **Schedule and payment** (Erik, 2026-12-18, LND-22): the lesson time is chosen together with each student; payment by
+  bank transfer to Erik's IP account (individual entrepreneur — hy ԱՁ, ru ИП). **Bank details (account number, bank,
+  ՀՎՀՀ / tax ID) are never written on the site or in the repo** (rule 9): Erik gives them personally after sign-up.
 
 **Editorial policy for the site:** no job guarantee; no mobile-app or SQL lessons; no claims of years of teaching;
 lessons are online; contacts on the site: only those in `app/content/contact.json` (phone, Telegram, email — Erik, 2026-12-18)

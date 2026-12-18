@@ -2,13 +2,32 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.12.0] - 2026-12-18
+
+### Added
+- **Schedule and payment shown** (LND-22, Erik's answers) under «Format and prices» and as one FAQ question built from the
+  same data: «When: we choose the time together» and «Payment: bank transfer to my account as an individual entrepreneur
+  (hy ԱՁ, ru ИП); I'll give you the bank details personally after you sign up» (AM / RU / EN).
+- `docs/facts.md`: schedule and payment are allowed facts; bank details (account number, bank, ՀՎՀՀ) never on the site or
+  in the repo — Erik gives them personally.
+
+### Security
+- `scripts/checks.py` also catches a 16-digit bank account or card number and a tax ID (ՀՎՀՀ / ИНН / TIN + 8 digits) —
+  on the site and, in `pre-commit`, in the whole public repo. Tests: both caught, prices and dates not; the schedule texts
+  hold no digits and name the IP; the live page shows the block and the FAQ question (133 tests).
+
+### Fixed
+- CHANGELOG 1.11.1 named 133 tests; that run had 129.
+
+Not deployed: waits for Erik's OK on the texts.
+
 ## [1.11.1] - 2026-12-18
 
 ### Removed
 - **Video example block** (LND-21 cancelled by Erik, 2026-12-18): the hidden «watch how I write an autotest with AI» link
   button — its template block, the `about.video` keys (text, button, url) in AM / RU / EN and its three tests. It was
   never shown (no link), so the live page does not change. Card LND-21 deleted; `site.md` lists the optional blocks
-  without it. The CSP (`default-src 'none'`, no frames) is unchanged (133 tests).
+  without it. The CSP (`default-src 'none'`, no frames) is unchanged (129 tests).
 
 ## [1.11.0] - 2026-12-18
 
