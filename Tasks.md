@@ -14,9 +14,11 @@ Why: list.am Posting Rules forbid links from an ad to other websites (checked 20
 breaking them blocks the account. Post texts are ready and approved by Erik (`docs/posts.md`, AM / RU / EN, 2026-12-18).
 Erik's Google Search Console works (English UI, already has another property); the domain is live, so it can start now.
 Done when:
-- [ ] Google Search Console: property menu (top left) → Add property → **Domain** `qabasics.com` → TXT record
-      from Google added in Cloudflare DNS (type TXT, name `@`) → Verify; Sitemaps → `https://qabasics.com/sitemap.xml`; URL inspection →
-      request indexing for `/hy/`, `/ru/`, `/en/`.
+- [x] Google Search Console: Domain property `qabasics.com` verified 2026-12-18 (Google added its TXT record via Cloudflare).
+- [x] Sitemap submitted 2026-12-18 as the **full URL** `https://qabasics.com/sitemap.xml` (a Domain property has no prefix:
+      a first try with `https://qabasics.com/` gave "1 error" — remove it via the sitemap's own page → ⋮ → Remove).
+      "Couldn't fetch" with an empty "Last read" right after submitting = not read yet → recheck in 1–3 days for Success, 3 pages.
+- [ ] URL inspection → Request indexing for `https://qabasics.com/hy/`, `/ru/`, `/en/` (Erik).
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
