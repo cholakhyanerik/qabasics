@@ -66,6 +66,10 @@
     "interview": {
       "title": "Interview preparation",
       "text": "We'll go through what they ask at Junior QA and Junior QA Automation interviews."
+    },
+    "result": {
+      "title": "What you will have at the end",
+      "items": []
     }
   },
   "why": {

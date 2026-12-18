@@ -81,3 +81,25 @@ def test_package_without_group_price(render):
     html = render("ru", {"prices.package.count": 8, "prices.package.amd": {"individual": 36000, "group": None}})
     card = html[html.index('id="package"'):]
     assert "с человека за весь пакет" not in card[:card.index("</article>")]
+
+
+# LND-20 · «what you will have at the end»: only after Erik confirms the final project (then also docs/facts.md)
+@pytest.mark.parametrize("lang", LANGS)
+def test_result_hidden_while_empty(render, lang):
+    assert 'id="result"' not in render(lang, {"learn.result.items": []})
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_result_lists_its_items(render, lang):
+    html = render(lang, {"learn.result.items": ["A", "<b>B</b>"]})
+    block = html[html.index('id="result"'):]
+    block = block[:block.index("</ul>")]
+    assert block.count("<li>") == 2 and "&lt;b&gt;B&lt;/b&gt;" in block  # autoescaped, never raw HTML
+
+
+def test_result_needs_the_fact_first(app):
+    """A final project may be promised only once docs/facts.md says so (Erik's «yes»)."""
+    from pathlib import Path
+    facts = (Path(__file__).resolve().parent.parent / "docs" / "facts.md").read_text(encoding="utf-8").lower()
+    if any(app.extensions["content"][lang]["learn"]["result"]["items"] for lang in LANGS):
+        assert "final project" in facts

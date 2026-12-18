@@ -23,11 +23,6 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
-### LND-20 · «What you will have at the end» — final portfolio project
-`Feature · P3 · Claude → Erik · — · content`
-Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
-shown only when `result.items` is not empty; the fact goes to `docs/facts.md` only after Erik answers «yes».
-
 ### LND-21 · Video example «writing an autotest with AI» — link button
 `Feature · P3 · Claude → Erik · — · content`
 Done when: a link button (no iframe, no third-party script: CSP and Lighthouse 100 stay) shown only when `video.url` is a
@@ -55,6 +50,12 @@ Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonica
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
 
 ## Waiting
+
+### LND-20 · «What you will have at the end» — final portfolio project
+`Feature · P3 · Erik → Claude · — · content`
+Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
+shown only when `result.items` is not empty; the fact goes to `docs/facts.md` only after Erik answers «yes».
+Skeleton done 2026-12-18 (v1.3.0, hidden). Waiting for Erik: final project yes / no and its contents (proposed: test cases, bug reports, autotests on GitHub). Yes → Claude adds «final project» to `docs/facts.md` and the items (3 languages).
 
 ### LND-19 · Discounted package in «Format and prices»
 `Feature · P2 · Erik → Claude · — · prices`

@@ -58,6 +58,12 @@
     {% endif %}
     <h3>{{ t.learn.interview.title }}</h3>
     <p>{{ t.learn.interview.text }}</p>
+    {% if t.learn.result["items"] %}
+    <div id="result">
+      <h3>{{ t.learn.result.title }}</h3>
+      <ul>{% for item in t.learn.result["items"] %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
   </section>
 
   <section id="why" aria-labelledby="why-title">

@@ -2,6 +2,13 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.3.0] - 2026-12-18
+
+### Added
+- **«What you will have at the end» block** (LND-20) in «What you will learn»: a list, shown only when `learn.result.items`
+  is not empty; empty now → hidden. A test allows items only once `docs/facts.md` states the final project (Erik's «yes»
+  still missing, so `facts.md` is unchanged).
+
 ## [1.2.0] - 2026-12-18
 
 ### Added

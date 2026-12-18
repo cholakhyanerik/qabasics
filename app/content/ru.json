@@ -66,6 +66,10 @@
     "interview": {
       "title": "Подготовка к собеседованию",
       "text": "Разберём, что спрашивают на собеседовании на Junior QA и Junior QA Automation."
+    },
+    "result": {
+      "title": "Что у вас будет в конце",
+      "items": []
     }
   },
   "why": {
