@@ -1,7 +1,7 @@
 # Posts about the site — for Erik's own social pages (LND-16)
 
 The list.am ad may not link to the site (Posting Rules), so people find it through search and these posts.
-Status: **draft by Claude, 2026-12-18 — Erik approves and posts them himself.** Wording reuses the approved page texts
+Status: **approved by Erik 2026-12-18**; he posts them himself once `qabasics.com` is live. Wording reuses the approved page texts
 (`docs/content.<lang>.md`); facts only from `docs/facts.md`, topics and prices only from `docs/ad.md` — change them together.
 
 ## How to post

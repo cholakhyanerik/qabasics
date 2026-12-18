@@ -2,6 +2,12 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.16.3] - 2026-12-18
+
+### Changed
+- Social posts (`docs/posts.md`) approved by Erik; LND-16 states the order: domain → `SITE_URL` switch and deploy →
+  Search Console (Add property → Domain → TXT record in Cloudflare DNS → sitemap → request indexing).
+
 ## [0.16.2] - 2026-12-18
 
 ### Added

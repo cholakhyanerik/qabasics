@@ -21,10 +21,13 @@ Claude connects it (skill `deploy`, step 5) and switches `SITE_URL` in `app/__in
 ### LND-16 · Traffic channels without a link in the ad — search and posts
 `Task · P3 · Claude → Erik · right after LND-0 · marketing`
 Why: list.am Posting Rules forbid links from an ad to other websites (checked 2026-12-18, https://www.list.am/en/help/30) —
-breaking them blocks the account. Post texts are ready (`docs/posts.md`, AM / RU / EN, 2026-12-18; Erik approves).
+breaking them blocks the account. Post texts are ready and approved by Erik (`docs/posts.md`, AM / RU / EN, 2026-12-18).
+Erik's Google Search Console works (English UI, already has another property) — the `qabasics.com` property needs the
+bought domain (DNS check). Order: domain → `SITE_URL` switched and deployed → Search Console (else the sitemap still lists
+`pages.dev` URLs, which Google rejects for this property).
 Done when, once `qabasics.com` is live:
-- [ ] Google Search Console (Erik logs in with his Google account): property type **Domain** `qabasics.com` → TXT record
-      from Google added in Cloudflare DNS → verified; Sitemaps → `https://qabasics.com/sitemap.xml`; URL inspection →
+- [ ] Google Search Console: property menu (top left) → Add property → **Domain** `qabasics.com` → TXT record
+      from Google added in Cloudflare DNS (type TXT, name `@`) → Verify; Sitemaps → `https://qabasics.com/sitemap.xml`; URL inspection →
       request indexing for `/hy/`, `/ru/`, `/en/`.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
