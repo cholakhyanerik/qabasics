@@ -18,13 +18,13 @@ Status: translated from `content.ru.md` 2026-12-18, terms from the Armenian half
 - `learn.title`: Ինչ կկարողանաք անել
 - `learn.manual.title`: Manual թեստավորում՝ զրոյից
 - `learn.manual.items`:
-  - հասկանալ, թե ինչ է անում թեստավորողը՝ թեստավորման տեսակները, smoke և regression (արագ և ամբողջական վերստուգում)
+  - հասկանալ, թե ինչ է անում թեստավորողը՝ թեստավորման տեսակները, smoke (արագ ստուգել, որ գլխավորն աշխատում է) և regression (ստուգել, որ փոփոխություններից հետո հինը չի կոտրվել)
   - թեստ-դիզայնի օգնությամբ մտածել ստուգումներ՝ համարժեքության դասեր (equivalence classes), սահմանային արժեքներ
   - գրել չեկ-լիստեր և թեստ-քեյսեր
   - գրել բագ-ռեպորտներ՝ քայլեր, severity և priority (որքան լուրջ և հրատապ է բագը), սքրինշոթեր
-  - գտնել սխալներ DevTools-ում՝ Console-ում և Network-ի հարցումներում
+  - գտնել սխալներ DevTools-ում (բրաուզերի մշակողի գործիքներ)՝ Console-ում և Network-ի հարցումներում
   - թեստավորել API (ինչպես է կայքը տվյալներ փոխանակում սերվերի հետ) և պարզ ստուգումներ անել Postman-ում
-  - աշխատել Jira-ում և TestRail-ում, Scrum թիմում
+  - վարել առաջադրանքներ և թեստ-քեյսեր Jira-ում և TestRail-ում, աշխատել Scrum թիմում
 - `learn.auto.title`: Ավտոմատացում և AI՝ հիմունքներից հետո
 - `learn.auto.items`:
   - հասկանալ, թե ինչի համար են պետք ավտոթեստերը, ինչն արժե ավտոմատացնել և ինչը՝ ոչ
@@ -33,7 +33,7 @@ Status: translated from `content.ru.md` 2026-12-18, terms from the Armenian half
   - ստուգել և ուղղել AI-ի գրած կոդը
   - հասկանալ, թե ինչպես է կառուցված ավտոթեստերի ֆրեյմվորքը՝ Page Object Model
   - գրել API ավտոթեստեր
-  - գործարկել թեստերը GitHub Actions-ում և կարդալ Allure-ի հաշվետվությունները
+  - ավտոմատ գործարկել թեստերը GitHub Actions-ում և կարդալ Allure-ի հաշվետվությունները
 - `learn.interview.title`: Նախապատրաստում հարցազրույցին
 - `learn.interview.text`: Կքննարկենք, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում։
 
@@ -49,7 +49,7 @@ Status: translated from `content.ru.md` 2026-12-18, terms from the Armenian half
 
 - `about.title`: Ով է վարում դասերը
 - `about.text`: Ես QA ինժեներ եմ, թեստավորման 5-ից ավելի տարվա փորձով՝ վեբ հավելվածներ և API, ձեռքով թեստավորում և ավտոմատացում
-  Python-ով, Pytest-ով և Selenium-ով՝ AI-ի օգնությամբ (Claude Code, Cursor)։ Սովորեցնում եմ նույն գործիքներով, որոնցով աշխատում եմ թեստավորման մեջ։
+  Python-ով, Pytest-ով և Selenium-ով՝ AI-ի օգնությամբ (Claude Code, Cursor)։ Սովորեցնում եմ նույն գործիքներով, որոնցով աշխատել եմ իրական նախագծերում։
 
 ## 5. Ձևաչափ և գներ — `prices`
 
@@ -82,6 +82,7 @@ Status: translated from `content.ru.md` 2026-12-18, terms from the Armenian half
 
 - `contact.title`: Գրանցվել
 - `contact.text`: Գրեք ինձ list.am-ի հայտարարության միջոցով, և կպայմանավորվենք անվճար 30 րոպեի ժամը։
+- `contact.find` (shown while there is no ad link): Գտեք այն list.am-ում՝ «QA դասեր manual, automation, AI» անունով։
 - `contact.cta`: Բացել հայտարարությունը list.am-ում
 - `footer.text`: QA օնլայն դասեր՝ manual թեստավորում, ավտոմատացում և AI։
 

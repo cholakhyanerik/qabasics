@@ -2,6 +2,25 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.13.0] - 2026-12-18
+
+### Added
+- Review and Lighthouse (LND-10). `site-reviewer`: **OK to deploy** (no personal data, CSP matches the page, claims match
+  facts and the ad, AM/RU/EN parity, contrast ≥ 6:1, tap targets ≥ 44 px). Lighthouse 13.9 mobile, local build:
+  **100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on `/hy/`, `/ru/`, `/en/` and `/`.
+- `contact.find` (AM/RU/EN): while `AD_URL` is empty, the contact block names the ad's list.am title, so a visitor
+  from search is never at a dead end.
+- Test: `theme-color`, `favicon.svg` and `scripts/og.py` use the same colour as `--accent` (32 tests).
+
+### Fixed
+- Wrong beginner glosses: smoke = quick check that the main things work, regression = nothing old broke after changes
+  (was "a quick and a full re-check"), in all three languages.
+- "About": "the tools I use in my testing work" implied a current job → "the tools I used on real projects".
+- More glosses for beginners: DevTools, Jira / TestRail (tasks and test cases), GitHub Actions (automatic runs).
+- `pick-lang.js`: Armenian or Russian anywhere in `navigator.languages` wins over a first `en-US` (lessons are not in English).
+- `switch-lang.js`: plain loop instead of `findLast` (older Safari / Android WebView).
+- FAQ "+ / −" icons have empty alt text for screen readers; CSP drops unused `connect-src` / `manifest-src`.
+
 ## [0.12.0] - 2026-12-18
 
 ### Added

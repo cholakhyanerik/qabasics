@@ -53,3 +53,11 @@ def test_sharing_preview(built: Path):
         png = (built / "static" / "og" / f"og-{lang}.png").read_bytes()
         assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630)
     assert (built / "static" / "favicon.svg").is_file()
+
+
+def test_accent_colour_is_the_same_everywhere():
+    """theme-color, favicon and the preview script cannot read CSS variables → they must equal --accent."""
+    root = Path(__file__).resolve().parent.parent
+    accent = re.search(r"--accent:\s*(#[0-9a-f]{6})", (root / "app/static/style.css").read_text(encoding="utf-8")).group(1)
+    for f in ("app/templates/base.html", "app/static/favicon.svg", "scripts/og.py"):
+        assert accent in (root / f).read_text(encoding="utf-8"), f

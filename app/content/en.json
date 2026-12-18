@@ -29,13 +29,13 @@
     "manual": {
       "title": "Manual testing from zero",
       "items": [
-        "understand what a tester does: types of testing, smoke and regression (a quick re-check and a full one)",
+        "understand what a tester does: types of testing, smoke (a quick check that the main things work) and regression (checking that nothing old broke after changes)",
         "come up with checks using test design: equivalence classes, boundary values",
         "write checklists and test cases",
         "write bug reports: steps, severity and priority (how serious and how urgent a bug is), screenshots",
-        "find errors in DevTools: the Console and requests in Network",
+        "find errors in DevTools (the browser's developer tools): the Console and requests in Network",
         "test APIs (how a website exchanges data with its server) and make simple checks in Postman",
-        "work in Jira and TestRail, in a Scrum team"
+        "keep tasks and test cases in Jira and TestRail, work in a Scrum team"
       ]
     },
     "auto": {
@@ -47,7 +47,7 @@
         "check and fix code that AI wrote",
         "understand how a test automation framework is built: Page Object Model",
         "write automated API tests",
-        "run tests in GitHub Actions and read Allure reports"
+        "run tests automatically in GitHub Actions and read Allure reports"
       ]
     },
     "interview": {
@@ -74,7 +74,7 @@
   },
   "about": {
     "title": "Who teaches the lessons",
-    "text": "I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I use in my testing work."
+    "text": "I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I used on real projects."
   },
   "prices": {
     "title": "Format and prices",
@@ -136,7 +136,8 @@
   "contact": {
     "title": "Sign up",
     "text": "Message me through the ad on list.am, and we'll agree on a time for the free 30 minutes.",
-    "cta": "Open the ad on list.am"
+    "cta": "Open the ad on list.am",
+    "find": "Find it on list.am by its title: “QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI”."
   },
   "footer": {
     "text": "Online QA lessons: manual testing, automation and AI."

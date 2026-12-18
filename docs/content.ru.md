@@ -18,13 +18,13 @@ Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's
 - `learn.title`: Что вы будете уметь
 - `learn.manual.title`: Ручное тестирование с нуля
 - `learn.manual.items`:
-  - понимать, что делает тестировщик: виды тестирования, smoke и регресс (быстрая и полная перепроверка)
+  - понимать, что делает тестировщик: виды тестирования, smoke (быстро проверить, что главное работает) и регресс (проверить, что после изменений не сломалось старое)
   - придумывать проверки с помощью тест-дизайна: классы эквивалентности, граничные значения
   - писать чек-листы и тест-кейсы
   - писать баг-репорты: шаги, severity и priority (насколько баг серьёзный и срочный), скриншоты
-  - находить ошибки в DevTools: Console и запросы в Network
+  - находить ошибки в DevTools (инструменты разработчика в браузере): Console и запросы в Network
   - тестировать API (как сайт обменивается данными с сервером) и делать простые проверки в Postman
-  - работать в Jira и TestRail, в команде по Scrum
+  - вести задачи и тест-кейсы в Jira и TestRail, работать в команде по Scrum
 - `learn.auto.title`: Автоматизация и AI — после основ
 - `learn.auto.items`:
   - понимать, зачем нужны автотесты и что стоит автоматизировать, а что нет
@@ -33,7 +33,7 @@ Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's
   - проверять и чинить код, который написал AI
   - понимать, как устроен фреймворк автотестов: Page Object Model
   - писать API-автотесты
-  - запускать тесты в GitHub Actions и читать отчёты Allure
+  - запускать тесты автоматически в GitHub Actions и читать отчёты Allure
 - `learn.interview.title`: Подготовка к собеседованию
 - `learn.interview.text`: Разберём, что спрашивают на собеседовании на Junior QA и Junior QA Automation.
 
@@ -49,7 +49,7 @@ Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's
 
 - `about.title`: Кто ведёт занятия
 - `about.text`: Я QA-инженер, в тестировании больше 5 лет: веб-приложения и API, ручное тестирование и автоматизация
-  на Python, Pytest и Selenium с помощью AI (Claude Code, Cursor). Учу на тех же инструментах, с которыми работаю в тестировании.
+  на Python, Pytest и Selenium с помощью AI (Claude Code, Cursor). Учу на тех же инструментах, с которыми работал на реальных проектах.
 
 ## 5. Формат и цены — `prices`
 
@@ -82,6 +82,7 @@ Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's
 
 - `contact.title`: Записаться
 - `contact.text`: Напишите мне через объявление на list.am — договоримся о времени бесплатных 30 минут.
+- `contact.find` (shown while there is no ad link): Найдите его на list.am по названию «Уроки QA: manual, automation, AI».
 - `contact.cta`: Открыть объявление на list.am
 - `footer.text`: Онлайн-уроки QA: ручное тестирование, автоматизация и AI.
 

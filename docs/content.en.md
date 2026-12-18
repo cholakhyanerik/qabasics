@@ -18,13 +18,13 @@ Status: translated from `content.ru.md` 2026-12-18; not yet reviewed by `site-re
 - `learn.title`: What you will be able to do
 - `learn.manual.title`: Manual testing from zero
 - `learn.manual.items`:
-  - understand what a tester does: types of testing, smoke and regression (a quick re-check and a full one)
+  - understand what a tester does: types of testing, smoke (a quick check that the main things work) and regression (checking that nothing old broke after changes)
   - come up with checks using test design: equivalence classes, boundary values
   - write checklists and test cases
   - write bug reports: steps, severity and priority (how serious and how urgent a bug is), screenshots
-  - find errors in DevTools: the Console and requests in Network
+  - find errors in DevTools (the browser's developer tools): the Console and requests in Network
   - test APIs (how a website exchanges data with its server) and make simple checks in Postman
-  - work in Jira and TestRail, in a Scrum team
+  - keep tasks and test cases in Jira and TestRail, work in a Scrum team
 - `learn.auto.title`: Automation and AI — after the basics
 - `learn.auto.items`:
   - understand why automated tests are needed, and what is worth automating and what is not
@@ -33,7 +33,7 @@ Status: translated from `content.ru.md` 2026-12-18; not yet reviewed by `site-re
   - check and fix code that AI wrote
   - understand how a test automation framework is built: Page Object Model
   - write automated API tests
-  - run tests in GitHub Actions and read Allure reports
+  - run tests automatically in GitHub Actions and read Allure reports
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
 
@@ -49,7 +49,7 @@ Status: translated from `content.ru.md` 2026-12-18; not yet reviewed by `site-re
 
 - `about.title`: Who teaches the lessons
 - `about.text`: I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation
-  in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I use in my testing work.
+  in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I used on real projects.
 
 ## 5. Format and prices — `prices`
 
@@ -82,6 +82,7 @@ Status: translated from `content.ru.md` 2026-12-18; not yet reviewed by `site-re
 
 - `contact.title`: Sign up
 - `contact.text`: Message me through the ad on list.am, and we'll agree on a time for the free 30 minutes.
+- `contact.find` (shown while there is no ad link): Find it on list.am by its title: “QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI”.
 - `contact.cta`: Open the ad on list.am
 - `footer.text`: Online QA lessons: manual testing, automation and AI.
 

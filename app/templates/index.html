@@ -74,7 +74,8 @@
   <section id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">{{ t.contact.title }}</h2>
     <p>{{ t.contact.text }}</p>
-    {% if config.AD_URL %}<p><a class="button" href="{{ config.AD_URL }}" rel="noopener">{{ t.contact.cta }}</a></p>{% endif %}
+    {% if config.AD_URL %}<p><a class="button" href="{{ config.AD_URL }}" rel="noopener">{{ t.contact.cta }}</a></p>
+    {% else %}<p>{{ t.contact.find }}</p>{% endif %}
   </section>
 </main>
 <footer class="site-footer">

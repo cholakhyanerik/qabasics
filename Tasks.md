@@ -7,10 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-10 · Review and Lighthouse
-`Task · P2 · Claude · — · quality`
-Done when: agent `site-reviewer` says "OK to deploy"; Lighthouse mobile ≥ 95 in all four categories (local), results in CHANGELOG.
-
 ### LND-11 · First deploy to Cloudflare Pages
 `Task · P1 · Claude · — · deploy`
 Done when: skill `deploy` run; the site answers on `qabasics.pages.dev` in three languages; headers checked with `curl -sI`.
