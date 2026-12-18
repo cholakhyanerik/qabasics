@@ -1,6 +1,6 @@
 [project]
 name = "qabasics"
-version = "0.5.0"
+version = "0.5.1"
 description = "Landing page for Erik Cholakhyan's online QA lessons (AM / RU / EN), frozen Flask on Cloudflare Pages"
 requires-python = ">=3.15.3"
 dependencies = [
@@ -15,3 +15,7 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",            # tests: every language builds, prices match the ad, no personal data in output
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]  # a deprecation in Flask / SQLAlchemy fails the run instead of hiding (rule 2)

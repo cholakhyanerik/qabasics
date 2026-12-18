@@ -2,6 +2,13 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.5.1] - 2026-12-18
+
+### Added
+- `docs/content.hy.md` and `docs/content.en.md` (LND-2): the page texts in Armenian and English, same keys and items as
+  `content.ru.md` (agent `translator`). Armenian terms follow the Armenian half of the ad; the English page says plainly that
+  lessons are in Armenian or Russian.
+
 ## [0.5.0] - 2026-12-18
 
 ### Added

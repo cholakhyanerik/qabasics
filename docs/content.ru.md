@@ -88,5 +88,5 @@ Status: reviewed by `site-reviewer` 2026-12-18 (fixes applied); draft for Erik's
 ## Notes for Erik (not on the page)
 
 - FAQ 2 ("компьютер с интернетом") and FAQ 5 ("решим, подходят ли занятия") are reasonable assumptions, not in the ad — confirm or change.
-- Prices use a non-breaking space in JSON (`5\u00a0000`) so they never wrap.
+- Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
 - The contact button needs the direct URL of the list.am ad (LND-7).

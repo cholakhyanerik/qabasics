@@ -1,0 +1,93 @@
+# Page texts — Armenian (default language)
+
+Source for `app/content/hy.json` (LND-13); mirrors `docs/content.ru.md` (the source language) section by section (LND-2).
+Order follows the texts rule (`.claude/rules/writing.md`): why read → what you get → what problem it solves → format, prices, contact.
+Facts only from `docs/facts.md`, topics and prices only from `docs/ad.md`. Keys in backticks become JSON keys.
+Status: translated from `content.ru.md` 2026-12-18, terms from the Armenian half of `docs/ad.md`; not yet reviewed by `site-reviewer`; draft for Erik's approval (only Erik approves the published text, rule 12).
+
+## 1. Hero — `hero`
+
+- `hero.title`: Ուզո՞ւմ եք աշխատել QA-ում, բայց չգիտեք՝ որտեղից սկսել։
+- `hero.lead`: Կսովորեցնեմ թեստավորել կայքեր և վեբ հավելվածներ՝ զրոյից, օնլայն, հայերեն կամ ռուսերեն։
+  Նախ՝ ձեռքով (manual) թեստավորում, հետո՝ ավտոմատացում և AI։
+- `hero.cta`: Գրանցվել անվճար ծանոթության
+- `hero.note`: Առաջին 30 րոպեն՝ անվճար
+
+## 2. Ինչ կստանաք — `learn`
+
+- `learn.title`: Ինչ կկարողանաք անել
+- `learn.manual.title`: Manual թեստավորում՝ զրոյից
+- `learn.manual.items`:
+  - հասկանալ, թե ինչ է անում թեստավորողը՝ թեստավորման տեսակները, smoke և regression (արագ և ամբողջական վերստուգում)
+  - թեստ-դիզայնի օգնությամբ մտածել ստուգումներ՝ համարժեքության դասեր (equivalence classes), սահմանային արժեքներ
+  - գրել չեկ-լիստեր և թեստ-քեյսեր
+  - գրել բագ-ռեպորտներ՝ քայլեր, severity և priority (որքան լուրջ և հրատապ է բագը), սքրինշոթեր
+  - գտնել սխալներ DevTools-ում՝ Console-ում և Network-ի հարցումներում
+  - թեստավորել API (ինչպես է կայքը տվյալներ փոխանակում սերվերի հետ) և պարզ ստուգումներ անել Postman-ում
+  - աշխատել Jira-ում և TestRail-ում, Scrum թիմում
+- `learn.auto.title`: Ավտոմատացում և AI՝ հիմունքներից հետո
+- `learn.auto.items`:
+  - հասկանալ, թե ինչի համար են պետք ավտոթեստերը, ինչն արժե ավտոմատացնել և ինչը՝ ոչ
+  - օգտագործել AI-ը թեստավորողի աշխատանքում՝ թեստ-քեյսեր, թեստային տվյալներ, ձախողված թեստերի վերլուծություն
+  - AI-ի օգնությամբ (Claude Code, Cursor) գրել ավտոթեստեր՝ Python + Pytest + Selenium
+  - ստուգել և ուղղել AI-ի գրած կոդը
+  - հասկանալ, թե ինչպես է կառուցված ավտոթեստերի ֆրեյմվորքը՝ Page Object Model
+  - գրել API ավտոթեստեր
+  - գործարկել թեստերը GitHub Actions-ում և կարդալ Allure-ի հաշվետվությունները
+- `learn.interview.title`: Նախապատրաստում հարցազրույցին
+- `learn.interview.text`: Կքննարկենք, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում։
+
+## 3. Ինչ խնդիր է լուծում — `why`
+
+- `why.title`: Ինչն է խանգարում սկսել, և ինչպես դա կլուծենք
+- `why.items`:
+  - **Հստակ ճանապարհ։** Պետք չէ գուշակել, թե ինչ սովորել և ինչ հերթականությամբ՝ նախ հիմունքներ, հետո ավտոմատացում։
+  - **Կոդը վախենալու չէ։** Կոդը գրում ենք AI-ի հետ միասին, իսկ ես սովորեցնում եմ այն կարդալ, ստուգել և ուղղել։
+  - **Փորձ պետք չէ։** Սկսում ենք զրոյից և բացատրում պարզ բառերով։
+
+## 4. Ով է վարում — `about`
+
+- `about.title`: Ով է վարում դասերը
+- `about.text`: Ես QA ինժեներ եմ, թեստավորման 5-ից ավելի տարվա փորձով՝ վեբ հավելվածներ և API, ձեռքով թեստավորում և ավտոմատացում
+  Python-ով, Pytest-ով և Selenium-ով՝ AI-ի օգնությամբ (Claude Code, Cursor)։ Սովորեցնում եմ նույն գործիքներով, որոնցով աշխատում եմ թեստավորման մեջ։
+
+## 5. Ձևաչափ և գներ — `prices`
+
+- `prices.title`: Ձևաչափ և գներ
+- `prices.individual`: Անհատական դաս՝ 60 րոպե, 5 000 դրամ
+- `prices.group`: Խմբային դաս (2–4 հոգի)՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար
+- `prices.free`: Առաջին 30 րոպեն՝ անվճար, ծանոթության համար
+- `prices.format`: Օնլայն
+- `prices.language`: Լեզուն՝ հայերեն կամ ռուսերեն
+
+## 6. Հարցեր — `faq`
+
+- `faq.title`: Հաճախ տրվող հարցեր
+1. `faq.1.q`: IT-ում փորձ պե՞տք է։
+   `faq.1.a`: Ոչ։ Սկսում ենք զրոյից՝ ինչ է անում թեստավորողը և ինչպես ստուգել կայքը։
+2. `faq.2.q`: Ի՞նչ է պետք դասերի համար։
+   `faq.2.a`: Համակարգիչ և ինտերնետ։ Հեռախոսով կայքեր թեստավորելն ու ավտոթեստեր գրելը հարմար չէ։
+3. `faq.3.q`: Ինչպե՞ս եք գրում ավտոթեստերը։
+   `faq.3.a`: AI-ի օգնությամբ՝ Claude Code և Cursor, և նույն կերպ սովորեցնում եմ ձեզ։ Գլխավորը, որ կսովորեք՝
+   հասկանալ AI-ի գրած կոդը, ստուգել այն և ուղղել։
+4. `faq.4.q`: Երաշխավորո՞ւմ եք աշխատանք դասերից հետո։
+   `faq.4.a`: Ոչ, ազնվորեն ասած՝ դա ոչ ոք չի կարող խոստանալ։ Ես կսովորեցնեմ հիմունքները և կնախապատրաստեմ Junior QA հարցազրույցին,
+   իսկ հետո շատ բան կախված է ձեր պրակտիկայից։
+5. `faq.5.q`: Ի՞նչ կլինի անվճար 30 րոպեի ընթացքում։
+   `faq.5.a`: Կծանոթանանք, կպատմեք, թե որտեղից եք սկսում և ինչ եք ուզում, ու կորոշենք, թե արդյոք դասերը ձեզ հարմար են։
+6. `faq.6.q`: Անհատակա՞ն, թե՞ խմբով։
+   `faq.6.a`: Ինչպես ձեզ հարմար է՝ անհատական կամ 2–4 հոգանոց խմբով։ Գները՝ «Ձևաչափ և գներ» բաժնում։
+
+## 7. Կապ — `contact`
+
+- `contact.title`: Գրանցվել
+- `contact.text`: Գրեք ինձ list.am-ի հայտարարության միջոցով, և կպայմանավորվենք անվճար 30 րոպեի ժամը։
+- `contact.cta`: Բացել հայտարարությունը list.am-ում
+- `footer.text`: QA օնլայն դասեր՝ manual թեստավորում, ավտոմատացում և AI։
+
+## Notes for Erik (not on the page)
+
+- FAQ 2 ("համակարգիչ և ինտերնետ") and FAQ 5 ("կորոշենք, թե արդյոք դասերը ձեզ հարմար են") are reasonable assumptions, not in the ad — confirm or change.
+- Prices are numbers in JSON (`"amd": 5000`); the template filter `amd` adds a non-breaking space so they never wrap.
+- The contact button needs the direct URL of the list.am ad (LND-7).
+- Terms follow the Armenian half of the ad (manual, smoke, regression, severity, priority stay in English, as there); questions carry `՞` on the stressed word and end with `։`.

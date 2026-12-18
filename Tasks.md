@@ -7,10 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-2 · Armenian and English texts
-`Task · P1 · Claude · — · content, i18n`
-Done when: `docs/content.hy.md` and `docs/content.en.md` mirror LND-1 section by section (agent `translator`); Armenian checked against the ad's terms.
-
 ### LND-13 · Content models and data
 `Task · P1 · Claude · — · site, content`
 Done when: `app/models.py` — Flask-SQLAlchemy `Topic`, `Price`, `Faq` (`lang`, `position`, SQLAlchemy 2 style);
