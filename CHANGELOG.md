@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.4.1] - 2026-12-18
+
+### Added
+- `docs/content.ru.md` — the page texts in Russian (LND-1), section by section with JSON keys: hero, what you will learn
+  (manual, automation + AI, interview prep), what stops you and how we solve it, who teaches, format and prices, FAQ (6), contact.
+  Checked by `site-reviewer`: honesty fixes applied (automation always "with AI", no unconfirmed "every day" claim, no
+  "at your pace" for groups), beginner terms explained in place. Waiting for Erik's approval.
+
 ## [0.4.0] - 2026-12-18
 
 ### Added

@@ -3,7 +3,7 @@
 Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation and AI) — AM / RU / EN, Cloudflare Pages.
 
 ## Status
-- Version: see `VERSION` (0.4.0 = own public repo, stack and uv set up, site not written yet).
+- Version: see `VERSION` (history in CHANGELOG). Page texts: `docs/content.<lang>.md`.
 - Repo: https://github.com/cholakhyanerik/qabasics (public).
 - Domain: `qabasics.com` — chosen, not bought yet. Plan to 1.0: `Tasks.md`.
 

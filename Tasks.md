@@ -7,13 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-1 · Page outline and texts (RU first)
-`Task · P1 · Claude · — · content`
-Done when: `docs/content.ru.md` has every section in order (rule 18): hero (for whom + promise), what you get — manual block,
-automation + AI block, interview prep — problem it solves, format and prices, first 30 min free, language, FAQ (4–6 honest
-answers: "no experience needed?", "do I need a laptop?", "do you write code without AI?"), contact via the list.am ad.
-Facts from `docs/facts.md`, topics and prices from `docs/ad.md`; agent `site-reviewer` run on it.
-
 ### LND-2 · Armenian and English texts
 `Task · P1 · Claude · — · content, i18n`
 Done when: `docs/content.hy.md` and `docs/content.en.md` mirror LND-1 section by section (agent `translator`); Armenian checked against the ad's terms.
