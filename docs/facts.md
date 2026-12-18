@@ -1,6 +1,7 @@
 # What the site may say about Erik
 
-Only these facts (all also stated in his public CV and the ad). Anything else about Erik → don't write it; ask Erik first.
+Only these facts (from his public CV and the ad, or confirmed by Erik for the site — dated). Anything else about Erik →
+don't write it; ask Erik first.
 
 - QA engineer, **5+ years in testing** (since January 2021); web applications and APIs.
 - Manual testing: test cases, checklists, bug reports, smoke and regression, DevTools, API testing in Postman
@@ -8,6 +9,8 @@ Only these facts (all also stated in his public CV and the ad). Anything else ab
 - Automation: **Python + Pytest + Selenium, Page Object Model, UI and API tests, GitHub Actions, Allure** — built and written
   **with AI tools (Claude Code, Cursor)**. On the site automation is always taught "with AI": that is how Erik works and teaches.
 - Languages for lessons: Armenian (native) and Russian.
+- **Final project** (Erik, 2026-12-18, LND-20): the lessons end with a final project the student can show —
+  test cases, bug reports and automated tests on GitHub.
 
 **Editorial policy for the site:** no job guarantee; no mobile-app or SQL lessons; no claims of years of teaching;
 lessons are online; contacts on the site: only those in `app/content/contact.json` (phone, Telegram, email — Erik, 2026-12-18)

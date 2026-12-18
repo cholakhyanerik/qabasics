@@ -44,6 +44,10 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - `learn.plan.package` (only while there is a package; a link to its card): С пакетом из 8 занятий дешевле — смотрите «Пакет со скидкой».
 - `learn.interview.title`: Подготовка к собеседованию
 - `learn.interview.text`: Разберём, что спрашивают на собеседовании на Junior QA и Junior QA Automation.
+- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `learn.result.title`: Что у вас будет в конце
+  - `learn.result.text`: Итоговый проект, который можно показать на собеседовании:
+  - `learn.result.items`: тест-кейсы · баг-репорты · автотесты на GitHub
 
 ## 3. Какую проблему это решает — `why`
 

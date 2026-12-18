@@ -44,6 +44,10 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - `learn.plan.package` (only while there is a package; a link to its card): The 8-lesson package costs less — see “Discount package”.
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
+- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `learn.result.title`: What you will have at the end
+  - `learn.result.text`: A final project you can show at an interview:
+  - `learn.result.items`: test cases · bug reports · automated tests on GitHub
 
 ## 3. What problem it solves — `why`
 

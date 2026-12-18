@@ -73,7 +73,12 @@
     },
     "result": {
       "title": "What you will have at the end",
-      "items": []
+      "text": "A final project you can show at an interview:",
+      "items": [
+        "test cases",
+        "bug reports",
+        "automated tests on GitHub"
+      ]
     }
   },
   "why": {

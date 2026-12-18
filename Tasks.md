@@ -21,6 +21,12 @@ Done in code 2026-12-18 (v1.10.0, not deployed): 8 lessons (about a month at 2 a
 tests compare JSON = ad = posts. Left: Erik approves the texts → deploy → live check → **Erik updates the list.am ad
 himself** (text from `docs/ad.md`) → delete the card.
 
+### LND-20 · «What you will have at the end» — final portfolio project
+`Feature · P3 · Claude → Erik · deploy after Erik's OK · content`
+Done in code 2026-12-18 (v1.11.0, not deployed): Erik's «yes» — test cases, bug reports, automated tests on GitHub; lead
+«a final project you can show at an interview»; fact added to `docs/facts.md`. Left: Erik approves the texts → deploy →
+live check → delete the card.
+
 ## To do
 
 ### LND-16 · Traffic channels without a link in the ad — search and posts
@@ -48,12 +54,6 @@ Done when:
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
 ## Waiting
-
-### LND-20 · «What you will have at the end» — final portfolio project
-`Feature · P3 · Erik → Claude · — · content`
-Done when: a list block in «What you will learn» (e.g. test cases, bug reports, autotests on GitHub — Erik confirms the list),
-shown only when `result.items` is not empty; the fact goes to `docs/facts.md` only after Erik answers «yes».
-Skeleton done 2026-12-18 (v1.3.0, hidden). Waiting for Erik: final project yes / no and its contents (proposed: test cases, bug reports, autotests on GitHub). Yes → Claude adds «final project» to `docs/facts.md` and the items (3 languages).
 
 ### LND-21 · Video example «writing an autotest with AI» — link button
 `Feature · P3 · Erik → Claude · — · content`

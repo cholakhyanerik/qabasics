@@ -128,10 +128,21 @@ def test_result_hidden_while_empty(render, lang):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_result_lists_its_items(render, lang):
-    html = render(lang, {"learn.result.items": ["A", "<b>B</b>"]})
+    html = render(lang, {"learn.result.text": "LEAD-X", "learn.result.items": ["A", "<b>B</b>"]})
     block = html[html.index('id="result"'):]
     block = block[:block.index("</ul>")]
+    assert "<p>LEAD-X</p>" in block
     assert block.count("<li>") == 2 and "&lt;b&gt;B&lt;/b&gt;" in block  # autoescaped, never raw HTML
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_result_is_what_erik_confirmed(client, app, lang):
+    """The live page lists the final project Erik confirmed (2026-12-18): test cases, bug reports, autotests on GitHub."""
+    items = app.extensions["content"][lang]["learn"]["result"]["items"]
+    assert len(items) == 3 and "GitHub" in items[2]
+    html = client.get(f"/{lang}/").get_data(as_text=True)
+    block = html[html.index('id="result"'):html.index("</ul>", html.index('id="result"'))]
+    assert all(f"<li>{item}</li>" in block for item in items)
 
 
 def test_result_needs_the_fact_first(app):

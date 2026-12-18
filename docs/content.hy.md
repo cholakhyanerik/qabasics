@@ -45,6 +45,10 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - `learn.plan.package` (only while there is a package; a link to its card): 8 դասի փաթեթով ավելի էժան է՝ տե՛ս «Զեղչված փաթեթ»։
 - `learn.interview.title`: Նախապատրաստում հարցազրույցին
 - `learn.interview.text`: Կքննարկենք, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում։
+- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
+  - `learn.result.title`: Ինչ կունենաք վերջում
+  - `learn.result.text`: Ամփոփիչ նախագիծ, որը կարող եք ցույց տալ հարցազրույցում՝
+  - `learn.result.items`: թեստ-քեյսեր · բագ-ռեպորտներ · ավտոթեստեր GitHub-ում
 
 ## 3. Ինչ խնդիր է լուծում — `why`
 

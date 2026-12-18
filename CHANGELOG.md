@@ -2,6 +2,18 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.11.0] - 2026-12-18
+
+### Added
+- **Final project shown** (LND-20, Erik's «yes»): «What you will have at the end» in «What you will learn» — a lead line
+  («A final project you can show at an interview») and three items: test cases, bug reports, automated tests on GitHub
+  (AM / RU / EN). New key `learn.result.text`.
+- `docs/facts.md`: the final project is now an allowed fact (Erik, 2026-12-18); the header says facts come from the CV and
+  the ad or are confirmed by Erik for the site.
+- Tests: the lead line renders, the live page lists exactly Erik's three items in every language (136 tests).
+
+Not deployed: waits for Erik's OK on the texts.
+
 ## [1.10.0] - 2026-12-18
 
 ### Added
