@@ -7,11 +7,6 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ## To do
 
-### LND-14 · Tests
-`Task · P1 · Claude · — · quality`
-Done when: `tests/` with pytest: every language page returns 200 and has its `lang`; the three JSON files have the same keys;
-prices equal the ad (5 000 / 3 000 AMD, 60 min, first 30 min free); the built `site/` has no phone or email; all internal links resolve.
-
 ### LND-4 · Styles in the project design
 `Task · P1 · Claude · — · design`
 Done when: `app/static/style.css` with `:root` variables (green accent, greys, spacing), mobile-first one column, cards for

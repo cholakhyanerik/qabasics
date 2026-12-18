@@ -2,6 +2,16 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.7.0] - 2026-12-18
+
+### Added
+- pytest suite (LND-14), 18 tests: every language page is 200 with its `<html lang>` and `hreflang` links, `/` offers all
+  three, unknown language → 404; the three JSON files have the same keys and list lengths; prices equal the ad
+  (60 min, 5 000 / 3 000 AMD) and never wrap; "first 30 minutes free" is said; the frozen site (built into a temp folder)
+  has every language, no personal data (patterns from `checks.py`) and no broken internal link.
+- `pyproject.toml` `[tool.pytest.ini_options]`: warnings are errors, so a deprecation shows up at once.
+  Mutation check: a wrong price in `en.json` fails two tests.
+
 ## [0.6.0] - 2026-12-18
 
 ### Added
