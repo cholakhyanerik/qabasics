@@ -2,6 +2,12 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.0.3] - 2026-12-18
+
+### Changed
+- **Armenian hero heading** (Erik's choice from a native speaker's variants): «Ցանկանո՞ւմ եք դառնալ QA մասնագետ, բայց
+  չգիտեք՝ ինչից սկսել։» — same meaning as the RU / EN headings. Also the first line of the Armenian post (`docs/posts.md`).
+
 ## [1.0.2] - 2026-12-18
 
 ### Security

@@ -4,10 +4,11 @@ Source for `app/content/hy.json` (LND-13); mirrors `docs/content.ru.md` (the sou
 Order follows the texts rule (`.claude/rules/writing.md`): why read → what you get → what problem it solves → format, prices, contact.
 Facts only from `docs/facts.md`, topics and prices only from `docs/ad.md`. Keys in backticks become JSON keys.
 Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-reviewer`. Changes need Erik's approval again.
+`hero.title` replaced by Erik's choice 2026-12-18 (variant from a native speaker; same meaning as RU / EN).
 
 ## 1. Hero — `hero`
 
-- `hero.title`: Ուզո՞ւմ եք աշխատել QA-ում, բայց չգիտեք՝ որտեղից սկսել։
+- `hero.title`: Ցանկանո՞ւմ եք դառնալ QA մասնագետ, բայց չգիտեք՝ ինչից սկսել։
 - `hero.lead`: Կսովորեցնեմ թեստավորել կայքեր և վեբ հավելվածներ՝ զրոյից, օնլայն, հայերեն կամ ռուսերեն։
   Նախ՝ ձեռքով (manual) թեստավորում, հետո՝ ավտոմատացում և AI։
 - `hero.cta`: Գրանցվել անվճար ծանոթության
