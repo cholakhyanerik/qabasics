@@ -5,22 +5,7 @@
   <link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/">
   {% set main_font = {"hy": "noto-sans-armenian-400", "ru": "plex-sans-cyrillic-400", "en": "plex-sans-latin-400"}[lang] %}<link rel="preload" href="{{ url_for('static', filename='fonts/' ~ main_font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block body %}
-<a class="skip" href="#main">{{ t.skip }}</a>
-<header class="site-header">
-  <p class="brand">qa<span>basics</span></p>
-  <div class="header-tools">
-  <button class="theme" type="button" aria-pressed="false" aria-label="{{ t.theme_dark }}" title="{{ t.theme_dark }}" hidden>
-    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
-    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
-  <nav aria-label="{{ t.lang_nav }}">
-    <ul class="langs">
-      {% for l in langs %}<li><a href="{{ url_for('main.page', lang=l) }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ content[l].lang_name }}"{% if l == lang %} aria-current="page"{% endif %}>{{ content[l].lang_short }}</a></li>
-      {% endfor %}
-    </ul>
-  </nav>
-  </div>
-</header>
+{% include "_header.html" %}
 <main id="main">
   <section id="hero" class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">{{ t.hero.title }}</h1>
@@ -141,6 +126,16 @@
     </details>
     {% endif %}
   </section>
+
+  {% if articles %}
+  <section id="articles" aria-labelledby="articles-title">
+    <h2 id="articles-title">{{ t.articles.title }}</h2>
+    <ul class="article-list">
+      {% for a in articles %}<li><a href="{{ url_for('main.article', lang=lang, slug=a.slug) }}">{{ a.title }}</a><p>{{ a.description }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <section id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">{{ t.contact.title }}</h2>

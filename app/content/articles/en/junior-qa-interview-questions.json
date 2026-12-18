@@ -1,0 +1,129 @@
+{
+  "position": 2,
+  "title": "Junior QA interview questions",
+  "meta_title": "Junior QA interview questions with answers | qabasics",
+  "description": "Common Junior QA and Junior QA Automation interview questions — with short, clear answers and examples.",
+  "lead": "First QA interview coming up? Here are the questions asked most often, with short answers, so you know what to expect and can prepare calmly.",
+  "body": [
+    {
+      "h": "How to use this list"
+    },
+    {
+      "p": "Don't learn the answers by heart. Understand the idea and try to explain it in your own words, with your own example — that's exactly what an interview checks."
+    },
+    {
+      "h": "Testing basics"
+    },
+    {
+      "h3": "What is testing and why is it needed?"
+    },
+    {
+      "p": "It means checking that a product works the way users expect and the way the requirements describe. The goal is to find problems before customers do."
+    },
+    {
+      "h3": "How is QA different from testing?"
+    },
+    {
+      "p": "Testing is checking the product. QA (quality assurance) is wider: it is work on the process so that there are fewer bugs from the start — for example, checking the requirements before development begins."
+    },
+    {
+      "h3": "What are smoke and regression testing?"
+    },
+    {
+      "p": "Smoke is a quick check that the main functions work and the product can be tested further. Regression is checking that changes didn't break what worked before."
+    },
+    {
+      "h3": "What are equivalence classes and boundary values?"
+    },
+    {
+      "p": "They are ways to pick a few checks that are actually useful. Example: a field accepts an age from 18 to 60. We check 17, 18, 60, 61 and one value inside, for example 35."
+    },
+    {
+      "h3": "How is a checklist different from a test case?"
+    },
+    {
+      "p": "A checklist is a short list of what to check. A test case gives detailed steps, data and the expected result."
+    },
+    {
+      "h": "Bugs"
+    },
+    {
+      "h3": "What goes into a bug report?"
+    },
+    {
+      "p": "A short, clear title, steps to reproduce, expected and actual result, environment (browser, device), severity and priority, a screenshot or video."
+    },
+    {
+      "h3": "What is the difference between severity and priority?"
+    },
+    {
+      "p": "Severity is how serious a bug is for the system. Priority is how urgently it needs to be fixed. Example: a typo in the company name on the home page has low severity but high priority."
+    },
+    {
+      "h3": "What is the bug life cycle?"
+    },
+    {
+      "p": "Usually: new → in progress → fixed → in testing → closed. If the bug is still there when re-checked, it is reopened. The exact statuses depend on the team."
+    },
+    {
+      "h": "Tools"
+    },
+    {
+      "h3": "A button on the site doesn't work. What will you look at in DevTools?"
+    },
+    {
+      "p": "In the Console tab: are there any errors. In the Network tab: was a request sent after the click, and what response code came back: 4xx means an error in the request, 5xx an error on the server."
+    },
+    {
+      "h3": "How do you test an API in Postman?"
+    },
+    {
+      "p": "Send a request and check the response code (for example, 200 or 201), the response body (the right fields and values) and the response time. Simple checks can be written in the Tests tab."
+    },
+    {
+      "h": "Practical task"
+    },
+    {
+      "h3": "How would you test a login form?"
+    },
+    {
+      "p": "First, clarify the requirements. Then the checks: correct username and password; wrong password; empty fields; very long values; spaces at the start and end; whether the password is hidden while typing; what happens after several failed attempts; how it works on a phone and in different browsers."
+    },
+    {
+      "p": "What they assess here is not the “right” list but how you reason: where you start and what you consider important."
+    },
+    {
+      "h": "For Junior QA Automation"
+    },
+    {
+      "h3": "What is worth automating?"
+    },
+    {
+      "p": "Checks that repeat often and rarely change: smoke, regression, key scenarios. Rare and fast-changing checks are cheaper to do by hand."
+    },
+    {
+      "h3": "What is the Page Object Model?"
+    },
+    {
+      "p": "A way to organise automated tests: each page of the site is a separate class with its elements and actions. Tests get shorter, and when a page changes, you fix it in one place."
+    },
+    {
+      "h3": "How do you use AI in your work?"
+    },
+    {
+      "p": "Answer honestly and concretely: for example, AI helps you draft test cases, test data or a first version of an automated test, and you check the result, run it and fix it. It's important to show that you understand the code and don't just copy it."
+    },
+    {
+      "h": "If you don't know the answer"
+    },
+    {
+      "p": "Say so, and explain how you would find out. For a Junior that's normal: honesty and the ability to reason are valued more than definitions learned by heart."
+    },
+    {
+      "link": {
+        "slug": "how-to-become-a-tester",
+        "text": "How to become a QA tester from zero — a step-by-step plan"
+      }
+    }
+  ]
+}

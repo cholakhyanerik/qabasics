@@ -22,6 +22,14 @@ def load_content() -> dict[str, dict[str, Any]]:
     return {lang: json.loads((base / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGS}
 
 
+def load_articles() -> dict[str, list[dict[str, Any]]]:
+    """Articles per language from app/content/articles/<lang>/<slug>.json (LND-25), in `position` order; the file name is
+    the slug, the same in every language (tested)."""
+    base = Path(__file__).parent / "content" / "articles"
+    return {lang: sorted(({"slug": f.stem, **json.loads(f.read_text(encoding="utf-8"))} for f in (base / lang).glob("*.json")),
+                         key=lambda a: a["position"]) for lang in LANGS}
+
+
 def load_contact() -> dict[str, str]:
     """Erik's public contacts (app/content/contact.json) — the only personal data allowed on the site (rule 9)."""
     data = json.loads((Path(__file__).parent / "content" / "contact.json").read_text(encoding="utf-8"))
@@ -41,13 +49,14 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     if config:
         app.config.update(config)
     content = app.extensions["content"] = load_content()
+    articles = app.extensions["articles"] = load_articles()
     app.config["CONTACT"] = load_contact()
 
     from .models import db, seed
     db.init_app(app)
     with app.app_context():
         db.create_all()
-        seed(content)
+        seed(content, articles)
 
     @cache
     def fingerprint(filename: str) -> str:

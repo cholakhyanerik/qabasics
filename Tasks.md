@@ -23,13 +23,14 @@ Done when:
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
 
+## Waiting
+
 ### LND-25 · Articles: «How to become a tester from zero», «Junior QA interview questions»
-`Feature · P1 · Claude → Erik · — · content, traffic (LND-16)`
+`Feature · P1 · Erik → Claude · — · content, traffic (LND-16)`
 Done when: `/<lang>/articles/<slug>/` in AM / RU / EN (translator) with canonical, hreflang, `og-<lang>.png`; in
 `sitemap.xml` (test updated, not removed); linked from the home page; facts about Erik only from `docs/facts.md`; RU texts
 approved by Erik before deploy; after deploy Erik requests indexing for the new URLs.
-
-## Waiting
+Built 2026-12-18 (v1.7.0, not deployed). Waiting for Erik: OK on the Russian texts → Claude deploys (skill `deploy`), checks the live site, runs Lighthouse mobile; Erik requests indexing for the 6 article URLs.
 
 ### LND-24 · Reviews — skeleton only
 `Feature · P3 · Erik → Claude · after the first students · trust`

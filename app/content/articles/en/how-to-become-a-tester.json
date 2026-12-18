@@ -1,0 +1,97 @@
+{
+  "position": 1,
+  "title": "How to become a QA tester from zero",
+  "meta_title": "How to become a QA tester from zero: a step-by-step plan | qabasics",
+  "description": "A step-by-step plan for beginners: what to learn, in what order and how to practise, so you are ready for a Junior QA interview.",
+  "lead": "Want to get into testing but don't know where to start? Here is a clear order of steps: what to learn, where to practise and how to tell you are ready for your first interview.",
+  "body": [
+    {
+      "h": "What a tester does"
+    },
+    {
+      "p": "A tester (QA engineer) checks that a website or app works the way its users need. They find bugs before customers do and describe them so that a developer can fix them quickly."
+    },
+    {
+      "p": "You don't need to write code from day one. You start with manual testing and add automation later."
+    },
+    {
+      "h": "Step 1. Testing basics"
+    },
+    {
+      "p": "Learn what kinds of checks there are and why they are needed:"
+    },
+    {
+      "ul": [
+        "functional testing — does what was promised actually work",
+        "smoke — a quick check that the main things work",
+        "regression — checking that nothing old broke after changes",
+        "the bug life cycle — from “found” to “fixed and re-checked”"
+      ]
+    },
+    {
+      "h": "Step 2. Test design: how to come up with checks"
+    },
+    {
+      "p": "You can't check every option, so a tester picks the most useful ones. The two main techniques are equivalence classes and boundary values."
+    },
+    {
+      "p": "Example: an “Age” field accepts a number from 18 to 60. We check 17 and 61 (there should be an error), 18 and 60 (the boundaries, they should be accepted) and one value inside, for example 35. Five checks instead of a hundred."
+    },
+    {
+      "h": "Step 3. Checklists, test cases and bug reports"
+    },
+    {
+      "ul": [
+        "A checklist is a short list of what to check.",
+        "A test case gives detailed steps, data and the expected result.",
+        "A bug report describes a bug: steps, expected and actual result, severity and priority, a screenshot."
+      ]
+    },
+    {
+      "p": "A developer understands a good bug report without asking you questions. Every team values this skill."
+    },
+    {
+      "h": "Step 4. Tools"
+    },
+    {
+      "ul": [
+        "DevTools in the browser: errors in the Console and requests in Network",
+        "Postman — API testing, that is, checking how a website exchanges data with its server",
+        "Jira and TestRail — where teams keep tasks, bugs and test cases"
+      ]
+    },
+    {
+      "h": "Step 5. Practice"
+    },
+    {
+      "p": "Theory without practice is quickly forgotten. Take a training website made for testers to practise on, write a checklist, go through it and write up the bugs you find as bug reports."
+    },
+    {
+      "p": "You can show the best of this work at an interview: that way you show what you can do, not just what you know."
+    },
+    {
+      "h": "Step 6. Automation — after the basics"
+    },
+    {
+      "p": "Once manual testing is clear, move on to automated tests: Python, Pytest and Selenium. Today AI tools such as Claude Code and Cursor help write the code, but a tester still has to be able to read that code, check it and fix it."
+    },
+    {
+      "h": "Step 7. Interview preparation"
+    },
+    {
+      "p": "Go over the theory, practise answering out loud and work through typical questions."
+    },
+    {
+      "link": {
+        "slug": "junior-qa-interview-questions",
+        "text": "Junior QA interview questions — with short answers"
+      }
+    },
+    {
+      "h": "How long it takes"
+    },
+    {
+      "p": "It's different for everyone: it all depends on how much time you can give to practice. Don't believe promises to “get into IT in a month” — it's more reliable to go step by step and practise regularly."
+    }
+  ]
+}

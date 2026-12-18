@@ -85,7 +85,7 @@ a:hover { color: var(--accent-dark); }
 .skip:focus { left: var(--space); background: var(--bg); padding: .5rem 1rem; z-index: 1; }
 
 /* Layout: one column, centred, comfortable side padding */
-.site-header, main > section, .site-footer {
+.site-header, main > section, main > article, .site-footer {
   width: 100%;
   max-width: var(--wide);
   margin-inline: auto;
@@ -101,6 +101,20 @@ a:hover { color: var(--accent-dark); }
 
 main > section { padding-block: calc(var(--space) * 2.5); }
 main > section + section { border-top: 1px solid var(--rule); }
+a.brand { text-decoration: none; }
+
+/* Articles (LND-25): readable column, headings with air above, a call to action at the end */
+main > article { padding-block: calc(var(--space) * 2) calc(var(--space) * 2.5); }
+main > article + section { border-top: 1px solid var(--rule); padding-block: calc(var(--space) * 2.5); }
+.article h2 { margin-top: calc(var(--space) * 2); }
+.article h3 { margin-top: calc(var(--space) * 1.5); }
+.crumbs { font-size: .9375rem; }
+.cta .card { max-width: 44rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.article-list { list-style: none; padding: 0; }
+.article-list li + li { margin-top: calc(var(--space) * 1.25); }
+.article-list a { font-size: 1.1875rem; font-weight: 600; }
+.article-list p { margin: .25rem 0 0; color: var(--text); }
 
 /* Language switcher (LND-6): plain links; switch-lang.js keeps the current section */
 .langs { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }

@@ -15,9 +15,11 @@ def build(destination: Path | None = None) -> list[str]:
     freezer = Freezer(app)
 
     @freezer.register_generator
-    def pages():  # noqa: ANN202 — Frozen-Flask generator: one landing page per language
+    def pages():  # noqa: ANN202 — Frozen-Flask generator: the landing page and every article, per language
         for lang in LANGS:
             yield "main.page", {"lang": lang}
+            for a in app.extensions["articles"][lang]:
+                yield "main.article", {"lang": lang, "slug": a["slug"]}
 
     urls = sorted(freezer.freeze())
     with app.app_context():

@@ -2,6 +2,27 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.7.0] - 2026-12-18
+
+### Added
+- **Articles** (LND-25): «How to become a tester from zero» (`/<lang>/articles/how-to-become-a-tester/`) and «Junior QA
+  interview questions» (`/<lang>/articles/junior-qa-interview-questions/`) in Armenian, Russian and English (Russian
+  source, translator agent for AM / EN). `Article` model seeded from `app/content/articles/<lang>/<slug>.json` — plain-text
+  blocks (`h`, `h3`, `p`, `ul`, `link`) rendered with autoescape, no new dependency. Each page: canonical, hreflang to its
+  translations (x-default → Armenian), `og:type` article, `og-<lang>.png`, language switch that keeps the article, link
+  home and a sign-up call to action (facts only from `docs/facts.md`). Home page: «Worth reading» section with both.
+- `sitemap.xml` lists every page in every language (landing + articles) with their alternates; the sitemap test now checks
+  all of them (not only the three landing pages) and that each listed page is built.
+- Tests: article structure equal in every language, page tags, language switch, snippet lengths, home links, 404 for an
+  unknown slug, no job guarantee, plain text only (117 tests).
+
+### Changed
+- Header (skip link, theme toggle, language switch) moved to `_header.html`, shared by the landing page and the articles;
+  on article pages the brand links home. `base.html`: hreflang and `og:title` / `og:description` / `og:type` per page.
+- Translator review of the new AM / EN labels (video line, package wording, plan note).
+
+Not deployed yet: waits for Erik's OK on the Russian texts.
+
 ## [1.6.0] - 2026-12-18
 
 ### Added

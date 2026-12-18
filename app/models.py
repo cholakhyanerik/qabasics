@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import String
+from sqlalchemy import JSON, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -55,7 +55,21 @@ class Review(db.Model):
     text: Mapped[str]
 
 
-def seed(content: dict[str, dict[str, Any]]) -> None:
+class Article(db.Model):
+    """An article page /<lang>/articles/<slug>/ (LND-25). `body` is a list of blocks: {"h"}, {"h3"}, {"p"}, {"ul": [...]},
+    {"link": {"slug", "text"}} — plain text only, rendered with autoescape (no Markdown dependency, no raw HTML)."""
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), index=True)
+    slug: Mapped[str] = mapped_column(String(80), index=True)
+    position: Mapped[int]
+    title: Mapped[str]
+    meta_title: Mapped[str]
+    description: Mapped[str]
+    lead: Mapped[str]
+    body: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+
+
+def seed(content: dict[str, dict[str, Any]], articles: dict[str, list[dict[str, Any]]] | None = None) -> None:
     """Fill the tables from the per-language JSON (one pass, positions = list order)."""
     rows: list[db.Model] = []
     for lang, t in content.items():
@@ -64,6 +78,8 @@ def seed(content: dict[str, dict[str, Any]]) -> None:
         rows += [Price(lang=lang, position=i, **p) for i, p in enumerate(t["prices"]["items"])]
         rows += [Faq(lang=lang, position=i, question=f["q"], answer=f["a"]) for i, f in enumerate(t["faq"]["items"])]
         rows += [Review(lang=lang, position=i, name=r["name"], text=r["text"]) for i, r in enumerate(t["reviews"]["items"])]
+    for lang, items in (articles or {}).items():
+        rows += [Article(lang=lang, **a) for a in items]
     db.session.add_all(rows)
     db.session.commit()
 
@@ -73,4 +89,8 @@ def page_data(lang: str) -> dict[str, Any]:
     def rows(model: type[db.Model], **where: str) -> list[Any]:
         return list(db.session.scalars(db.select(model).filter_by(lang=lang, **where).order_by(model.position)))
     return {"manual": rows(Topic, block="manual"), "auto": rows(Topic, block="auto"),
-            "prices": rows(Price), "faqs": rows(Faq), "reviews": rows(Review)}
+            "prices": rows(Price), "faqs": rows(Faq), "reviews": rows(Review), "articles": rows(Article)}
+
+
+def find_article(lang: str, slug: str) -> Article | None:
+    return db.session.scalar(db.select(Article).filter_by(lang=lang, slug=slug))

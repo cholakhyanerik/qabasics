@@ -7,7 +7,7 @@ from typing import Any
 from flask import Blueprint, Response, abort, current_app, render_template
 
 from . import DEFAULT_LANG, LANGS
-from .models import page_data
+from .models import find_article, page_data
 
 bp = Blueprint("main", __name__)
 
@@ -44,10 +44,26 @@ def page(lang: str) -> str:
     return render_landing(lang)
 
 
+@bp.get("/<lang>/articles/<slug>/")
+def article(lang: str, slug: str) -> str:
+    """An article (LND-25): same slug in every language, so hreflang and the language switch point to its translations."""
+    found = find_article(lang, slug) if lang in LANGS else None
+    if found is None:
+        abort(404)
+    content = current_app.extensions["content"]
+    return render_template("article.html", lang=lang, langs=LANGS, t=content[lang], content=content, article=found,
+                           page_path=f"articles/{slug}/")
+
+
+def site_paths() -> list[str]:
+    """Every page under /<lang>/: the landing page, then the articles (sitemap order)."""
+    return ["", *(f"articles/{a['slug']}/" for a in current_app.extensions["articles"][DEFAULT_LANG])]
+
+
 def _file(template: str, name: str) -> Response:
     """A generated file at the site root; the MIME type is what Frozen-Flask expects for that file name."""
     mimetype = mimetypes.guess_type(name)[0] or "application/octet-stream"
-    body = render_template(template, langs=LANGS).rstrip("\n") + "\n"  # Jinja drops the final newline
+    body = render_template(template, langs=LANGS, paths=site_paths()).rstrip("\n") + "\n"  # Jinja drops the final newline
     return Response(body, mimetype=mimetype)
 
 

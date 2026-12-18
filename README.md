@@ -13,7 +13,8 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - The Flask app is frozen to static HTML and hosted on Cloudflare Pages.
 
 ## Structure
-- `app/` — Flask app: models, views, `content/<lang>.json`, Jinja `templates/`, `static/`.
+- `app/` — Flask app: models, views, `content/<lang>.json`, articles in `content/articles/<lang>/<slug>.json`, Jinja `templates/`, `static/`.
+- Pages: `/<lang>/` (landing) and `/<lang>/articles/<slug>/` (articles, same slug in every language).
 - `build.py` — freezes the site to `site/` (git-ignored); the app seeds its in-memory database from `app/content/`.
 - `tests/` — pytest. `scripts/checks.py` — guard rails (`all`, `session-start`, `post-edit`, `clean`).
 - `pyproject.toml`, `uv.lock`, `.python-version` — the uv project. `docs/` — ad text, allowed facts, ad image, social post drafts (`posts.md`).

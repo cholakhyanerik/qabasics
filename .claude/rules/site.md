@@ -57,6 +57,15 @@ paths:
   no mobile, no SQL). Personal data: only the published contacts in `app/content/contact.json` (rule 9) — phone (main button), Telegram,
   email, plus the list.am ad; one big button each in `#contact`.
 
+## Articles (LND-25)
+- One JSON per article and language: `app/content/articles/<lang>/<slug>.json` — `position`, `title`, `meta_title` (ends with
+  ` | qabasics`, ≤ 70), `description` (50–160), `lead`, `body` = blocks `{"h"}`, `{"h3"}`, `{"p"}`, `{"ul": [...]}`,
+  `{"link": {"slug", "text"}}`; plain text, autoescaped (no Markdown dependency, no raw HTML). Russian is the source;
+  the other two mirror it block by block (tested). The slug is English and the same in every language.
+- Each article: canonical, hreflang to its translations (x-default → Armenian), `og:type` article, `og-<lang>.png`, the
+  language switch keeps the article; listed on the landing page (`#articles`) and in `sitemap.xml`. Facts about Erik only
+  from `docs/facts.md`; texts follow `writing.md` and end with the sign-up call to action.
+
 ## Speed and accessibility (rule 3)
 - Target: Lighthouse ≥ 95 in all four categories on mobile. No front-end framework; JS only where it helps (language pick).
 - Images: WebP/AVIF with width/height set. Sharing previews `app/static/og/og-<lang>.png` (1200×630, PNG because link

@@ -50,11 +50,20 @@ def test_html_has_no_inline_script_or_style(built: Path):
 
 
 def test_robots_and_sitemap(app, built: Path):
+    """Every page in every language: the landing pages first, then each article (LND-25); each URL lists its translations."""
     site = app.config["SITE_URL"]
     assert f"Sitemap: {site}/sitemap.xml" in (built / "robots.txt").read_text(encoding="utf-8")
-    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    locs = [e.text for e in ET.parse(built / "sitemap.xml").getroot().findall("s:url/s:loc", ns)]
-    assert locs == [f"{site}/{lang}/" for lang in LANGS]
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+    paths = ["", *(f"articles/{a['slug']}/" for a in app.extensions["articles"]["hy"])]
+    assert len(paths) == 3  # the landing page + two articles
+    urls = ET.parse(built / "sitemap.xml").getroot().findall("s:url", ns)
+    assert [u.find("s:loc", ns).text for u in urls] == [f"{site}/{lang}/{path}" for path in paths for lang in LANGS]
+    for u in urls:  # every built page exists, and its alternates are the same page in each language
+        loc = u.find("s:loc", ns).text
+        assert (built / loc.removeprefix(site + "/") / "index.html").is_file(), loc
+        path = loc.removeprefix(site + "/").split("/", 1)[1]
+        alts = {a.get("hreflang"): a.get("href") for a in u.findall("x:link", ns)}
+        assert alts == {**{l: f"{site}/{l}/{path}" for l in LANGS}, "x-default": f"{site}/" + (f"hy/{path}" if path else "")}
 
 
 def test_pages_dev_copy_is_kept_out_of_search(app, built: Path):

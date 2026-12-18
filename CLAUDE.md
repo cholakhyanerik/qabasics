@@ -69,7 +69,7 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 
 | Path | Purpose |
 |---|---|
-| `app/` | Flask app: `__init__.py` (app factory, seeds the in-memory SQLite, `SITE_URL`, `AD_URL`), `models.py` (Flask-SQLAlchemy `Topic`, `Price`, `Faq`), `views.py`, `content/<lang>.json`, `templates/` (Jinja), `static/` (CSS, vanilla JS, fonts) |
+| `app/` | Flask app: `__init__.py` (app factory, seeds the in-memory SQLite, `SITE_URL`, `AD_URL`), `models.py` (Flask-SQLAlchemy `Topic`, `Price`, `Faq`, `Review`, `Article`), `views.py`, `content/<lang>.json`, `content/articles/<lang>/<slug>.json`, `templates/` (Jinja: `index`, `article`, shared `_header`), `static/` (CSS, vanilla JS, fonts) |
 | `build.py` | Freezes the app to `site/` (Frozen-Flask; `build(dest)` is reused by the tests) |
 | `site/` | Build output = what gets deployed (git-ignored): `hy/`, `ru/`, `en/`, `static/`, `_headers`, `robots.txt`, `sitemap.xml` |
 | `tests/` | pytest: build per language, prices = the ad, no personal data, links; `test_blocks.py` — optional blocks shown with data, hidden without (`render` fixture) |

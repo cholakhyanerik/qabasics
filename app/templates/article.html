@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ article.meta_title }}{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.description }}{% endblock %}
+{% block head %}<link rel="canonical" href="{{ config.SITE_URL }}/{{ lang }}/articles/{{ article.slug }}/">
+  {% set main_font = {"hy": "noto-sans-armenian-400", "ru": "plex-sans-cyrillic-400", "en": "plex-sans-latin-400"}[lang] %}<link rel="preload" href="{{ url_for('static', filename='fonts/' ~ main_font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
+{% block body %}
+{% include "_header.html" %}
+<main id="main">
+  <article class="article" aria-labelledby="article-title">
+    <p class="crumbs"><a href="{{ url_for('main.page', lang=lang) }}">← {{ t.articles.back }}</a></p>
+    <h1 id="article-title">{{ article.title }}</h1>
+    <p class="lead">{{ article.lead }}</p>
+    {% for b in article.body %}
+    {% if "h" in b %}<h2>{{ b.h }}</h2>
+    {% elif "h3" in b %}<h3>{{ b.h3 }}</h3>
+    {% elif "p" in b %}<p>{{ b.p }}</p>
+    {% elif "ul" in b %}<ul>{% for item in b.ul %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% elif "link" in b %}<p class="more"><a href="{{ url_for('main.article', lang=lang, slug=b.link.slug) }}">{{ b.link.text }} →</a></p>
+    {% endif %}
+    {% endfor %}
+  </article>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="card">
+      <h2 id="cta-title">{{ t.articles.cta_title }}</h2>
+      <p>{{ t.articles.cta_text }}</p>
+      <p class="actions"><a class="button" href="{{ url_for('main.page', lang=lang) }}#contact">{{ t.hero.cta }}</a> <a href="{{ url_for('main.page', lang=lang) }}#prices">{{ t.articles.prices }}</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>{{ t.footer.text }}</p>
+</footer>
+{% endblock %}
+{% block og_path %}/{{ lang }}/articles/{{ article.slug }}/{% endblock %}

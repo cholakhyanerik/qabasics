@@ -56,8 +56,9 @@ def test_sharing_preview(built: Path):
     """Every page names its own 1200×630 PNG preview, and the file exists with that size."""
     import struct
     for lang in LANGS:
-        html = (built / lang / "index.html").read_text(encoding="utf-8")
-        assert f'/static/og/og-{lang}.png"' in html and 'property="og:title"' in html and "summary_large_image" in html
+        for page in (built / lang).rglob("index.html"):  # the landing page and every article
+            html = page.read_text(encoding="utf-8")
+            assert f'/static/og/og-{lang}.png"' in html and 'property="og:title"' in html and "summary_large_image" in html, page
         png = (built / "static" / "og" / f"og-{lang}.png").read_bytes()
         assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630)
     assert (built / "static" / "favicon.svg").is_file()

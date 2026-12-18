@@ -57,7 +57,7 @@
       "about": "about",
       "individual": "One-to-one:",
       "group": "In a group:",
-      "note": "This is a rough plan: I will tell you more precisely in the free 30 minutes — it depends on your pace and practice.",
+      "note": "This is a rough plan. I'll give you a more precise estimate in the free 30 minutes: it all depends on your pace and practice.",
       "count": {
         "manual": null,
         "auto": null
@@ -93,7 +93,7 @@
     "title": "Who teaches the lessons",
     "text": "I'm a QA engineer with more than 5 years in testing: web apps and APIs, manual testing and automation in Python, Pytest and Selenium with the help of AI (Claude Code, Cursor). I teach with the same tools I used on real projects.",
     "video": {
-      "text": "Watch how I write an autotest with the help of AI.",
+      "text": "Watch how I write an automated test with the help of AI.",
       "button": "Watch the video",
       "url": ""
     }
@@ -177,6 +177,13 @@
         "a": "Whichever suits you: one-to-one or in a group of 2–4 people. Prices are in “Format and prices”."
       }
     ]
+  },
+  "articles": {
+    "title": "Worth reading",
+    "back": "Home",
+    "cta_title": "Want to take this path with a mentor?",
+    "cta_text": "I'm a QA engineer with more than 5 years in testing. I'll teach you to test from zero — online, in Armenian or Russian. The first 30 minutes are free.",
+    "prices": "Format and prices"
   },
   "contact": {
     "title": "Sign up",
