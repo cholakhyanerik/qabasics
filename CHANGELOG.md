@@ -2,6 +2,21 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [0.16.2] - 2026-12-18
+
+### Added
+- **Social post drafts** (LND-16): `docs/posts.md` — one post per language (AM / RU / EN) for Erik's own pages, in the
+  text-rule order, wording reused from the approved page texts; each links to its language page on `qabasics.com`.
+  Notes: post only after the domain is live, groups only where ads are allowed, never a link in the list.am ad,
+  Instagram links go in the profile (attach the language's `og-<lang>.png`). Reviewed against the facts, the ad, the text
+  rule and AM / RU / EN parity; fixes: clickable `https://t.me/…` link instead of a bare `@` name, "(not in English)" in
+  the EN post as on the page, hashtags per language, non-breaking spaces in prices. Waits for Erik's approval.
+
+### Changed
+- LND-16 now lists the steps right after the domain: Google Search Console (Domain property, TXT record in Cloudflare DNS,
+  sitemap, request indexing for the three languages), optional Cloudflare Crawler Hints (IndexNow for Bing / Yandex, free),
+  Erik publishes the posts. `qabasics.com` rechecked: still free (RDAP 404).
+
 ## [0.16.1] - 2026-12-18
 
 ### Fixed

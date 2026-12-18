@@ -73,7 +73,7 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 | `build.py` | Freezes the app to `site/` (Frozen-Flask; `build(dest)` is reused by the tests) |
 | `site/` | Build output = what gets deployed (git-ignored): `hy/`, `ru/`, `en/`, `static/`, `_headers`, `robots.txt`, `sitemap.xml` |
 | `tests/` | pytest: build per language, prices = the ad, no personal data, links |
-| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `assets/og-source.png` (ad image) |
+| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social post drafts, LND-16), `assets/og-source.png` (ad image) |
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
 | `scripts/og.py` | Renders the 1200×630 sharing previews per language with headless Chrome / Edge (stdlib) |
 | `scripts/checks.py` | Guard rails (stdlib): CLAUDE.md size, rules frontmatter, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |

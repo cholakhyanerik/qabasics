@@ -1,0 +1,106 @@
+# Posts about the site — for Erik's own social pages (LND-16)
+
+The list.am ad may not link to the site (Posting Rules), so people find it through search and these posts.
+Status: **draft by Claude, 2026-12-18 — Erik approves and posts them himself.** Wording reuses the approved page texts
+(`docs/content.<lang>.md`); facts only from `docs/facts.md`, topics and prices only from `docs/ad.md` — change them together.
+
+## How to post
+
+- **Only after `qabasics.com` is live** (LND-0). Each post links to its own language page, so the preview picture and the
+  page match the post.
+- **Where:** Erik's own pages (Facebook, Instagram, LinkedIn, Telegram). A group — only if its rules allow ads.
+  Never a link in the list.am ad.
+- **Telegram link:** the posts use `https://t.me/cholakhyanerik` (clickable on Facebook and LinkedIn; a bare `@` name is not,
+  and on Instagram it points to whoever owns that Instagram name). Inside Telegram itself `@cholakhyanerik` is fine.
+- **Instagram:** a post needs a picture → attach `app/static/og/og-<lang>.png` (1200×630 fits Instagram's 1.91:1). Links in
+  captions are not clickable → put `https://qabasics.com` in the profile and replace only the site line with
+  «Հղումը՝ պրոֆիլում։» / «Ссылка — в профиле.» / "Link in profile."; keep the Telegram line.
+- **Hashtags** (optional, LinkedIn / Instagram): AM `#թեստավորում`, RU `#тестирование`, EN `#SoftwareTesting`, plus `#QA #Yerevan`.
+- Prices use a non-breaking space (`5 000`), so the number never wraps in a narrow feed — copy the text as is.
+
+## Armenian
+
+```
+Ուզո՞ւմ եք աշխատել QA-ում, բայց չգիտեք՝ որտեղից սկսել։
+
+Կսովորեցնեմ թեստավորել կայքեր և վեբ հավելվածներ՝ զրոյից, օնլայն։ Նախ՝ ձեռքով (manual) թեստավորում, հետո՝ ավտոմատացում և AI։
+
+Ինչ կկարողանաք անել
+• գրել չեկ-լիստեր, թեստ-քեյսեր և բագ-ռեպորտներ
+• գտնել սխալներ DevTools-ում (բրաուզերի մշակողի գործիքներ)
+• թեստավորել API (ինչպես է կայքը տվյալներ փոխանակում սերվերի հետ) և պարզ ստուգումներ անել Postman-ում
+• վարել առաջադրանքներ և թեստ-քեյսեր Jira-ում և TestRail-ում
+• AI-ի օգնությամբ (Claude Code, Cursor) գրել ավտոթեստեր՝ Python + Pytest + Selenium, և ստուգել AI-ի գրած կոդը
+• իմանալ, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում
+
+IT-ում փորձ պետք չէ։ Սկսում ենք զրոյից և բացատրում պարզ բառերով։
+Կոդը վախենալու չէ։ Այն գրում ենք AI-ի հետ միասին, իսկ ես սովորեցնում եմ այն կարդալ, ստուգել և ուղղել։
+
+Ես QA ինժեներ եմ, թեստավորման 5-ից ավելի տարվա փորձով։
+
+Անհատական դաս՝ 60 րոպե, 5 000 դրամ։
+Խմբային դաս (2–4 հոգի)՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար։
+Առաջին 30 րոպեն՝ անվճար, ծանոթության համար։
+Լեզուն՝ հայերեն կամ ռուսերեն։
+
+Մանրամասներ և գրանցում՝ https://qabasics.com/hy/
+Կամ գրեք Telegram-ով՝ https://t.me/cholakhyanerik
+```
+
+## Russian
+
+```
+Хотите в QA, но не знаете, с чего начать?
+
+Научу тестировать сайты и веб-приложения с нуля, онлайн. Сначала ручное тестирование, потом автоматизация и AI.
+
+Что вы будете уметь:
+• писать чек-листы, тест-кейсы и баг-репорты
+• находить ошибки в DevTools (инструменты разработчика в браузере)
+• тестировать API (как сайт обменивается данными с сервером) и делать простые проверки в Postman
+• вести задачи и тест-кейсы в Jira и TestRail
+• писать автотесты на Python + Pytest + Selenium с помощью AI (Claude Code, Cursor) и проверять код, который написал AI
+• знать, что спрашивают на собеседовании на Junior QA и Junior QA Automation
+
+Опыт в IT не нужен: начинаем с нуля и объясняем простыми словами.
+Код не страшен: пишем его вместе с AI, а я учу его читать, проверять и чинить.
+
+Я QA-инженер, в тестировании больше 5 лет.
+
+Индивидуальное занятие — 60 минут, 5 000 драм.
+Групповое занятие (2–4 человека) — 60 минут, 3 000 драм с человека.
+Первые 30 минут бесплатно, для знакомства.
+Язык — армянский или русский.
+
+Подробности и запись: https://qabasics.com/ru/
+Или напишите в Telegram: https://t.me/cholakhyanerik
+```
+
+## English
+
+```
+Want to get into QA but don't know where to start?
+
+I'll teach you to test websites and web apps from zero, online. First manual testing, then automation and AI.
+
+What you will be able to do:
+• write checklists, test cases and bug reports
+• find errors in DevTools (the browser's developer tools)
+• test APIs (how a website exchanges data with its server) and make simple checks in Postman
+• keep tasks and test cases in Jira and TestRail
+• write automated tests in Python + Pytest + Selenium with the help of AI (Claude Code, Cursor), and check the code AI wrote
+• know what they ask at Junior QA and Junior QA Automation interviews
+
+No IT experience needed: we start from zero and explain things in simple words.
+Code is not scary: we write it together with AI, and I teach you to read, check and fix it.
+
+I'm a QA engineer with more than 5 years in testing.
+
+One-to-one lesson — 60 minutes, 5 000 AMD.
+Group lesson (2–4 people) — 60 minutes, 3 000 AMD per person.
+The first 30 minutes are free — to get to know each other.
+Lessons are in Armenian or Russian (not in English).
+
+Details and sign-up: https://qabasics.com/en/
+Or message me on Telegram: https://t.me/cholakhyanerik
+```

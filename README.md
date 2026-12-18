@@ -16,7 +16,7 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - `app/` — Flask app: models, views, `content/<lang>.json`, Jinja `templates/`, `static/`.
 - `build.py` — freezes the site to `site/` (git-ignored); the app seeds its in-memory database from `app/content/`.
 - `tests/` — pytest. `scripts/checks.py` — guard rails (`all`, `session-start`, `post-edit`, `clean`).
-- `pyproject.toml`, `uv.lock`, `.python-version` — the uv project. `docs/` — ad text, allowed facts, ad image.
+- `pyproject.toml`, `uv.lock`, `.python-version` — the uv project. `docs/` — ad text, allowed facts, ad image, social post drafts (`posts.md`).
 - `.githooks/pre-commit` — blocks personal data and rule breaks before every commit (the repo is public).
 - `.claude/` — rules, skills (`session-start`, `deps-check`, `finish-task`, `deploy`), agents (`site-reviewer`, `translator`), hooks.
 

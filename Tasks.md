@@ -12,14 +12,20 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 
 ### LND-0 · Buy qabasics.com
 `Waiting · P1 · Erik · — · domain`
-Done when: Erik buys `qabasics.com` in Cloudflare Registrar (≈ $11.17/yr; free on 2026-12-18 — Claude rechecks right before);
+Done when: Erik buys `qabasics.com` in Cloudflare Registrar (≈ $11.17/yr; still free on 2026-12-18 at the last recheck — Claude rechecks right before);
 Claude connects it (skill `deploy`, step 5) and switches `SITE_URL` in `app/__init__.py` (canonical, hreflang, sitemap).
 **Version 1.0 = this card** (site is live on qabasics.pages.dev since 2026-12-18); LND-16 can follow 1.0.
 
 ## Backlog
 
-### LND-16 · Traffic channels without a link in the ad
-`Task · P3 · Claude → Erik · after LND-0 · marketing`
+### LND-16 · Traffic channels without a link in the ad — search and posts
+`Task · P3 · Claude → Erik · right after LND-0 · marketing`
 Why: list.am Posting Rules forbid links from an ad to other websites (checked 2026-12-18, https://www.list.am/en/help/30) —
-breaking them blocks the account. Done when: Google Search Console set up for `qabasics.com` and `sitemap.xml` submitted
-(Erik logs in); a short AM + RU post text for Erik's own social pages, written by Claude (Erik decides and posts).
+breaking them blocks the account. Post texts are ready (`docs/posts.md`, AM / RU / EN, 2026-12-18; Erik approves).
+Done when, once `qabasics.com` is live:
+- [ ] Google Search Console (Erik logs in with his Google account): property type **Domain** `qabasics.com` → TXT record
+      from Google added in Cloudflare DNS → verified; Sitemaps → `https://qabasics.com/sitemap.xml`; URL inspection →
+      request indexing for `/hy/`, `/ru/`, `/en/`.
+- [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
+      (tells Bing and Yandex via IndexNow when a page changes).
+- [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
