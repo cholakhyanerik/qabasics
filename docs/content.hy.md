@@ -25,7 +25,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - գրել բագ-ռեպորտներ՝ քայլեր, severity և priority (որքան լուրջ և հրատապ է բագը), սքրինշոթեր
   - գտնել սխալներ DevTools-ում (բրաուզերի մշակողի գործիքներ)՝ Console-ում և Network-ի հարցումներում
   - թեստավորել API (ինչպես է կայքը տվյալներ փոխանակում սերվերի հետ) և պարզ ստուգումներ անել Postman-ում
-  - գրել պարզ SQL հարցումներ (տվյալների բազայի հետ աշխատելու լեզու)՝ SELECT, WHERE, ORDER BY, JOIN, COUNT և GROUP BY, և ստուգել տվյալները բազայում՝ կայքում կատարված գործողություններից հետո (**new, LND-23 — waits for Erik's approval**)
+  - գրել պարզ SQL հարցումներ (տվյալների բազայի հետ աշխատելու լեզու)՝ SELECT, WHERE, ORDER BY, JOIN, COUNT և GROUP BY, և ստուգել տվյալները բազայում՝ կայքում կատարված գործողություններից հետո (LND-23, approved by Erik 2026-12-18)
   - վարել առաջադրանքներ և թեստ-քեյսեր Jira-ում և TestRail-ում, աշխատել Scrum թիմում
 - `learn.auto.title`: Ավտոմատացում և AI՝ հիմունքներից հետո
 - `learn.auto.items`:
@@ -36,7 +36,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - հասկանալ, թե ինչպես է կառուցված ավտոթեստերի ֆրեյմվորքը՝ Page Object Model
   - գրել API ավտոթեստեր
   - ավտոմատ գործարկել թեստերը GitHub Actions-ում և կարդալ Allure-ի հաշվետվությունները
-- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `learn.plan.title`: Քանի դաս կպահանջվի
   - `learn.plan.pace`: Սովորական տեմպը՝ շաբաթական 2 դաս՝ 60-ական րոպե, ամսական մոտ 8 դաս։
   - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
@@ -46,9 +46,9 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - `learn.plan.package` (only while there is a package; a link to its card): 8 դասի փաթեթով ավելի էժան է՝ տեսե՛ք «Զեղչված փաթեթ»։
 - `learn.interview.title`: Նախապատրաստում հարցազրույցին
 - `learn.interview.text`: Կքննարկենք, թե ինչ են հարցնում Junior QA և Junior QA Automation հարցազրույցներում։
-- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `learn.result.title`: Ինչ կունենաք վերջում
-  - `learn.result.text`: Ամփոփիչ նախագիծ, որը կարող եք ցույց տալ հարցազրույցում՝
+  - `learn.result.text`: Ավարտական նախագիծ, որը կարող եք ցույց տալ հարցազրույցում՝
   - `learn.result.items`: թեստ-քեյսեր · բագ-ռեպորտներ · ավտոթեստեր GitHub-ում
 
 ## 3. Ինչ խնդիր է լուծում — `why`
@@ -70,15 +70,15 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Ձևաչափ և գներ
 - `prices.individual`: Անհատական դաս՝ 60 րոպե, 5 000 դրամ
 - `prices.group`: Խմբային դաս (2–4 հոգի)՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար
-- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18):
   «Զեղչված փաթեթ · Դասեր փաթեթում՝ 8 · Մոտ մեկ ամիս՝ շաբաթական 2 դասով։ · 36 000 դրամ անհատապես, ամբողջ փաթեթի դիմաց
   (40 000 դրամի փոխարեն) · 21 600 դրամ խմբով, մեկ հոգու համար, ամբողջ փաթեթի դիմաց (24 000 դրամի փոխարեն)»
 - `prices.free`: Առաջին 30 րոպեն՝ անվճար, ծանոթության համար
 - `prices.format`: Օնլայն
 - `prices.language`: Լեզուն՝ հայերեն կամ ռուսերեն
-- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `when_label` + `when`: Դասերի ժամը՝ ընտրում ենք ձեզ հետ միասին։
-  - `pay_label` + `pay`: Վճարում՝ բանկային փոխանցումով իմ ԱՁ-ի հաշվեհամարին։ Հաշվի տվյալները կտամ անձամբ՝ գրանցվելուց հետո։
+  - `pay_label` + `pay`: Վճարում՝ բանկային փոխանցումով իմ ԱՁ-ի հաշվին։ Հաշվի տվյալները կտամ անձամբ՝ գրանցվելուց հետո։
   - `faq_q` (answer = the two lines): Ե՞րբ են դասերը, և ինչպե՞ս վճարել։
 
 ## 6. Հարցեր — `faq`

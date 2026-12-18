@@ -2,6 +2,18 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.13.2] - 2026-12-18
+
+### Changed
+- **Erik approved every new text** (plan, package, final project, schedule and payment, SQL; incl. the decisions taken under
+  rule 12) with three exact edits:
+  - hy `prices.schedule.pay`: «իմ ԱՁ-ի հաշվին» (Erik's wording, instead of the reviewers' «հաշվեհամարին»);
+  - hy `learn.result.text`: «Ավարտական նախագիծ» instead of «Ամփոփիչ նախագիծ» (also in `docs/content.hy.md`);
+  - `docs/ad.md`: the final-project line after the interview line in the Armenian and Russian ad text — Erik updated the
+    live list.am ad with this text on 2026-12-18.
+- `docs/content.<lang>.md` and `docs/posts.md`: «waits for Erik's approval» markers replaced by «approved 2026-12-18».
+- Test: the ad text (AM / RU) lists the page's final-project items word for word (145 tests).
+
 ## [1.13.1] - 2026-12-18
 
 ### Changed

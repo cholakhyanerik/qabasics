@@ -24,7 +24,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - писать баг-репорты: шаги, severity и priority (насколько баг серьёзный и срочный), скриншоты
   - находить ошибки в DevTools (инструменты разработчика в браузере): Console и запросы в Network
   - тестировать API (как сайт обменивается данными с сервером) и делать простые проверки в Postman
-  - писать простые запросы на SQL (язык для работы с базой данных): SELECT, WHERE, ORDER BY, JOIN, COUNT и GROUP BY — и проверять данные в базе после действий на сайте (**new, LND-23 — waits for Erik's approval**)
+  - писать простые запросы на SQL (язык для работы с базой данных): SELECT, WHERE, ORDER BY, JOIN, COUNT и GROUP BY — и проверять данные в базе после действий на сайте (LND-23, approved by Erik 2026-12-18)
   - вести задачи и тест-кейсы в Jira и TestRail, работать в команде по Scrum
 - `learn.auto.title`: Автоматизация и AI — после основ
 - `learn.auto.items`:
@@ -35,7 +35,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - понимать, как устроен фреймворк автотестов: Page Object Model
   - писать API-автотесты
   - запускать тесты автоматически в GitHub Actions и читать отчёты Allure
-- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `learn.plan.title`: Сколько занятий понадобится
   - `learn.plan.pace`: Обычный темп: 2 занятия в неделю по 60 минут, около 8 в месяц.
   - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
@@ -45,7 +45,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - `learn.plan.package` (only while there is a package; a link to its card): С пакетом из 8 занятий дешевле — смотрите «Пакет со скидкой».
 - `learn.interview.title`: Подготовка к собеседованию
 - `learn.interview.text`: Разберём, что спрашивают на собеседовании на Junior QA и Junior QA Automation.
-- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `learn.result.title`: Что у вас будет в конце
   - `learn.result.text`: Итоговый проект, который можно показать на собеседовании:
   - `learn.result.items`: тест-кейсы · баг-репорты · автотесты на GitHub
@@ -69,13 +69,13 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Формат и цены
 - `prices.individual`: Индивидуальное занятие — 60 минут, 5 000 драм
 - `prices.group`: Групповое занятие (2–4 человека) — 60 минут, 3 000 драм с человека
-- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18):
   «Пакет со скидкой · Занятий в пакете: 8 · Около месяца при 2 занятиях в неделю. · 36 000 драм индивидуально, за весь пакет
   (вместо 40 000 драм) · 21 600 драм в группе, с человека за весь пакет (вместо 24 000 драм)»
 - `prices.free`: Первые 30 минут бесплатно — для знакомства
 - `prices.format`: Онлайн
 - `prices.language`: Язык — армянский или русский
-- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `when_label` + `when`: Когда занятия: время выбираем вместе с вами.
   - `pay_label` + `pay`: Оплата: банковским переводом на счёт моего ИП. Реквизиты дам лично после записи.
   - `faq_q` (answer = the two lines): Когда проходят занятия и как их оплатить?

@@ -24,7 +24,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - write bug reports: steps, severity and priority (how serious and how urgent a bug is), screenshots
   - find errors in DevTools (the browser's developer tools): the Console and requests in Network
   - test APIs (how a website exchanges data with its server) and make simple checks in Postman
-  - write simple SQL queries (the language for working with databases): SELECT, WHERE, ORDER BY, JOIN, COUNT and GROUP BY — and check the data in the database after you do something on the website (**new, LND-23 — waits for Erik's approval**)
+  - write simple SQL queries (the language for working with databases): SELECT, WHERE, ORDER BY, JOIN, COUNT and GROUP BY — and check the data in the database after you do something on the website (LND-23, approved by Erik 2026-12-18)
   - keep tasks and test cases in Jira and TestRail, work in a Scrum team
 - `learn.auto.title`: Automation and AI — after the basics
 - `learn.auto.items`:
@@ -35,7 +35,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - understand how a test automation framework is built: Page Object Model
   - write automated API tests
   - run tests automatically in GitHub Actions and read Allure reports
-- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `learn.plan` — shown when `count` has numbers (LND-18, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `learn.plan.title`: How many lessons you will need
   - `learn.plan.pace`: Usual pace: 2 lessons a week, 60 minutes each, about 8 a month.
   - `learn.plan.count`: manual 16, auto 24 · `learn.plan.per_month`: 8 → one card per stage (cost = lessons × the ad's prices):
@@ -45,7 +45,7 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
   - `learn.plan.package` (only while there is a package; a link to its card): Lessons cost less in the 8-lesson package — see “Discount package”.
 - `learn.interview.title`: Interview preparation
 - `learn.interview.text`: We'll go through what they ask at Junior QA and Junior QA Automation interviews.
-- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `learn.result` — shown while `items` is not empty (LND-20, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `learn.result.title`: What you will have at the end
   - `learn.result.text`: A final project you can show at an interview:
   - `learn.result.items`: test cases · bug reports · automated tests on GitHub
@@ -69,13 +69,13 @@ Status: **approved by Erik 2026-12-18** (incl. FAQ 2 and 5); reviewed by `site-r
 - `prices.title`: Format and prices
 - `prices.individual`: One-to-one lesson — 60 minutes, 5 000 AMD
 - `prices.group`: Group lesson (2–4 people) — 60 minutes, 3 000 AMD per person
-- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `prices.package` — card shown while the package has numbers (LND-19, Erik 2026-12-18; approved by Erik 2026-12-18):
   "Discount package · Lessons in the package: 8 · About a month at 2 lessons a week. · 36 000 AMD one-to-one, for the whole
   package (instead of 40 000 AMD) · 21 600 AMD in a group, per person for the whole package (instead of 24 000 AMD)"
 - `prices.free`: The first 30 minutes are free — to get to know each other
 - `prices.format`: Online
 - `prices.language`: Language: Armenian or Russian (lessons are not in English)
-- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; **new, waits for Erik's approval**):
+- `prices.schedule` — two lines under the prices and one FAQ question, shown while `when` / `pay` are filled (LND-22, Erik 2026-12-18; approved by Erik 2026-12-18):
   - `when_label` + `when`: When: we choose the time together.
   - `pay_label` + `pay`: Payment: bank transfer to my account as an individual entrepreneur. I'll give you the bank details personally after you sign up.
   - `faq_q` (answer = the two lines): When are the lessons and how do I pay?

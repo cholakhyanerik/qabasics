@@ -106,3 +106,11 @@ def test_facts_no_longer_rule_out_sql():
     from pathlib import Path
     facts = (Path(__file__).resolve().parent.parent / "docs" / "facts.md").read_text(encoding="utf-8")
     assert "SQL lessons" not in facts and "no mobile-app lessons" in facts
+
+
+@pytest.mark.parametrize("lang", ("hy", "ru"))
+def test_ad_text_states_the_final_project(app, ad, lang):
+    """LND-20: the ad (Erik's edit, 2026-12-18) lists the same final project as the page — each item word for word."""
+    items = app.extensions["content"][lang]["learn"]["result"]["items"]
+    line = next(x for x in ad["text"][lang].splitlines() if "GitHub" in x and items[0] in x)
+    assert all(item in line for item in items), line

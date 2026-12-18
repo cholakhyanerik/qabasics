@@ -2,8 +2,8 @@
 
 Live ad on list.am (category «Մասնագիտական վերապատրաստում › Ծրագրավորում»), active until 2027-04-17.
 Title on list.am: `QA դասեր manual, automation, AI / Уроки QA: manual, automation, AI`.
-The text below is version 2.2 (2026-12-18: package, LND-19; SQL basics, LND-23) — **Erik updates the live ad himself**;
-until then list.am shows version 2.1 (the same text without these). list.am's autocorrect may change punctuation.
+The text below is version 2.2 (2026-12-18: package, LND-19; SQL basics, LND-23; final project, LND-20) — **Erik updated
+the live ad with it on 2026-12-18** (approved together with site 1.13.2). list.am's autocorrect may change punctuation.
 Change topics or prices here and in the ad together.
 
 - **Individual lesson:** 60 min, 5 000 AMD · **Group (2–4 people):** 60 min, 3 000 AMD per person
@@ -37,6 +37,7 @@ Manual թեստավորում՝ զրոյից
 • գործարկում GitHub Actions-ում, Allure-ի հաշվետվություններ
 
 Նախապատրաստում Junior QA և Junior QA Automation հարցազրույցներին։
+Վերջում՝ ավարտական նախագիծ, որը կարող եք ցույց տալ հարցազրույցում՝ թեստ-քեյսեր, բագ-ռեպորտներ, ավտոթեստեր GitHub-ում։
 
 Անհատական դաս՝ 60 րոպե, 5 000 դրամ։
 Խմբային դաս՝ 60 րոպե, 3 000 դրամ մեկ հոգու համար։
@@ -71,6 +72,7 @@ Manual թեստավորում՝ զրոյից
 • запуск в GitHub Actions, отчёты Allure
 
 Подготовка к собеседованию на Junior QA и Junior QA Automation.
+В конце — итоговый проект, который можно показать на собеседовании: тест-кейсы, баг-репорты, автотесты на GitHub.
 
 Индивидуальное занятие — 60 минут, 5 000 драм.
 Групповое занятие — 60 минут, 3 000 драм с человека.
