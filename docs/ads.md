@@ -1,7 +1,8 @@
 # Ads: Reels and Stories (LND-27, LND-28, LND-29)
 
-Status: **draft, waits for Erik's approval** (Claude, 2026-12-19). Erik approves the Armenian texts before filming.
+Status: **approved by Erik, 2026-12-19**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
 Reviewed 2026-12-19 by the `site-reviewer` and `translator` agents; what they changed in Erik's texts: CHANGELOG 1.14.1.
+Erik's last edits the same day: the Story's stage line split in two, the TikTok ending added (CHANGELOG 1.14.2).
 
 ## Erik's decision (2026-12-19)
 
@@ -56,9 +57,21 @@ On-screen text (17–20 s): Դասը՝ 3 000 դրամից
 
 ```
 QA դասեր՝ զրոյից, օնլայն
-Manual թեստավորում՝ 16 դաս · Ավտոմատացում և AI՝ 24 դաս
+Manual թեստավորում՝ 16 դաս
+Ավտոմատացում և AI՝ 24 դաս
 Դասը՝ 3 000 դրամից · Առաջին 30 րոպեն՝ անվճար
 [link sticker → https://qabasics.com/hy/]
+```
+
+## TikTok ending for Reel 1 and Reel 2 (LND-28)
+
+TikTok has no Instagram Direct. On TikTok the last line of each Reel (Reel 1: 14–18 s, Reel 2: 17–20 s) and its on-screen
+text are these; everything before them stays the same. Telegram = Erik's published contact (`app/content/contact.json`,
+rule 9).
+
+```
+Voice:          Առաջին 30 րոպեն՝ անվճար։ Գրեք Telegram-ով։
+On-screen text: Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից
 ```
 
 ## Filming and launch notes
@@ -75,9 +88,8 @@ Manual թեստավորում՝ 16 դաս · Ավտոմատացում և AI՝ 24
   both. The budget goes to the two Reels only (Meta may also show them in the Stories placement); the Story frame goes
   out as an ordinary, unpaid story with the link sticker. After the week, keep the Reel with the cheapest request
   (Meta's «Cost per messaging conversation started»).
-- **TikTok** (LND-28): «Direct» is Instagram's word. On TikTok the last line needs another call to action. Open question
-  for Erik, e.g. the approved line from `docs/posts.md` «Հղումը՝ պրոֆիլում։» (if the TikTok profile shows the site link),
-  or the Telegram link in the profile text.
+- **TikTok** (LND-28): «Direct» is Instagram's word, so the TikTok versions end with Telegram (section above; Erik,
+  2026-12-19). Film that last line once more, or swap only the end of the clip.
 
 ## Google Ads: search (LND-29, only after Keyword Planner)
 

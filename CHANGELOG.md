@@ -2,6 +2,25 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.14.2] - 2026-12-19
+
+### Added
+- **TikTok ending for Reel 1 and Reel 2** (Erik, 2026-12-19; TikTok has no Instagram Direct): voice «Առաջին 30 րոպեն՝
+  անվճար։ Գրեք Telegram-ով։», on screen «Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից». The handle is Erik's published
+  Telegram (`app/content/contact.json`, allowed by rule 9); the price has a non-breaking space. The open TikTok question in
+  the notes is closed.
+- `tests/test_ads.py` (11 tests, 208 in all): every clip, the TikTok ending included, shows «… դրամից» = the cheapest
+  lesson; the TikTok ending says «Գրեք Telegram-ով», has no «Direct», and its handle = `contact.json`; no other `@` handle
+  in the file. The Story check reads only the Story block. Each new check was seen failing on a changed copy of the file.
+
+### Changed
+- **Erik approved the ad texts** (2026-12-19): Reel 1, Reel 2 and the Story exactly as in `docs/ads.md`, with the
+  reviewers' fixes of 1.14.1. Status «approved by Erik, 2026-12-19».
+- Story (Erik's edit): «Manual թեստավորում՝ 16 դաս» and «Ավտոմատացում և AI՝ 24 դաս» on two lines instead of one.
+- `Tasks.md`: LND-27 texts approved, now waits for filming; LND-28 has its TikTok ending.
+
+The site did not change → no deploy.
+
 ## [1.14.1] - 2026-12-19
 
 ### Added

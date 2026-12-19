@@ -11,11 +11,13 @@ Order: In progress → To do (top = next) → Waiting → Backlog. Done cards ar
 ## To do
 
 ### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
-`Task · P1 · Erik · after Erik approves docs/ads.md · marketing, ads`
+`Task · P1 · Erik · now (texts approved 2026-12-19) · marketing, ads`
 Why: Erik's decision (2026-12-19): promotion through photo and video ads, Reels and Stories; requests come to Instagram Direct.
 Done when:
-- [ ] Erik approves the Armenian texts in `docs/ads.md` (its status line → «approved <date>»).
-- [ ] Erik films Reel 1, Reel 2 and the Story by `docs/ads.md` (a bug only on our own test page or a training site).
+- [x] Erik approved the Armenian texts of Reel 1, Reel 2 and the Story on 2026-12-19, as they stand in `docs/ads.md`
+      (status «approved by Erik, 2026-12-19»; the Story's stage line in two lines).
+- [ ] Erik films Reel 1, Reel 2 and the Story by `docs/ads.md` (a bug only on our own test page or a training site;
+      nothing private in the frame). Copy the texts from the file: the price has a non-breaking space.
 - [ ] One-week test: each Reel 1 500–2 000 AMD a day (21 000–28 000 AMD for both), objective «Messages» (requests in
       Instagram Direct); boost from the app or Ads Manager. No Meta pixel on the site (rule 3).
 - [ ] After the week: cost per request of each Reel written here («Cost per messaging conversation started»); only the
@@ -27,8 +29,11 @@ Done when:
 Why: paid TikTok ads are not available from Armenia (TikTok's help, updated November 2025: Armenia is not among the
 countries where an advertiser can create an ad account on their own). Never register an ad account for another country.
 Done when:
-- [ ] Erik picks the TikTok call to action instead of «Գրեք Direct-ով» (open question in `docs/ads.md`) and approves it.
-- [ ] Erik posts Reel 1 and Reel 2 as ordinary TikTok posts; any visits show in Cloudflare Web Analytics (referer tiktok.com).
+- [x] TikTok ending approved by Erik 2026-12-19 (`docs/ads.md` «TikTok ending»), instead of «Գրեք Direct-ով»:
+      voice «Առաջին 30 րոպեն՝ անվճար։ Գրեք Telegram-ով։», on screen «Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից»
+      (the published Telegram from `app/content/contact.json`, rule 9).
+- [ ] Erik posts Reel 1 and Reel 2 with the TikTok ending as ordinary TikTok posts; requests come to Telegram, any visits
+      show in Cloudflare Web Analytics (referer tiktok.com).
 
 ### LND-16 · Traffic channels without a link in the ad — search (posts on hold)
 `Task · P2 · Claude → Erik · now (domain live 2026-12-18) · marketing`

@@ -6,7 +6,7 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - Version: see `VERSION` (history in CHANGELOG). Page texts: `docs/content.<lang>.md`.
 - Repo: https://github.com/cholakhyanerik/qabasics (public).
 - **Live:** https://qabasics.com/ (AM · RU · EN) — live since 1.0; now 1.14.0 with the study plan (exact months, price a month and in total), discount package, final project, schedule and payment, SQL basics in the programme, two articles per language and cookieless Cloudflare Web Analytics (`/<lang>/articles/<slug>/`). `www` and `qabasics.pages.dev` copies stay out of search. Next: `Tasks.md`.
-- **Promotion (Erik, 2026-12-19):** Instagram Reels / Stories ads, the same clips free on TikTok, Google Ads search only if Keyword Planner shows demand (`docs/ads.md`); posts on hold.
+- **Promotion (Erik, 2026-12-19):** Instagram Reels / Stories ads, the same clips free on TikTok, Google Ads search only if Keyword Planner shows demand (`docs/ads.md`, texts approved 2026-12-19; on TikTok the clips end with Telegram); posts on hold.
 
 ## Stack
 - Python 3.15.3 managed with **uv** · Flask 3.1 · Jinja2 3.1 · Flask-SQLAlchemy 3.1 (SQLAlchemy 2.1) · Frozen-Flask 1.0 · pytest 9.
