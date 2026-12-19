@@ -2,6 +2,50 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.14.1] - 2026-12-19
+
+### Added
+- **`docs/ads.md`: Reels and Stories ads** (Erik's decision, 2026-12-19). Status: draft, waits for Erik's approval.
+  Erik's decision recorded: Instagram (Meta) paid Reels and Stories with the objective «Messages» (requests in Instagram
+  Direct), no Meta pixel on the site; TikTok only as free posts (paid ads cannot be set up from Armenia), no ad account for
+  another country; Google Ads search only after the free Keyword Planner shows demand (Armenia, «All languages»), no
+  Google tag on the site; where students come from = Erik asks in the free 30 minutes + Cloudflare Web Analytics.
+  Rules for ad texts: the `writing.md` order, lessons as a number (16 / 24) and never months, a bug shown only on our own
+  test page or a training site. Erik's Armenian texts: Reel 1 (on camera), Reel 2 (screen recording, DevTools → Network
+  → 500), one Story; filming and launch notes (9:16, subtitles, the test-week budget, the TikTok call to action as an
+  open question); seed keywords for Keyword Planner.
+- `tests/test_ads.py` (6 tests, 203 in all): «… դրամից» = the cheapest lesson of `docs/ad.md`; every dram amount is a
+  price of the ad; the lesson counts = `learn.plan.count` (16 / 24) and the Story pairs each stage with its own count; no
+  months; thousands with a non-breaking space. Each check was seen failing on a changed copy of the file.
+- `Tasks.md`: LND-27 (Instagram test week, Erik), LND-28 (TikTok free posts, Erik), LND-29 (Keyword Planner → launch or
+  not, with numbers); backlog: LND-30 (a 1080×1920 Story picture, only if Erik wants it), LND-31 (a local page with a real
+  500 for Reel 2, never deployed). Next free ID: LND-32.
+
+### Changed
+- **Posts on hold (Erik, 2026-12-19):** `docs/posts.md` status «on hold»; the texts stay and their price test still runs.
+  LND-16: the posting step is on hold with the reason; the Search Console steps stay; Web Analytics now watches the ads.
+- CLAUDE.md and README: `docs/ads.md` in the architecture and the promotion plan.
+
+### Fixed (independent review of the Armenian texts by `site-reviewer` and `translator`, before Erik's approval)
+- Reel 2, 2–12 s: «5xx սխալ» → «սխալ 500». The screen shows 500; «5xx» is hard to say aloud; a number before the noun
+  («500 սխալ») would read as «500 errors», while «Սխալ 500» is the form people know from error pages.
+- Reel 2, 12–17 s: «Սա սովորում ենք առաջին դասերին» → «… ձեռքով թեստավորման դասերին». No source says DevTools comes
+  in the first lessons (in the ad it is topic 5 of 8 of the manual stage); manual testing is true and plain for a beginner.
+  If Erik does show DevTools in the very first lessons, he can say so → `docs/facts.md` (dated) and the line goes back.
+- Reel 2: the price was missing (`writing.md` ends with price and contact) → on-screen «Դասը՝ 3 000 դրամից» at 17–20 s,
+  as in Reel 1.
+- Story, line 2: «Manual՝ 16 դաս · Automation և AI՝ 24 դաս» → «Manual թեստավորում՝ 16 դաս · Ավտոմատացում և AI՝ 24 դաս»:
+  the ad and the site say «Ավտոմատացում և AI» in Armenian and never a bare «Manual». Line 3 «· առաջին» → «· Առաջին», so
+  both lines of the frame start each label with a capital.
+- Notes: «from 3 000» = the cheapest *single* lesson (the group package comes to 2 700 a lesson, so it never promises
+  less than the ad); the 500 in Reel 2 may come from our own test page or a training site; nothing private in the frame
+  (clean browser profile, nothing behind Erik); the goal «Messages» named as the app and Ads Manager call it; the Story
+  frame is unpaid, the budget goes to the Reels; more seed keywords (incl. Armenian typed in Latin letters).
+- Not taken, Erik's style choices that are correct as written: the topic list in Reel 1 (API, SQL), «կայքեր զրոյից՝
+  օնլայն», the order of the Reel 1 lines, an extra on-screen hook at the start of Reel 2.
+
+The site did not change (`site/` is byte-for-byte the same build) → no deploy.
+
 ## [1.14.0] - 2026-12-19
 
 ### Changed

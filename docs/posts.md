@@ -1,7 +1,9 @@
 # Posts about the site — for Erik's own social pages (LND-16)
 
 The list.am ad may not link to the site (Posting Rules), so people find it through search and these posts.
-Status: **approved by Erik 2026-12-18**; he posts them himself once `qabasics.com` is live. The package lines (LND-19) and
+Status: **on hold (Erik, 2026-12-19)**: nothing is posted to LinkedIn or Telegram for now; Erik promotes through Reels and
+Stories ads first (`docs/ads.md`, LND-27, LND-28). The texts stay here, ready, and the price test still checks them.
+Approved by Erik 2026-12-18; when the hold ends, he posts them himself. The package lines (LND-19) and
 the SQL line (LND-23) were approved by Erik on 2026-12-18 too. Wording reuses the approved page texts
 (`docs/content.<lang>.md`); facts only from `docs/facts.md`, topics and prices only from `docs/ad.md` — change them together.
 

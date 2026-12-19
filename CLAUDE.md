@@ -2,7 +2,7 @@
 
 **qabasics** (live at https://qabasics.com since 2026-12-18, version 1.0) is a one-page site for Erik Cholakhyan's paid
 QA lessons (manual testing, automation and AI; online; AM / RU). The page explains what students will learn, the format
-and prices, and how to sign up: phone, Telegram, email or the list.am ad (list.am forbids links from ads to sites → traffic: search, posts).
+and prices, and how to sign up: phone, Telegram, email or the list.am ad (list.am forbids links from ads to sites → traffic: search, Reels / Stories ads; posts on hold since 2026-12-19).
 **Stack (Erik, 2026-12-18): Python + Flask + Jinja + Flask-SQLAlchemy, managed with uv; plain HTML, CSS and JavaScript — no
 Angular, React, Vue or other front-end frameworks.** The Flask app is frozen to static HTML (Frozen-Flask) for Cloudflare Pages.
 **Always talk to Erik in Russian.** Open this folder as the workspace for qabasics sessions.
@@ -75,7 +75,7 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 | `build.py` | Freezes the app to `site/` (Frozen-Flask; `build(dest)` is reused by the tests) |
 | `site/` | Build output = what gets deployed (git-ignored): `hy/`, `ru/`, `en/`, `static/`, `_headers`, `robots.txt`, `sitemap.xml` |
 | `tests/` | pytest: build per language, prices = the ad, no personal data, links; `test_blocks.py` — optional blocks shown with data, hidden without (`render` fixture) |
-| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social post drafts, LND-16), `assets/og-source.png` (ad image) |
+| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social post drafts, on hold), `ads.md` (Reels / Stories scripts and ad channels, LND-27–29; `tests/test_ads.py` = prices and lesson counts), `assets/og-source.png` (ad image) |
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
 | `scripts/og.py` | Renders the 1200×630 sharing previews per language with headless Chrome / Edge (stdlib) |
 | `scripts/checks.py` | Guard rails (stdlib): CLAUDE.md size, rules frontmatter, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |

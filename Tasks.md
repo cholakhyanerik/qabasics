@@ -1,17 +1,40 @@
 # Tasks — qabasics
 
-**Next free ID: LND-27** · Updated: 2026-12-19 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-32** · Updated: 2026-12-19 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
-Now: bring visitors (list.am forbids links from the ad to other sites, so traffic comes from search and posts — LND-16).
+Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decision (2026-12-19): Reels and Stories ads
+(`docs/ads.md`: Instagram paid — LND-27, TikTok free — LND-28, Google Ads search later — LND-29) + search (LND-16);
+LinkedIn / Telegram posts on hold.
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
 ## To do
 
-### LND-16 · Traffic channels without a link in the ad — search and posts
+### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
+`Task · P1 · Erik · after Erik approves docs/ads.md · marketing, ads`
+Why: Erik's decision (2026-12-19): promotion through photo and video ads, Reels and Stories; requests come to Instagram Direct.
+Done when:
+- [ ] Erik approves the Armenian texts in `docs/ads.md` (its status line → «approved <date>»).
+- [ ] Erik films Reel 1, Reel 2 and the Story by `docs/ads.md` (a bug only on our own test page or a training site).
+- [ ] One-week test: each Reel 1 500–2 000 AMD a day (21 000–28 000 AMD for both), objective «Messages» (requests in
+      Instagram Direct); boost from the app or Ads Manager. No Meta pixel on the site (rule 3).
+- [ ] After the week: cost per request of each Reel written here («Cost per messaging conversation started»); only the
+      cheaper Reel keeps running.
+- [ ] Where students come from: Erik asks in the free 30 minutes; Cloudflare Web Analytics → visits by referer.
+
+### LND-28 · TikTok — the same clips as free posts
+`Task · P2 · Erik · after LND-27's clips are filmed · marketing`
+Why: paid TikTok ads are not available from Armenia (TikTok's help, updated November 2025: Armenia is not among the
+countries where an advertiser can create an ad account on their own). Never register an ad account for another country.
+Done when:
+- [ ] Erik picks the TikTok call to action instead of «Գրեք Direct-ով» (open question in `docs/ads.md`) and approves it.
+- [ ] Erik posts Reel 1 and Reel 2 as ordinary TikTok posts; any visits show in Cloudflare Web Analytics (referer tiktok.com).
+
+### LND-16 · Traffic channels without a link in the ad — search (posts on hold)
 `Task · P2 · Claude → Erik · now (domain live 2026-12-18) · marketing`
 Why: list.am Posting Rules forbid links from an ad to other websites (checked 2026-12-18, https://www.list.am/en/help/30) —
-breaking them blocks the account. Post texts are ready and approved by Erik (`docs/posts.md`, AM / RU / EN, 2026-12-18).
+breaking them blocks the account. Post texts are ready and approved by Erik (`docs/posts.md`, AM / RU / EN, 2026-12-18),
+but on hold since 2026-12-19: Erik promotes through Reels and Stories first (LND-27, LND-28).
 Erik's Google Search Console works (English UI, already has another property); the domain is live, so it can start now.
 Done when:
 - [x] Google Search Console: Domain property `qabasics.com` verified 2026-12-18 (Google added its TXT record via Cloudflare).
@@ -26,11 +49,24 @@ Done when:
       `https://qabasics.com/ru/articles/junior-qa-interview-questions/`, `https://qabasics.com/en/articles/junior-qa-interview-questions/`.
 - [ ] In a few days (from ~2026-12-21): Search Console → Indexing → Pages report, or a Google search `site:qabasics.com` —
       all 6 articles (and the 3 home pages) are indexed; any «Discovered / Crawled – currently not indexed» → note it here.
-- [ ] After the posts go out: Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer host and path
-      show how many people come from posts and from the articles.
+- [ ] After the ads go out (LND-27, LND-28): Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer
+      host and path show how many people come from the ads and from the articles.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
-- [ ] Erik publishes the posts from `docs/posts.md` on his own pages (his decision and his action).
+- [ ] ⏸ **On hold (Erik, 2026-12-19):** Erik publishes the posts from `docs/posts.md` on his own pages. Why on hold: Erik
+      promotes through Reels and Stories ads first (LND-27, LND-28); the texts stay in `docs/posts.md`.
+
+### LND-29 · Google Ads (search) — Keyword Planner first, then go / no-go
+`Task · P3 · Erik → Claude · after LND-27's test week · marketing, ads`
+Why: Erik's decision (2026-12-19): search ads only if people in Armenia actually search for QA lessons.
+Done when:
+- [ ] Erik checks the free Keyword Planner: location Armenia, language «All languages» (Armenian is not a targeting
+      language); seed keywords in `docs/ads.md` (Erik's «QA դասընթաց», «QA դասեր», «курсы тестировщика Ереван» first).
+      Needs a Google Ads account on Erik's Google account; a new account with no spend shows ranges (e.g. 10–100),
+      enough for the decision.
+- [ ] Monthly searches per keyword written here + decision «launch / don't launch» with those numbers.
+- [ ] If launch: Claude writes keywords and ad texts (AM / RU) into `docs/ads.md` → Erik approves and launches (Armenia,
+      «All languages»). No Google tag on the site (rule 3).
 
 ## Waiting
 
@@ -41,4 +77,17 @@ hidden. Never invented reviews: only real ones, with the student's consent to pu
 Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
 
 ## Backlog
+
+### LND-30 · Story picture 1080×1920 (only if Erik wants it)
+`Feature · P3 · Claude · when Erik asks · ads`
+Why: `og-hy.png` is 1200×630, so in a 9:16 Story it fills only the middle of the frame (`docs/ads.md`). A vertical
+version of the same picture can be rendered by `scripts/og.py` (same look, Armenian text from `docs/ads.md`).
+Done when: Erik asks for it → `og.py` renders `docs/assets/story-hy.png` (not on the site), Erik approves it.
+
+### LND-31 · Local demo page for Reel 2 — a button whose request gets a real 500
+`Feature · P3 · Claude · before Reel 2 is filmed, if Erik wants his own page · ads`
+Why: Reel 2 shows a real 500 in DevTools → Network, never edited in, and never on somebody else's real site
+(`docs/ads.md`). The live site is static (Cloudflare Pages) and must not get a broken endpoint.
+Done when: `scripts/demo_500.py` (stdlib `http.server`, no new package) serves one page on `127.0.0.1` whose button
+fetches an endpoint that answers 500; run only on the laptop, never built or deployed; a test checks the 500.
 
