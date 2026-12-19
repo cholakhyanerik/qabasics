@@ -1,11 +1,36 @@
 # Posts about the site — for Erik's own social pages (LND-16)
 
 The list.am ad may not link to the site (Posting Rules), so people find it through search and these posts.
-Status: **on hold (Erik, 2026-12-19)**: nothing is posted to LinkedIn or Telegram for now; Erik promotes through Reels and
-Stories ads first (`docs/ads.md`, LND-27, LND-28). The texts stay here, ready, and the price test still checks them.
-Approved by Erik 2026-12-18; when the hold ends, he posts them himself. The package lines (LND-19) and
+Status: **one short Armenian post published on LinkedIn on 2026-12-19** (Erik changed his mind the same day; «Published»
+below, no prices). **The full posts (AM / RU / EN) stay on hold:** ready here, and the price test still checks them.
+Reels / Stories ads wait for Erik's videos and image (`docs/ads.md`, LND-27, LND-28).
+The full posts were approved by Erik 2026-12-18; when the hold ends, he posts them himself. The package lines (LND-19) and
 the SQL line (LND-23) were approved by Erik on 2026-12-18 too. Wording reuses the approved page texts
 (`docs/content.<lang>.md`); facts only from `docs/facts.md`, topics and prices only from `docs/ad.md` — change them together.
+
+## Published
+
+Every post that went out, with its exact text (one `### <date> · <network> · <lang>` entry each, newest first).
+`tests/test_content.py`: each entry links to its own language page; a short post may leave prices out, and any price it
+names must be one from the ad.
+
+### 2026-12-19 · LinkedIn · hy
+
+- **Where:** Erik's own LinkedIn page, posted by Erik. **Language:** Armenian. **Link:** https://qabasics.com/hy/
+- **No prices** on purpose: the page has them. The first two lines are Reel 1's (`docs/ads.md`, 0–8 s).
+- **Visits from it:** LND-16 (Cloudflare Web Analytics, from ~2026-12-26).
+- Exact text, hashtags included:
+
+```
+Ցանկանո՞ւմ եք դառնալ QA մասնագետ, բայց չգիտեք՝ ինչից սկսել։
+Կսովորեցնեմ թեստավորել կայքեր զրոյից՝ օնլայն։ IT-ում փորձ պետք չէ։
+
+Մանրամասներ և գրանցում՝ https://qabasics.com/hy/
+
+#թեստավորում #թեստավորող #QAդասեր #դասընթաց #օնլայնդասեր #ուսուցում #կրթություն #ավտոմատացում #ITՀայաստան #Երևան #Հայաստան
+#тестирование #тестировщик #QAинженер #обучениеQA #курсытестировщика #ручноетестирование #автотесты #автоматизациятестирования #ITсНуля #Ереван #Армения #онлайнобучение
+#QA #QAEngineer #SoftwareTesting #ManualTesting #TestAutomation #Selenium #Python #Pytest #Postman #SQL #AI #LearnQA #TechCareer #OnlineLearning #Yerevan #Armenia
+```
 
 ## How to post
 
@@ -19,7 +44,12 @@ the SQL line (LND-23) were approved by Erik on 2026-12-18 too. Wording reuses th
   captions are not clickable → put `https://qabasics.com` in the profile and replace only the site line with
   «Հղումը՝ պրոֆիլում։» / «Ссылка — в профиле.» / "Link in profile."; keep the Telegram line.
 - **Hashtags** (optional, LinkedIn / Instagram): AM `#թեստավորում`, RU `#тестирование`, EN `#SoftwareTesting`, plus `#QA #Yerevan`.
+  The LinkedIn post of 2026-12-19 used Erik's longer set in all three languages (see «Published»).
 - Prices use a non-breaking space (`5 000`), so the number never wraps in a narrow feed — copy the text as is.
+
+## On hold: the full posts
+
+The three posts below (Armenian, Russian, English) are not published yet: on hold since 2026-12-19.
 
 ## Armenian
 

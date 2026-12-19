@@ -2,6 +2,32 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.14.3] - 2026-12-19
+
+### Added
+- **`docs/posts.md` «Published»** (Erik changed his mind, 2026-12-19): one short Armenian post on Erik's own LinkedIn
+  page, linking to https://qabasics.com/hy/, no prices. Recorded with date, network, language, link and the exact text,
+  hashtags included (AM / RU / EN tags). Its first two lines are Reel 1's (`docs/ads.md`). One `### <date> · <network> · <lang>`
+  entry per post that goes out.
+- `tests/test_content.py::test_published_posts` (209 tests in all): every «Published» entry has a valid date, a language
+  of the site and exactly one text block; it links to its own language page; a short post may leave prices out, and any
+  price it names is a price of the ad.
+
+### Changed
+- **`docs/posts.md` status:** the short Armenian LinkedIn post is out (2026-12-19); the full posts (AM / RU / EN, with
+  prices) stay on hold under «On hold: the full posts». The hashtag note points to the longer set of the published post.
+- **`docs/ads.md` status:** texts approved, launch postponed (Erik, 2026-12-19). The ad texts did not change. The
+  «Posts on hold» decision notes the LinkedIn post.
+- `test_posts_state_every_price` finds each full post by its exact `## <language>` heading line (a regex split) instead of
+  the first `## Armenian` substring, so a «### … Armenian» heading in «Published» can never be read as the full post; it
+  still checks every price of the ad. Both checks were seen failing on changed copies of the file (link to `/ru/`, a price
+  not in the ad, a price missing from the full post, a malformed entry heading).
+- `Tasks.md`: LND-16 — LinkedIn post done; new item: from ~2026-12-26, visits to `/hy/` from `linkedin.com` / `lnkd.in` in
+  Cloudflare Web Analytics, the number written in the card. LND-27 and LND-28 → Waiting («videos/image later (Erik,
+  2026-12-19)»); LND-29 → Waiting («not launching for now (Erik, 2026-12-19)»).
+
+The site did not change → no deploy.
+
 ## [1.14.2] - 2026-12-19
 
 ### Added

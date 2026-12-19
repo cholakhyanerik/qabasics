@@ -3,43 +3,18 @@
 **Next free ID: LND-32** · Updated: 2026-12-19 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
-Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decision (2026-12-19): Reels and Stories ads
-(`docs/ads.md`: Instagram paid — LND-27, TikTok free — LND-28, Google Ads search later — LND-29) + search (LND-16);
-LinkedIn / Telegram posts on hold.
+Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
+LinkedIn post published + search (LND-16); Reels and Stories ads later, after the videos and image (LND-27, LND-28, Waiting;
+texts approved in `docs/ads.md`); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
 ## To do
 
-### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
-`Task · P1 · Erik · now (texts approved 2026-12-19) · marketing, ads`
-Why: Erik's decision (2026-12-19): promotion through photo and video ads, Reels and Stories; requests come to Instagram Direct.
-Done when:
-- [x] Erik approved the Armenian texts of Reel 1, Reel 2 and the Story on 2026-12-19, as they stand in `docs/ads.md`
-      (status «approved by Erik, 2026-12-19»; the Story's stage line in two lines).
-- [ ] Erik films Reel 1, Reel 2 and the Story by `docs/ads.md` (a bug only on our own test page or a training site;
-      nothing private in the frame). Copy the texts from the file: the price has a non-breaking space.
-- [ ] One-week test: each Reel 1 500–2 000 AMD a day (21 000–28 000 AMD for both), objective «Messages» (requests in
-      Instagram Direct); boost from the app or Ads Manager. No Meta pixel on the site (rule 3).
-- [ ] After the week: cost per request of each Reel written here («Cost per messaging conversation started»); only the
-      cheaper Reel keeps running.
-- [ ] Where students come from: Erik asks in the free 30 minutes; Cloudflare Web Analytics → visits by referer.
-
-### LND-28 · TikTok — the same clips as free posts
-`Task · P2 · Erik · after LND-27's clips are filmed · marketing`
-Why: paid TikTok ads are not available from Armenia (TikTok's help, updated November 2025: Armenia is not among the
-countries where an advertiser can create an ad account on their own). Never register an ad account for another country.
-Done when:
-- [x] TikTok ending approved by Erik 2026-12-19 (`docs/ads.md` «TikTok ending»), instead of «Գրեք Direct-ով»:
-      voice «Առաջին 30 րոպեն՝ անվճար։ Գրեք Telegram-ով։», on screen «Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից»
-      (the published Telegram from `app/content/contact.json`, rule 9).
-- [ ] Erik posts Reel 1 and Reel 2 with the TikTok ending as ordinary TikTok posts; requests come to Telegram, any visits
-      show in Cloudflare Web Analytics (referer tiktok.com).
-
-### LND-16 · Traffic channels without a link in the ad — search (posts on hold)
+### LND-16 · Traffic channels without a link in the ad — search + the LinkedIn post
 `Task · P2 · Claude → Erik · now (domain live 2026-12-18) · marketing`
 Why: list.am Posting Rules forbid links from an ad to other websites (checked 2026-12-18, https://www.list.am/en/help/30) —
-breaking them blocks the account. Post texts are ready and approved by Erik (`docs/posts.md`, AM / RU / EN, 2026-12-18),
-but on hold since 2026-12-19: Erik promotes through Reels and Stories first (LND-27, LND-28).
+breaking them blocks the account. Erik published one short Armenian post on LinkedIn on 2026-12-19 (`docs/posts.md`
+«Published»); the full posts (AM / RU / EN, approved 2026-12-18) stay on hold.
 Erik's Google Search Console works (English UI, already has another property); the domain is live, so it can start now.
 Done when:
 - [x] Google Search Console: Domain property `qabasics.com` verified 2026-12-18 (Google added its TXT record via Cloudflare).
@@ -54,15 +29,53 @@ Done when:
       `https://qabasics.com/ru/articles/junior-qa-interview-questions/`, `https://qabasics.com/en/articles/junior-qa-interview-questions/`.
 - [ ] In a few days (from ~2026-12-21): Search Console → Indexing → Pages report, or a Google search `site:qabasics.com` —
       all 6 articles (and the 3 home pages) are indexed; any «Discovered / Crawled – currently not indexed» → note it here.
+- [x] **LinkedIn post published 2026-12-19** (Erik): one short Armenian post on his own page, link
+      https://qabasics.com/hy/, no prices; exact text with hashtags in `docs/posts.md` «Published».
+- [ ] **A week later (from ~2026-12-26):** Cloudflare Web Analytics (dashboard → Analytics & Logs → Web Analytics →
+      `qabasics.com`), range 2026-12-19 – 2026-12-26, path `/hy/`, referer host `linkedin.com` or `lnkd.in` → the number of
+      visits written here. Erik opens the dashboard (Cloudflare login is his) and tells Claude the number. The LinkedIn app
+      may open links in its own browser and send no referer, so the number is a floor; Erik also asks students in the
+      free 30 minutes where they came from.
+      Visits from LinkedIn to `/hy/`, 2026-12-19 – 2026-12-26: _not yet checked_.
 - [ ] After the ads go out (LND-27, LND-28): Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer
       host and path show how many people come from the ads and from the articles.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
-- [ ] ⏸ **On hold (Erik, 2026-12-19):** Erik publishes the posts from `docs/posts.md` on his own pages. Why on hold: Erik
-      promotes through Reels and Stories ads first (LND-27, LND-28); the texts stay in `docs/posts.md`.
+- [ ] ⏸ **On hold (Erik, 2026-12-19):** the full posts from `docs/posts.md` (AM / RU / EN, with prices) on Erik's other
+      pages. The texts stay ready there; the price test still checks them.
+
+## Waiting
+
+### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
+`Task · P1 · Erik · when Erik has the videos and image · marketing, ads`
+⏸ **Waiting: videos/image later (Erik, 2026-12-19).**
+Why: Erik's decision (2026-12-19): promotion through photo and video ads, Reels and Stories; requests come to Instagram Direct.
+Done when:
+- [x] Erik approved the Armenian texts of Reel 1, Reel 2 and the Story on 2026-12-19, as they stand in `docs/ads.md`
+      (the Story's stage line in two lines). Status there now: texts approved, launch postponed (Erik, 2026-12-19).
+- [ ] Erik films Reel 1, Reel 2 and the Story by `docs/ads.md` (a bug only on our own test page or a training site;
+      nothing private in the frame). Copy the texts from the file: the price has a non-breaking space.
+- [ ] One-week test: each Reel 1 500–2 000 AMD a day (21 000–28 000 AMD for both), objective «Messages» (requests in
+      Instagram Direct); boost from the app or Ads Manager. No Meta pixel on the site (rule 3).
+- [ ] After the week: cost per request of each Reel written here («Cost per messaging conversation started»); only the
+      cheaper Reel keeps running.
+- [ ] Where students come from: Erik asks in the free 30 minutes; Cloudflare Web Analytics → visits by referer.
+
+### LND-28 · TikTok — the same clips as free posts
+`Task · P2 · Erik · after LND-27's clips are filmed · marketing`
+⏸ **Waiting: videos/image later (Erik, 2026-12-19).**
+Why: paid TikTok ads are not available from Armenia (TikTok's help, updated November 2025: Armenia is not among the
+countries where an advertiser can create an ad account on their own). Never register an ad account for another country.
+Done when:
+- [x] TikTok ending approved by Erik 2026-12-19 (`docs/ads.md` «TikTok ending»), instead of «Գրեք Direct-ով»:
+      voice «Առաջին 30 րոպեն՝ անվճար։ Գրեք Telegram-ով։», on screen «Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից»
+      (the published Telegram from `app/content/contact.json`, rule 9).
+- [ ] Erik posts Reel 1 and Reel 2 with the TikTok ending as ordinary TikTok posts; requests come to Telegram, any visits
+      show in Cloudflare Web Analytics (referer tiktok.com).
 
 ### LND-29 · Google Ads (search) — Keyword Planner first, then go / no-go
-`Task · P3 · Erik → Claude · after LND-27's test week · marketing, ads`
+`Task · P3 · Erik → Claude · when Erik decides to launch (was: after LND-27's test week) · marketing, ads`
+⏸ **Waiting: not launching for now (Erik, 2026-12-19).**
 Why: Erik's decision (2026-12-19): search ads only if people in Armenia actually search for QA lessons.
 Done when:
 - [ ] Erik checks the free Keyword Planner: location Armenia, language «All languages» (Armenian is not a targeting
@@ -72,8 +85,6 @@ Done when:
 - [ ] Monthly searches per keyword written here + decision «launch / don't launch» with those numbers.
 - [ ] If launch: Claude writes keywords and ad texts (AM / RU) into `docs/ads.md` → Erik approves and launches (Armenia,
       «All languages»). No Google tag on the site (rule 3).
-
-## Waiting
 
 ### LND-24 · Reviews — skeleton only
 `Feature · P3 · Erik → Claude · after the first students · trust`

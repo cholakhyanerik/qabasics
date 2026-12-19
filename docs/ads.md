@@ -1,12 +1,13 @@
 # Ads: Reels and Stories (LND-27, LND-28, LND-29)
 
-Status: **approved by Erik, 2026-12-19**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
+Status: **texts approved, launch postponed (Erik, 2026-12-19)**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
 Reviewed 2026-12-19 by the `site-reviewer` and `translator` agents; what they changed in Erik's texts: CHANGELOG 1.14.1.
 Erik's last edits the same day: the Story's stage line split in two, the TikTok ending added (CHANGELOG 1.14.2).
 
 ## Erik's decision (2026-12-19)
 
-- **Posts on hold:** nothing goes to LinkedIn or Telegram for now; the texts stay in `docs/posts.md`.
+- **Posts on hold:** nothing goes to LinkedIn or Telegram for now; the texts stay in `docs/posts.md`. (Changed the same
+  day: Erik published one short Armenian LinkedIn post — `docs/posts.md` «Published»; the full posts stay on hold.)
 - **Promotion = photo and video ads: Reels and Stories.**
 - **Instagram (Meta), paid** (LND-27): Reels and Stories, launched by boosting from the app or in Ads Manager. Goal
   «Messages»: requests arrive in Instagram Direct (a boost in the app: «More messages»; in Ads Manager the objective is

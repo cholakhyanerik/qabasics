@@ -1,6 +1,9 @@
 """Texts: same structure in every language, prices and format exactly as in the list.am ad (docs/ad.md)."""
 from __future__ import annotations
 
+import re
+from datetime import date
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -59,16 +62,51 @@ def test_ad_text_states_every_price(ad, lang):
         assert number in ad["text"][lang], f"{number} missing in the {lang} ad text"
 
 
+POSTS = Path(__file__).resolve().parent.parent / "docs" / "posts.md"
+FULL_POSTS = {"hy": "Armenian", "ru": "Russian", "en": "English"}  # «## <name>»: the full post of each language (on hold)
+PRICE = r"(\d+(?:[\u00a0 ]\d{3})*)\s*(?:դրամ|драм|AMD)"  # «5 000 դրամ», «21 600 драм», «36 000 AMD»
+
+
+def md_sections(text: str, level: int = 2) -> dict[str, str]:
+    """Body of each heading of this level, up to the next one. Exact heading lines: «### 2026-12-19 · LinkedIn · hy»
+    is not a «## » heading, and a heading named «Armenian» is never found inside another one."""
+    parts = re.split(rf"^{'#' * level} (.+)$", text, flags=re.M)
+    assert len(parts[1::2]) == len(set(parts[1::2])), "duplicate heading"
+    return dict(zip(parts[1::2], parts[2::2]))
+
+
+def text_blocks(section: str) -> list[str]:
+    """Every ``` text block of a section, without its fences."""
+    return re.findall(r"^```\n(.*?)\n```$", section, flags=re.M | re.S)
+
+
+@pytest.fixture(scope="module")
+def posts() -> dict[str, str]:
+    return md_sections(POSTS.read_text(encoding="utf-8"))
+
+
 @pytest.mark.parametrize("lang", LANGS)
-def test_posts_state_every_price(ad, lang):
-    """docs/posts.md: each language's post repeats every price of the ad (non-breaking spaces allowed)."""
-    from pathlib import Path
-    posts = (Path(__file__).resolve().parent.parent / "docs" / "posts.md").read_text(encoding="utf-8").replace("\u00a0", " ")
-    heading = {"hy": "## Armenian", "ru": "## Russian", "en": "## English"}[lang]
-    section = posts[posts.index(heading):]
-    section = section[:section.index("\n```\n", section.index("```") + 3)]
+def test_posts_state_every_price(posts, ad, lang):
+    """docs/posts.md: each language's full post repeats every price of the ad (non-breaking spaces allowed)."""
+    [post] = text_blocks(posts[FULL_POSTS[lang]])
+    post = post.replace("\u00a0", " ")
     for number in ad_numbers(ad):
-        assert number in section, f"{number} missing in the {lang} post"
+        assert number in post, f"{number} missing in the {lang} post"
+
+
+def test_published_posts(posts, ad):
+    """«## Published» (LND-16): one «### <date> · <network> · <lang>» entry per post that went out, with its exact text.
+    A short post may leave prices out (LinkedIn, 2026-12-19); it links to its own language page, and any price it names
+    is a price of the ad."""
+    entries = md_sections(posts["Published"], level=3)
+    assert entries, "no published post recorded"
+    for heading, body in entries.items():
+        day, network, lang = heading.split(" · ")
+        assert date.fromisoformat(day) and network and lang in LANGS, heading
+        [text] = text_blocks(body)
+        assert f"https://qabasics.com/{lang}/" in text, f"{heading}: no link to its own language page"
+        prices = {n.replace("\u00a0", " ") for n in re.findall(PRICE, text)}
+        assert prices <= ad_numbers(ad), f"{heading}: not in docs/ad.md: {prices - ad_numbers(ad)}"
 
 
 @pytest.mark.parametrize("lang", LANGS)
