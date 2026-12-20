@@ -1,6 +1,8 @@
 # Ads: Reels and Stories (LND-27, LND-28, LND-29)
 
 Status: **texts approved, launch postponed (Erik, 2026-12-19)**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
+**Story posted 2026-12-20** (Erik): `docs/assets/story-hy.png` as an ordinary, unpaid Instagram Story, link sticker
+→ https://qabasics.com/hy/. The Reels: launch still postponed.
 Reviewed 2026-12-19 by the `site-reviewer` and `translator` agents; what they changed in Erik's texts: CHANGELOG 1.14.1.
 Erik's last edits the same day: the Story's stage line split in two, the TikTok ending added (CHANGELOG 1.14.2).
 Erik's edit 2026-12-20: «Առաջին 30 րոպեն՝ անվճար» removed from the Story (picture); the Reels keep it (CHANGELOG 1.15.1). Then «Շտապե՛ք, տեղերը սահմանափակ են» added under
@@ -87,7 +89,8 @@ On-screen text: Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից
   `https://qabasics.com/hy/` → Done → drag the sticker under the arrow; tap it to switch its colours → **Your story**.
   Any account can add a link sticker (no follower minimum); one link per Story. Without custom text the sticker shows the
   domain (QABASICS.COM); a custom sticker text is new ad text → Erik approves it first. Stories last 24 h: add it to a
-  Highlight to keep it on the profile. Taps: Story Insights (gone when the Story expires → note the number before);
+  Highlight to keep it on the profile. Taps: Story Insights → link / sticker taps, only on a professional (Business or
+  Creator) account — a personal account has no Insights, only the viewers list; read them while the Story is live;
   visits: Cloudflare Web Analytics, referer `instagram.com` / `l.instagram.com`.
 - **Subtitles:** put the spoken lines on screen too; many people watch without sound. Keep text away from the top and
   bottom edges, where Instagram's buttons and caption cover the frame.

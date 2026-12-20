@@ -2,6 +2,21 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.4] - 2026-12-20
+
+### Changed
+- **Story posted** (Erik, 2026-12-20): `docs/assets/story-hy.png` (v1.15.3 text) as an ordinary, unpaid Instagram Story
+  with the link sticker → https://qabasics.com/hy/. Recorded at the top of `docs/ads.md`; LND-30 now tracks the
+  Highlight, views and link taps before the Story expires (2026-12-21) and the visits from Instagram in Cloudflare
+  Web Analytics.
+
+### Fixed
+- `docs/ads.md` «Posting the Story with the link»: Story Insights (link taps) exist only on a professional (Business or
+  Creator) Instagram account; a personal account has only the viewers list. The note no longer says every account can
+  read taps there.
+
+The site did not change → no deploy.
+
 ## [1.15.3] - 2026-12-20
 
 ### Changed

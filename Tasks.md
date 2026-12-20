@@ -5,7 +5,7 @@ Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS /
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
 LinkedIn post published + search (LND-16); Reels and Stories ads later, after the videos (LND-27, LND-28, Waiting;
-texts approved in `docs/ads.md`); the Story picture is ready (LND-30, 2026-12-20, Erik's OK pending); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
+texts approved in `docs/ads.md`); the Story is out (LND-30, posted 2026-12-20); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
 ## To do
@@ -46,15 +46,20 @@ Done when:
 
 ## Waiting
 
-### LND-30 · Story picture 1080×1920 — Erik's OK, then post it
-`Feature · P2 · Erik · when Erik posts the Story · ads`
+### LND-30 · Story picture 1080×1920 — posted, count the taps
+`Feature · P2 · Erik · 2026-12-21 (the Story expires 24 h after posting) · ads`
 Why: Erik asked for the Story picture on 2026-12-20; `og-hy.png` (1200×630) fills only the middle of a 9:16 frame.
 Done when:
 - [x] `uv run scripts/og.py story` renders `docs/assets/story-hy.png` (1080×1920, not on the site) from the approved
       Story block of `docs/ads.md`; `tests/test_ads.py` checks every line is on the frame and the sticker URL (2026-12-20).
-- [ ] Erik approves the picture (or asks for changes → re-render). 2026-12-20: Erik removed «Առաջին 30 րոպեն՝ անվճար», then added «Շտապե՛ք, տեղերը սահմանափակ են», title → «QA-ի առցանց դասընթաց» → re-rendered.
-- [ ] Erik posts it as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
-      «Posting the Story with the link»), and adds it to a Highlight. Within 24 h: sticker taps from Story Insights written here.
+- [x] Erik approved the picture by posting it (2026-12-20), after his edits the same day: Erik removed «Առաջին 30 րոպեն՝ անվճար», then added «Շտապե՛ք, տեղերը սահմանափակ են», title → «QA-ի առցանց դասընթաց» → re-rendered.
+- [x] **Posted 2026-12-20** (Erik) as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
+      «Posting the Story with the link»).
+- [ ] Before it expires (2026-12-21): add it to a Highlight, so it stays on the profile.
+- [ ] Before it expires: viewers and link taps written here (taps only on a professional account; a personal one has
+      no Insights). Story views: _not yet_ · link taps: _not yet_.
+- [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com`, from 2026-12-20 →
+      visits written here (Erik opens the dashboard). Visits from Instagram: _not yet checked_.
 
 ### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
 `Task · P1 · Erik · when Erik has the videos and image · marketing, ads`
