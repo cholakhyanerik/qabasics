@@ -2,6 +2,16 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.1] - 2026-12-20
+
+### Changed
+- **Story without «Առաջին 30 րոպեն՝ անվճար»** (Erik, 2026-12-20): the line is gone from the approved Story block of
+  `docs/ads.md` and from `docs/assets/story-hy.png` (re-rendered); the price «Դասը՝ 3 000 դրամից» stays. The Reels keep
+  their «Առաջին 30 րոպեն՝ անվճար» lines. The status note at the top of `docs/ads.md` records the edit.
+- `scripts/og.py story`: the offer line may now have the price alone; any « · » parts after it still go below as lines.
+
+The site did not change → no deploy.
+
 ## [1.15.0] - 2026-12-20
 
 ### Added

@@ -77,11 +77,11 @@ def story_text(ads: str) -> tuple[list[str], str]:
 
 
 def story(lines: list[str]) -> str:
-    """One 9:16 frame: title, a card per stage (label + big lesson count), price, free start, then an arrow over an
-    empty spot for the link sticker (y ≈ 1520–1670). Top and bottom 250 px stay clear of Instagram's buttons."""
+    """One 9:16 frame: title, a card per stage (label + big lesson count), the price (any « · » parts after it
+    go below as lines), then an arrow over an empty spot for the link sticker (y ≈ 1520–1670). Top and bottom 250 px stay clear of Instagram's buttons."""
     e = html.escape
     title, *stages, offer = lines
-    price, free = offer.split(" · ")
+    price, *more = offer.split(" · ")
     cards = "".join(f"<li><span>{e(label)}՝</span><b>{e(count)}</b></li>"
                     for label, count in (s.rsplit("՝ ", 1) for s in stages))
     css = """body{padding:250px 88px} .brand{font-size:44px}
@@ -97,7 +97,8 @@ li b{display:block;margin-top:2px;font-size:84px;line-height:1.1;font-weight:700
     arrow = ('<svg width="72" height="44" viewBox="0 0 72 44" aria-hidden="true"><path d="M8 8l28 28L64 8" fill="none" '
              'stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     body = (f'<div class="brand">qa<span>basics</span></div><h1>{e(title)}</h1><div class="bar"></div><ul>{cards}</ul>'
-            f'<div class="price">{e(price)}</div><div class="free">{e(free)}</div><div class="sticker">{arrow}</div>')
+            f'<div class="price">{e(price)}</div>{"".join(f'<div class="free">{e(m)}</div>' for m in more)}'
+            f'<div class="sticker">{arrow}</div>')
     return page("hy", STORY_SIZE, css, body)
 
 

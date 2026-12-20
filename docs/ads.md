@@ -3,6 +3,7 @@
 Status: **texts approved, launch postponed (Erik, 2026-12-19)**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
 Reviewed 2026-12-19 by the `site-reviewer` and `translator` agents; what they changed in Erik's texts: CHANGELOG 1.14.1.
 Erik's last edits the same day: the Story's stage line split in two, the TikTok ending added (CHANGELOG 1.14.2).
+Erik's edit 2026-12-20: «Առաջին 30 րոպեն՝ անվճար» removed from the Story (picture); the Reels keep it (CHANGELOG 1.15.1).
 
 ## Erik's decision (2026-12-19)
 
@@ -60,7 +61,7 @@ On-screen text (17–20 s): Դասը՝ 3 000 դրամից
 QA դասեր՝ զրոյից, օնլայն
 Manual թեստավորում՝ 16 դաս
 Ավտոմատացում և AI՝ 24 դաս
-Դասը՝ 3 000 դրամից · Առաջին 30 րոպեն՝ անվճար
+Դասը՝ 3 000 դրամից
 [link sticker → https://qabasics.com/hy/]
 ```
 
