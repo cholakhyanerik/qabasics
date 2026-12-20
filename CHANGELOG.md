@@ -2,6 +2,15 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.3] - 2026-12-20
+
+### Changed
+- **Story title «QA-ի առցանց դասընթաց»** (Erik, 2026-12-20) instead of «QA դասեր՝ զրոյից, օնլայն»: first line of the
+  Story block in `docs/ads.md`; `docs/assets/story-hy.png` re-rendered (two lines: «QA-ի առցանց / դասընթաց»).
+  The Reels did not change.
+
+The site did not change → no deploy.
+
 ## [1.15.2] - 2026-12-20
 
 ### Changed

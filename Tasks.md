@@ -52,7 +52,7 @@ Why: Erik asked for the Story picture on 2026-12-20; `og-hy.png` (1200×630) fil
 Done when:
 - [x] `uv run scripts/og.py story` renders `docs/assets/story-hy.png` (1080×1920, not on the site) from the approved
       Story block of `docs/ads.md`; `tests/test_ads.py` checks every line is on the frame and the sticker URL (2026-12-20).
-- [ ] Erik approves the picture (or asks for changes → re-render). 2026-12-20: Erik removed «Առաջին 30 րոպեն՝ անվճար», then added «Շտապե՛ք, տեղերը սահմանափակ են» → re-rendered.
+- [ ] Erik approves the picture (or asks for changes → re-render). 2026-12-20: Erik removed «Առաջին 30 րոպեն՝ անվճար», then added «Շտապե՛ք, տեղերը սահմանափակ են», title → «QA-ի առցանց դասընթաց» → re-rendered.
 - [ ] Erik posts it as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
       «Posting the Story with the link»), and adds it to a Highlight. Within 24 h: sticker taps from Story Insights written here.
 
