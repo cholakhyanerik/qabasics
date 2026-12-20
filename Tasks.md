@@ -61,6 +61,8 @@ Done when:
       no Insights). Instagram — views: _not yet_ · link taps: _not yet_. TikTok — views: _not yet_.
 - [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com` and `tiktok.com`, from
       2026-12-20 → visits written here (Erik opens the dashboard). Instagram: _not yet checked_ · TikTok: _not yet checked_.
+      Baseline before the Stories (Erik's screenshot, last 24 h to 2026-12-20 04:18, bots excluded, Erik's own visits
+      included): **95 visits, 122 page views**, peaks 08:00–14:00 on 2026-12-19 (the LinkedIn post's day).
 
 ### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
 `Task · P1 · Erik · when Erik has the videos and image · marketing, ads`
