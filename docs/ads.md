@@ -2,7 +2,8 @@
 
 Status: **texts approved, launch postponed (Erik, 2026-12-19)**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
 **Story posted 2026-12-20** (Erik): `docs/assets/story-hy.png` as an ordinary, unpaid Instagram Story, link sticker
-→ https://qabasics.com/hy/. The Reels: launch still postponed.
+→ https://qabasics.com/hy/; the same day as a **TikTok Story** with TikTok's Link sticker (it works on Erik's account).
+The Reels: launch still postponed.
 Reviewed 2026-12-19 by the `site-reviewer` and `translator` agents; what they changed in Erik's texts: CHANGELOG 1.14.1.
 Erik's last edits the same day: the Story's stage line split in two, the TikTok ending added (CHANGELOG 1.14.2).
 Erik's edit 2026-12-20: «Առաջին 30 րոպեն՝ անվճար» removed from the Story (picture); the Reels keep it (CHANGELOG 1.15.1). Then «Շտապե՛ք, տեղերը սահմանափակ են» added under
@@ -105,7 +106,8 @@ On-screen text: Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից
 - **TikTok links** (checked 2026-12-20, blogs and news; TikTok's own help not found): links in captions, comments and
   ordinary posts are plain text, never tappable. Tappable: (1) the **Link sticker in TikTok Stories** (rolled out from
   2025, maybe not on every account yet — look for «Link» in the Story's sticker tray); the Story picture fits a TikTok
-  Story as is (the arrow points at the sticker). (2) The bio's **Website** field: a personal account needs 1,000+
+  Story as is (the arrow points at the sticker). Upload the clean `story-hy.png`, never a Story saved from Instagram:
+  its sticker is only pixels there, not a link (Erik's first try, 2026-12-20). (2) The bio's **Website** field: a personal account needs 1,000+
   followers; a Business account may skip that, depending on the region (switching is Erik's decision; Business accounts
   get only the commercial music library). Without them: `qabasics.com` as text in the bio, the Telegram ending above.
 - **TikTok** (LND-28): «Direct» is Instagram's word, so the TikTok versions end with Telegram (section above; Erik,

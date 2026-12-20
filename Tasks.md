@@ -5,7 +5,7 @@ Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS /
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
 LinkedIn post published + search (LND-16); Reels and Stories ads later, after the videos (LND-27, LND-28, Waiting;
-texts approved in `docs/ads.md`); the Story is out (LND-30, posted 2026-12-20); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
+texts approved in `docs/ads.md`); the Story is out on Instagram and TikTok (LND-30, posted 2026-12-20); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
 ## To do
@@ -46,7 +46,7 @@ Done when:
 
 ## Waiting
 
-### LND-30 · Story picture 1080×1920 — posted, count the taps
+### LND-30 · Story picture 1080×1920 — posted on Instagram and TikTok, count the taps
 `Feature · P2 · Erik · 2026-12-21 (the Story expires 24 h after posting) · ads`
 Why: Erik asked for the Story picture on 2026-12-20; `og-hy.png` (1200×630) fills only the middle of a 9:16 frame.
 Done when:
@@ -56,10 +56,11 @@ Done when:
 - [x] **Posted 2026-12-20** (Erik) as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
       «Posting the Story with the link»).
 - [x] Added to a Highlight (Erik, 2026-12-20), so it stays on the profile.
+- [x] **TikTok Story posted 2026-12-20** (Erik) from the clean `story-hy.png`, with TikTok's Link sticker → `/hy/`.
 - [ ] Before it expires: viewers and link taps written here (taps only on a professional account; a personal one has
-      no Insights). Story views: _not yet_ · link taps: _not yet_.
-- [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com`, from 2026-12-20 →
-      visits written here (Erik opens the dashboard). Visits from Instagram: _not yet checked_.
+      no Insights). Instagram — views: _not yet_ · link taps: _not yet_. TikTok — views: _not yet_.
+- [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com` and `tiktok.com`, from
+      2026-12-20 → visits written here (Erik opens the dashboard). Instagram: _not yet checked_ · TikTok: _not yet checked_.
 
 ### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
 `Task · P1 · Erik · when Erik has the videos and image · marketing, ads`

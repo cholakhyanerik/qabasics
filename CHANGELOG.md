@@ -2,6 +2,17 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.6] - 2026-12-20
+
+### Changed
+- **Story posted on TikTok too** (Erik, 2026-12-20): the clean `docs/assets/story-hy.png` as a TikTok Story with TikTok's
+  Link sticker → https://qabasics.com/hy/ (the sticker is available on Erik's account). Recorded in `docs/ads.md` and
+  LND-30, which now counts views and visits for both networks (Cloudflare referer `tiktok.com` as well).
+- `docs/ads.md` «TikTok links»: upload the clean PNG, never a Story saved from Instagram — there the sticker is only
+  pixels, not a link (Erik's first try).
+
+The site did not change → no deploy.
+
 ## [1.15.5] - 2026-12-20
 
 ### Added
