@@ -2,6 +2,16 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.2] - 2026-12-20
+
+### Changed
+- **Story: «Շտապե՛ք, տեղերը սահմանափակ են» under the price** (Erik, 2026-12-20): added to the Story block of
+  `docs/ads.md` as the part after « · » of the offer line, so `scripts/og.py story` puts it below the price button;
+  `docs/assets/story-hy.png` re-rendered. Erik's words; Claude added the emphasis mark and the comma, the way the site
+  writes «տեսե՛ք». True as stated: a group has 2–4 people (`docs/ad.md`).
+
+The site did not change → no deploy.
+
 ## [1.15.1] - 2026-12-20
 
 ### Changed
