@@ -2,6 +2,19 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.5] - 2026-12-20
+
+### Added
+- `docs/ads.md` «TikTok links»: where a link can be tapped on TikTok (Erik asked 2026-12-20). Captions, comments and
+  ordinary posts: never. TikTok Stories: the Link sticker (rolled out from 2025, maybe not on every account). Bio
+  «Website»: 1,000+ followers on a personal account, or a Business account depending on the region. Sources were blogs
+  and news; TikTok's own help was not found.
+
+### Changed
+- `Tasks.md` LND-30: the Story is in a Highlight (Erik, 2026-12-20).
+
+The site did not change → no deploy.
+
 ## [1.15.4] - 2026-12-20
 
 ### Changed

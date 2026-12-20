@@ -55,7 +55,7 @@ Done when:
 - [x] Erik approved the picture by posting it (2026-12-20), after his edits the same day: Erik removed «Առաջին 30 րոպեն՝ անվճար», then added «Շտապե՛ք, տեղերը սահմանափակ են», title → «QA-ի առցանց դասընթաց» → re-rendered.
 - [x] **Posted 2026-12-20** (Erik) as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
       «Posting the Story with the link»).
-- [ ] Before it expires (2026-12-21): add it to a Highlight, so it stays on the profile.
+- [x] Added to a Highlight (Erik, 2026-12-20), so it stays on the profile.
 - [ ] Before it expires: viewers and link taps written here (taps only on a professional account; a personal one has
       no Insights). Story views: _not yet_ · link taps: _not yet_.
 - [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com`, from 2026-12-20 →

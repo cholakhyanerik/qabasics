@@ -102,6 +102,12 @@ On-screen text: Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից
   both. The budget goes to the two Reels only (Meta may also show them in the Stories placement); the Story frame goes
   out as an ordinary, unpaid story with the link sticker. After the week, keep the Reel with the cheapest request
   (Meta's «Cost per messaging conversation started»).
+- **TikTok links** (checked 2026-12-20, blogs and news; TikTok's own help not found): links in captions, comments and
+  ordinary posts are plain text, never tappable. Tappable: (1) the **Link sticker in TikTok Stories** (rolled out from
+  2025, maybe not on every account yet — look for «Link» in the Story's sticker tray); the Story picture fits a TikTok
+  Story as is (the arrow points at the sticker). (2) The bio's **Website** field: a personal account needs 1,000+
+  followers; a Business account may skip that, depending on the region (switching is Erik's decision; Business accounts
+  get only the commercial music library). Without them: `qabasics.com` as text in the bio, the Telegram ending above.
 - **TikTok** (LND-28): «Direct» is Instagram's word, so the TikTok versions end with Telegram (section above; Erik,
   2026-12-19). Film that last line once more, or swap only the end of the clip.
 
