@@ -75,9 +75,9 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 | `build.py` | Freezes the app to `site/` (Frozen-Flask; `build(dest)` is reused by the tests) |
 | `site/` | Build output = what gets deployed (git-ignored): `hy/`, `ru/`, `en/`, `static/`, `_headers`, `robots.txt`, `sitemap.xml` |
 | `tests/` | pytest: build per language, prices = the ad, no personal data, links; `test_blocks.py` — optional blocks shown with data, hidden without (`render` fixture) |
-| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social posts: «Published» = exact texts that went out, full drafts on hold; `tests/test_content.py`), `ads.md` (Reels / Stories scripts and ad channels, LND-27–29; texts approved, launch postponed; `tests/test_ads.py` = prices, lesson counts, Telegram), `assets/og-source.png` (ad image) |
+| `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social posts: «Published» = exact texts that went out, full drafts on hold; `tests/test_content.py`), `ads.md` (Reels / Stories scripts and ad channels, LND-27–29; texts approved, launch postponed; `tests/test_ads.py` = prices, lesson counts, Telegram), `assets/og-source.png` (ad image), `assets/story-hy.png` (Story picture, LND-30) |
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
-| `scripts/og.py` | Renders the 1200×630 sharing previews per language with headless Chrome / Edge (stdlib) |
+| `scripts/og.py` | Renders with headless Chrome / Edge (stdlib): the 1200×630 sharing previews per language; `story` → the 1080×1920 Instagram Story `docs/assets/story-hy.png` from the approved Story text in `docs/ads.md` |
 | `scripts/checks.py` | Guard rails (stdlib): CLAUDE.md size, rules frontmatter, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |
 | `.githooks/` | `pre-commit` → `checks.py pre-commit` (set once: `git config core.hooksPath .githooks`) |
 | `Tasks.md` | Task board (`LND-<n>` cards) up to version 1.0 |

@@ -1,11 +1,11 @@
 # Tasks — qabasics
 
-**Next free ID: LND-32** · Updated: 2026-12-19 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-32** · Updated: 2026-12-20 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
-LinkedIn post published + search (LND-16); Reels and Stories ads later, after the videos and image (LND-27, LND-28, Waiting;
-texts approved in `docs/ads.md`); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
+LinkedIn post published + search (LND-16); Reels and Stories ads later, after the videos (LND-27, LND-28, Waiting;
+texts approved in `docs/ads.md`); the Story picture is ready (LND-30, 2026-12-20, Erik's OK pending); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
 Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
 
 ## To do
@@ -46,6 +46,16 @@ Done when:
 
 ## Waiting
 
+### LND-30 · Story picture 1080×1920 — Erik's OK, then post it
+`Feature · P2 · Erik · when Erik posts the Story · ads`
+Why: Erik asked for the Story picture on 2026-12-20; `og-hy.png` (1200×630) fills only the middle of a 9:16 frame.
+Done when:
+- [x] `uv run scripts/og.py story` renders `docs/assets/story-hy.png` (1080×1920, not on the site) from the approved
+      Story block of `docs/ads.md`; `tests/test_ads.py` checks every line is on the frame and the sticker URL (2026-12-20).
+- [ ] Erik approves the picture (or asks for changes → re-render).
+- [ ] Erik posts it as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
+      «Posting the Story with the link»), and adds it to a Highlight. Within 24 h: sticker taps from Story Insights written here.
+
 ### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
 `Task · P1 · Erik · when Erik has the videos and image · marketing, ads`
 ⏸ **Waiting: videos/image later (Erik, 2026-12-19).**
@@ -53,7 +63,7 @@ Why: Erik's decision (2026-12-19): promotion through photo and video ads, Reels 
 Done when:
 - [x] Erik approved the Armenian texts of Reel 1, Reel 2 and the Story on 2026-12-19, as they stand in `docs/ads.md`
       (the Story's stage line in two lines). Status there now: texts approved, launch postponed (Erik, 2026-12-19).
-- [ ] Erik films Reel 1, Reel 2 and the Story by `docs/ads.md` (a bug only on our own test page or a training site;
+- [ ] Erik films Reel 1 and Reel 2 by `docs/ads.md` (the Story is a picture: LND-30; a bug only on our own test page or a training site;
       nothing private in the frame). Copy the texts from the file: the price has a non-breaking space.
 - [ ] One-week test: each Reel 1 500–2 000 AMD a day (21 000–28 000 AMD for both), objective «Messages» (requests in
       Instagram Direct); boost from the app or Ads Manager. No Meta pixel on the site (rule 3).
@@ -94,11 +104,6 @@ Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and t
 
 ## Backlog
 
-### LND-30 · Story picture 1080×1920 (only if Erik wants it)
-`Feature · P3 · Claude · when Erik asks · ads`
-Why: `og-hy.png` is 1200×630, so in a 9:16 Story it fills only the middle of the frame (`docs/ads.md`). A vertical
-version of the same picture can be rendered by `scripts/og.py` (same look, Armenian text from `docs/ads.md`).
-Done when: Erik asks for it → `og.py` renders `docs/assets/story-hy.png` (not on the site), Erik approves it.
 
 ### LND-31 · Local demo page for Reel 2 — a button whose request gets a real 500
 `Feature · P3 · Claude · before Reel 2 is filmed, if Erik wants his own page · ads`

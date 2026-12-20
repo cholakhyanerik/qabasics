@@ -189,7 +189,7 @@ wheels = [
 
 [[package]]
 name = "qabasics"
-version = "1.14.3"
+version = "1.15.0"
 source = { virtual = "." }
 dependencies = [
     { name = "flask" },

@@ -54,7 +54,7 @@ On-screen text: Դասը՝ 3 000 դրամից
 On-screen text (17–20 s): Դասը՝ 3 000 դրամից
 ```
 
-## Story: one frame, a photo or `app/static/og/og-hy.png`
+## Story: one frame, the picture `docs/assets/story-hy.png` (or a photo)
 
 ```
 QA դասեր՝ զրոյից, օնլայն
@@ -77,8 +77,16 @@ On-screen text: Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից
 
 ## Filming and launch notes
 
-- **Format:** vertical 9:16 (1080×1920) for Reels and the Story. `og-hy.png` is 1200×630 (landscape): in a Story it sits
-  in the middle of the frame, with the text lines above and below it.
+- **Format:** vertical 9:16 (1080×1920) for Reels and the Story. **Story picture: `docs/assets/story-hy.png`** (LND-30,
+  2026-12-20), rendered from the Story block above by `uv run scripts/og.py story` (re-run after changing the block; a test
+  checks that every line is on the frame). The empty spot under the green arrow (y ≈ 1520–1670) is for the link sticker.
+- **Posting the Story with the link** (Instagram app; the whole picture cannot be a link, only the sticker is tappable):
+  Story → pick `story-hy.png` from the gallery → sticker icon (square smiley, top) → **Link** → paste
+  `https://qabasics.com/hy/` → Done → drag the sticker under the arrow; tap it to switch its colours → **Your story**.
+  Any account can add a link sticker (no follower minimum); one link per Story. Without custom text the sticker shows the
+  domain (QABASICS.COM); a custom sticker text is new ad text → Erik approves it first. Stories last 24 h: add it to a
+  Highlight to keep it on the profile. Taps: Story Insights (gone when the Story expires → note the number before);
+  visits: Cloudflare Web Analytics, referer `instagram.com` / `l.instagram.com`.
 - **Subtitles:** put the spoken lines on screen too; many people watch without sound. Keep text away from the top and
   bottom edges, where Instagram's buttons and caption cover the frame.
 - **Reel 2:** the 500 response in Network must be real, from our own test page (LND-31) or a training site made for

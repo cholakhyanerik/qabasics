@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 from pathlib import Path
 
 import pytest
@@ -89,3 +90,17 @@ def test_lessons_not_months(ads):
 def test_prices_never_wrap(ads):
     """Thousands always with a non-breaking space, like docs/posts.md: the number never breaks in a narrow feed."""
     assert not re.search(r"\d \d{3}(?!\d)", ads)
+
+
+def test_story_picture_shows_the_approved_text(ads):
+    """LND-30: docs/assets/story-hy.png is rendered by `uv run scripts/og.py story` from the «## Story» block itself, so
+    every part of every approved line is on the frame; the link sticker goes to the Armenian page; the PNG is 9:16."""
+    from app import SITE_URL
+    from scripts import og
+    lines, url = og.story_text(ads)
+    assert lines == block(ads, "Story").splitlines()[:-1] and url == f"{SITE_URL}/hy/"
+    shown = " ".join(re.sub(r"<[^>]+>", " ", og.story(lines).split("<body>")[1]).split())  # the frame's visible text
+    for line in lines:  # the « · » of the offer line becomes two blocks; everything else word for word
+        assert " ".join(line.replace(" · ", " ").split()) in shown, line
+    png = og.STORY.read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == og.STORY_SIZE == (1080, 1920)

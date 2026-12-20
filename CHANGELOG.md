@@ -2,6 +2,29 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.0] - 2026-12-20
+
+### Added
+- **Instagram Story picture `docs/assets/story-hy.png`** (LND-30, Erik asked 2026-12-20): 1080×1920, site design (white,
+  green accent, IBM Plex + Noto Sans Armenian). Text = the approved «## Story» block of `docs/ads.md`, read by the script
+  itself, so the picture cannot drift from it: title, one card per stage (label + big lesson count: 16 / 24 դաս), price
+  button «Դասը՝ 3 000 դրամից», «Առաջին 30 րոպեն՝ անվճար», then a green arrow over an empty spot for the link sticker.
+  Top and bottom 250 px stay clear of Instagram's buttons. Not on the site.
+- `uv run scripts/og.py story` renders it; `tests/test_ads.py::test_story_picture_shows_the_approved_text` (210 tests in
+  all): every approved line is in the frame's visible text, the sticker URL is `https://qabasics.com/hy/`, the PNG is
+  1080×1920. Seen failing when a word is dropped from the frame.
+- `docs/ads.md` «Posting the Story with the link»: Instagram's link sticker steps (only the sticker is tappable, not the
+  whole picture; any account, one link per Story; custom sticker text = new ad text → Erik approves), Highlights, where
+  to read taps and visits.
+
+### Changed
+- `scripts/og.py`: shared `page()` and `shoot()` for both images; colours as CSS variables from one `PALETTE` line (still
+  equal to `--accent`, tested). The three sharing previews render byte-for-byte the same as before.
+- `Tasks.md`: LND-30 moved from Backlog to Waiting (picture done; Erik's OK and the posting left); LND-27 — the Story is a
+  picture now, Erik films only the two Reels.
+
+The site did not change → no deploy.
+
 ## [1.14.3] - 2026-12-19
 
 ### Added

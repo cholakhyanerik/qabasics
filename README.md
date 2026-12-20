@@ -26,7 +26,7 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - Setup: `uv sync` · git hooks once per clone: `git config core.hooksPath .githooks`
 - Develop: `uv run flask --app app run --debug` → http://127.0.0.1:5000/hy/
 - Test: `uv run pytest` · Check: `uv run scripts/checks.py all`
-- Sharing previews: `uv run scripts/og.py` (after changing `meta.og`)
+- Sharing previews: `uv run scripts/og.py` (after changing `meta.og`) · Instagram Story picture: `uv run scripts/og.py story` → `docs/assets/story-hy.png`
 - Build: `uv run build.py` · Deploy: `npx wrangler@latest pages deploy site --project-name qabasics --branch main`
 - Dependencies: `uv add <pkg>` · `uv add --dev <pkg>` · `uv remove <pkg>` · `uv tree --outdated` · `uv lock --upgrade`
 
