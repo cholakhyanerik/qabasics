@@ -116,6 +116,7 @@ Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and t
 
 ### LND-31 · Local demo page for Reel 2 — a button whose request gets a real 500
 `Feature · P3 · Claude · before Reel 2 is filmed, if Erik wants his own page · ads`
+⏸ **Not now (Erik, 2026-12-23).** Come back to it when Erik is going to film Reel 2 (LND-27).
 Why: Reel 2 shows a real 500 in DevTools → Network, never edited in, and never on somebody else's real site
 (`docs/ads.md`). The live site is static (Cloudflare Pages) and must not get a broken endpoint.
 Done when: `scripts/demo_500.py` (stdlib `http.server`, no new package) serves one page on `127.0.0.1` whose button
