@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.15.7] - 2026-12-23
+
+### Changed
+- `uv.lock`: pygments 2.21.0 → 2.21.1 (a dependency of pytest, tests only). Everything else is already the latest.
+- `Tasks.md`: LND-16 and LND-30 say what was checked on 2026-12-23 and which numbers are still missing.
+
+The site did not change → no deploy.
+
 ## [1.15.6] - 2026-12-20
 
 ### Changed

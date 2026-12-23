@@ -1,6 +1,6 @@
 # Tasks — qabasics
 
-**Next free ID: LND-32** · Updated: 2026-12-20 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-32** · Updated: 2026-12-23 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
@@ -29,6 +29,7 @@ Done when:
       `https://qabasics.com/ru/articles/junior-qa-interview-questions/`, `https://qabasics.com/en/articles/junior-qa-interview-questions/`.
 - [ ] In a few days (from ~2026-12-21): Search Console → Indexing → Pages report, or a Google search `site:qabasics.com` —
       all 6 articles (and the 3 home pages) are indexed; any «Discovered / Crawled – currently not indexed» → note it here.
+      2026-12-23 (Claude): all 9 sitemap pages answer 200; indexing itself is visible only in Search Console → Erik looks.
 - [x] **LinkedIn post published 2026-12-19** (Erik): one short Armenian post on his own page, link
       https://qabasics.com/hy/, no prices; exact text with hashtags in `docs/posts.md` «Published».
 - [ ] **A week later (from ~2026-12-26):** Cloudflare Web Analytics (dashboard → Analytics & Logs → Web Analytics →
@@ -57,8 +58,8 @@ Done when:
       «Posting the Story with the link»).
 - [x] Added to a Highlight (Erik, 2026-12-20), so it stays on the profile.
 - [x] **TikTok Story posted 2026-12-20** (Erik) from the clean `story-hy.png`, with TikTok's Link sticker → `/hy/`.
-- [ ] Before it expires: viewers and link taps written here (taps only on a professional account; a personal one has
-      no Insights). Instagram — views: _not yet_ · link taps: _not yet_. TikTok — views: _not yet_.
+- [ ] Viewers and link taps written here (taps only on a professional account; a personal one has
+      no Insights). The Stories expired 2026-12-21 → whatever Erik saw or the apps still show; nothing left → write «unknown». Instagram — views: _not yet_ · link taps: _not yet_. TikTok — views: _not yet_.
 - [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com` and `tiktok.com`, from
       2026-12-20 → visits written here (Erik opens the dashboard). Instagram: _not yet checked_ · TikTok: _not yet checked_.
       Baseline before the Stories (Erik's screenshot, last 24 h to 2026-12-20 04:18, bots excluded, Erik's own visits
