@@ -4,6 +4,8 @@ paths:
   - "build.py"
   - "pyproject.toml"
   - ".claude/skills/deploy/**"
+trigger: model_decision
+description: "Cloudflare Pages, domain, DNS, response headers, cache, Web Analytics and their traps. Read before deploying or changing build.py, pyproject.toml, app/templates/_headers.txt or site/**."
 ---
 
 # Deploy: Cloudflare Pages, domain, headers (rules 9, 11, 16)

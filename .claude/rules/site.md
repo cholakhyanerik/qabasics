@@ -4,6 +4,8 @@ paths:
   - "build.py"
   - "tests/**"
   - "site/**"
+trigger: model_decision
+description: "Site: stack, design, languages, content, articles, speed, accessibility. Read before changing app/**, build.py, tests/** or anything visible on the pages."
 ---
 
 # Site: stack, design, languages, content, speed, accessibility (rules 3, 9, 14, 15)
@@ -55,7 +57,7 @@ paths:
 - Armenian terms as in the ad (`docs/ad.md`); English is plain and simple.
 - `scripts/checks.py` fails when a file exists in one language only.
 
-## Content (texts rule 18 + facts)
+## Content (`writing.md` + facts)
 - Order on the page: why read (for beginners who want to get into QA) → what you get (manual block, automation + AI block,
   interview prep) → what problem it solves (don't know where to start, fear of code) → format, prices, first 30 min free,
   language, how to get in touch.

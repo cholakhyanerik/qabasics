@@ -17,15 +17,17 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - `app/` — Flask app: models, views, `content/<lang>.json`, articles in `content/articles/<lang>/<slug>.json`, Jinja `templates/`, `static/`.
 - Pages: `/<lang>/` (landing) and `/<lang>/articles/<slug>/` (articles, same slug in every language).
 - `build.py` — freezes the site to `site/` (git-ignored); the app seeds its in-memory database from `app/content/`.
-- `tests/` — pytest. `scripts/checks.py` — guard rails (`all`, `session-start`, `post-edit`, `clean`).
+- `tests/` — pytest. `scripts/checks.py` — guard rails (`all`, `sync`, `session-start`, `post-edit`, `clean`).
 - `pyproject.toml`, `uv.lock`, `.python-version` — the uv project. `docs/` — ad text, allowed facts, ad image, Reels / Stories ad scripts (`ads.md`), social posts (`posts.md`: published log + drafts on hold).
 - `.githooks/pre-commit` — blocks personal data and rule breaks before every commit (the repo is public).
+- `CLAUDE.md` = `AGENTS.md` = `GEMINI.md` — one text of rules for Claude Code and Gemini (Antigravity); `.agents/` points Gemini to `.claude/`.
 - `.claude/` — rules, skills (`session-start`, `deps-check`, `finish-task`, `deploy`), agents (`site-reviewer`, `translator`), hooks.
 
 ## Use (uv only)
 - Setup: `uv sync` · git hooks once per clone: `git config core.hooksPath .githooks`
 - Develop: `uv run flask --app app run --debug` → http://127.0.0.1:5000/hy/
 - Test: `uv run pytest` · Check: `uv run scripts/checks.py all`
+- Make the rules files and subagent twins equal: `uv run scripts/checks.py sync [CLAUDE.md]`
 - Sharing previews: `uv run scripts/og.py` (after changing `meta.og`) · Instagram Story picture: `uv run scripts/og.py story` → `docs/assets/story-hy.png`
 - Build: `uv run build.py` · Deploy: `npx wrangler@latest pages deploy site --project-name qabasics --branch main`
 - Dependencies: `uv add <pkg>` · `uv add --dev <pkg>` · `uv remove <pkg>` · `uv tree --outdated` · `uv lock --upgrade`

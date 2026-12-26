@@ -1,5 +1,8 @@
 # qabasics — landing page for Erik's QA lessons
 
+`CLAUDE.md` (Claude Code), `AGENTS.md` and `GEMINI.md` (Gemini in Antigravity) are **one text**, byte for byte: edit any
+of them, and a hook copies it to the other two. "The agent" is whichever of the two is working.
+
 **qabasics** (live at https://qabasics.com since 2026-12-18, version 1.0) is a one-page site for Erik Cholakhyan's paid
 QA lessons (manual testing, automation and AI; online; AM / RU). The page explains what students will learn, the format
 and prices, and how to sign up: phone, Telegram, email or the list.am ad (list.am forbids links from ads to sites → traffic: search + one LinkedIn post (2026-12-19); Reels / Stories and Google Ads postponed; full posts on hold).
@@ -27,10 +30,10 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
 4. **New code must not break old code.** After every change: `uv run pytest`, `uv run build.py`,
    `uv run scripts/checks.py all`, and open the page in the three languages. Why: the link is in a live ad.
 5. **`Tasks.md` is the board.** Jira-style cards (`LND-<n>`), as small as possible (≤ one session). Every session: update,
-   improve, delete done cards. It holds everything needed for version 1.0. Why: one current list of what to do next.
+   improve, delete done cards. Why: one current list, so either agent continues where the last session stopped.
 6. **Fix bugs now; ideas become cards.** A bug found during a task is fixed in the same session; new tasks and improvements
    go to `Tasks.md`. Why: no known bugs left lying around.
-7. **After every task: CHANGELOG, VERSION, README, CLAUDE.md** — all in English (skill `finish-task`); `VERSION` and
+7. **After every task: CHANGELOG, VERSION, README and this file** — all in English (skill `finish-task`); `VERSION` and
    `pyproject.toml` `version` stay equal. Why: docs never lag.
 8. **Commit and push after every task, without asking** (`gh` is logged in; remote `origin` = the public repo above).
    Conventional Commits with scope `site`, e.g. `feat(site): …`; never `--no-verify`. Why: nothing gets lost.
@@ -47,25 +50,43 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
 12. **Autonomy.** Rely on yourself: don't ask and wait, don't hand work to Erik. If something is unclear, pick the most
     reasonable option, note the decision and why (card or CHANGELOG), and continue. Only Erik: buying the domain, paying,
     logging in to Cloudflare, approving the published text.
-13. **Subagents, hooks, skills** live in `.claude/`. Agents use `model: inherit` and no `effort` field, so they run on the
-    model and effort Erik chose for the session.
+13. **Subagents, hooks, skills** live in `.claude/`, for both agents (next section). Use them, and add one when a job repeats.
+    Subagents use `model: inherit` and no `effort` field, so they run on the model and effort Erik chose for the session.
 14. **Three languages by default: AM, RU, EN.** Every visible string exists in all three (one template, texts in
     `app/content/<lang>.json`, built to `site/hy|ru|en/`); `checks.py` and the tests fail on a missing one. Armenian is the
     default. Why: Armenian and Russian-speaking students, plus the world.
 15. **Follow the project design** (`.claude/rules/site.md`: IBM Plex + an Armenian-capable fallback, green accent, calm
     cards). Improve UI/UX within that design when possible; never restyle.
 16. **Web = Cloudflare.** Hosting on Cloudflare Pages (project `qabasics`), domain `qabasics.com` in Cloudflare Registrar (Erik's, auto-renew).
-17. **CLAUDE.md stays short:** about 200 lines, 400 at most (`checks.py` fails above 400). Only these rules, the architecture
-    and pointers; details go to `.claude/rules/*.md` with mandatory `paths:` frontmatter (no `@import`); history goes to
-    CHANGELOG and git; README uses short lists. Why: this file loads every session.
+17. **This file stays short:** about 200 lines, 400 at most, and under 24,000 bytes (Antigravity cuts off the rest); `checks.py`
+    fails above that. Only these rules, the architecture and pointers. Details, new features and traps go to `.claude/rules/*.md`
+    with a header for both agents: `paths:` (Claude Code), `trigger: model_decision` + `description` (Antigravity); no `@import`.
+    History goes to CHANGELOG and git; README uses short lists. Why: this file loads every session, and rules in a long file
+    are followed worse.
 18. **Microsoft Store:** Erik already has a Microsoft Store developer account with a published app. Not needed for v1.0;
     if a Store app or listing ever links to this site, reuse that account (never create a new one).
-19. **uv (Astral) for everything Python — mandatory** (Erik, 2026-12-18): `uv init`, `uv add` / `uv add --dev`, `uv remove`,
+19. **Best practices of the language, always.** Python: type hints, `pathlib`, small functions, specific exceptions, explicit
+    UTF-8, SQLAlchemy 2 style, comments that say why; pytest fixtures and parametrisation; semantic HTML, ES modules.
+    **uv (Astral) for everything Python — mandatory** (Erik, 2026-12-18): `uv init`, `uv add` / `uv add --dev`, `uv remove`,
     `uv sync`, `uv lock`, `uv run`, `uv tree`, `uv python pin`. Never `pip`, `python -m venv`, `requirements.txt` or a bare
     `python` for project code; hooks call `uv run` too. Why: one fast tool, one lock file, the same env everywhere.
 
 **Texts** (`.claude/rules/writing.md`): short, clear, human, about what the student gets — why read → what you get → what
 problem it solves → format, price, contact. Facts only from `docs/facts.md`, topics and prices only from `docs/ad.md`.
+
+## Two agents, one setup
+
+Erik switches between Claude Code and Gemini, and work must go on from the same place. Everything exists once, in `.claude/`;
+`.agents/` only points there, so what one agent improves, the other gets at once. Details: `.claude/rules/agents.md`.
+
+- **Never put rules or skills into `.agents/`:** write them to `.claude/rules/` and `.claude/skills/` (the checks refuse the other place).
+- **Subagents:** edit `.claude/agents/<name>.md`; `.agents/agents/` is generated from it (`uv run scripts/checks.py sync`).
+- **Before changing a file, read the rules file that covers it.** Claude Code loads it by itself; Gemini sees path and description and opens it.
+- **Memory is one for both:** Claude Code's memory folder of this project, outside this public repo (the SessionStart hook tells Gemini
+  the path). Read its index `MEMORY.md` and the notes that fit the task. A fact that outlives the session and is not in the repo → a note
+  there: one fact per file, header `name`, `description`, `metadata: type` (user, feedback, project, reference), plus a line in
+  `MEMORY.md`. Update a note instead of adding a second one. Work state is not memory: it goes to `Tasks.md` and CHANGELOG.
+- **Starting after the other agent:** `git status` first; finish and commit what it left.
 
 ## Architecture
 
@@ -78,15 +99,16 @@ problem it solves → format, price, contact. Facts only from `docs/facts.md`, t
 | `docs/` | `content.<lang>.md` (page texts, RU = source), `ad.md` (live ad text, prices), `facts.md` (allowed facts about Erik), `posts.md` (social posts: «Published» = exact texts that went out, full drafts on hold; `tests/test_content.py`), `ads.md` (Reels / Stories scripts and ad channels, LND-27–29; texts approved, launch postponed; `tests/test_ads.py` = prices, lesson counts, Telegram), `assets/og-source.png` (ad image), `assets/story-hy.png` (Story picture, LND-30) |
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
 | `scripts/og.py` | Renders with headless Chrome / Edge (stdlib): the 1200×630 sharing previews per language; `story` → the 1080×1920 Instagram Story `docs/assets/story-hy.png` from the approved Story text in `docs/ads.md` |
-| `scripts/checks.py` | Guard rails (stdlib): CLAUDE.md size, rules frontmatter, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |
+| `scripts/checks.py` | Guard rails (stdlib) and `sync` for both agents: three equal rules files, their size, headers, subagent twins, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |
 | `.githooks/` | `pre-commit` → `checks.py pre-commit` (set once: `git config core.hooksPath .githooks`) |
 | `Tasks.md` | Task board (`LND-<n>` cards) up to version 1.0 |
-| `.claude/` | Rules, skills, agents, hook config |
+| `.claude/` · `.agents/` | Rules, skills, agents, hook config (the only source) · pointers for Antigravity |
 | `README.md` · `CHANGELOG.md` · `VERSION` | Docs and history (English) |
 
 ## Where the details are
 
-- **Rules** (`.claude/rules/`, loaded by path): `site` (stack, design, i18n, content, performance, a11y), `writing` (texts), `deploy` (Cloudflare Pages, domain, headers).
+- **Rules** (`.claude/rules/`, loaded by path): `site` (stack, design, i18n, content, performance, a11y), `writing` (texts), `deploy` (Cloudflare Pages, domain, headers),
+  `agents` (setup for Claude Code and Gemini, its traps).
 - **Skills** (`.claude/skills/`): `session-start`, `deps-check`, `finish-task`, `deploy`.
 - **Agents** (`.claude/agents/`): `site-reviewer` (read-only: security, personal data, stack, text rule, design, a11y), `translator` (AM / RU / EN parity).
-- **Hooks** (`.claude/settings.json`): SessionStart and PostToolUse → `uv run scripts/checks.py`; git `pre-commit` → `.githooks/`.
+- **Hooks** (`.claude/settings.json`, `.agents/hooks.json`): SessionStart and PostToolUse → `uv run scripts/checks.py`; git `pre-commit` → `.githooks/`.

@@ -2,6 +2,26 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.16.0] - 2026-12-26
+
+The project now works the same way in Claude Code and in Gemini (Antigravity).
+
+### Added
+- `AGENTS.md` and `GEMINI.md`: the same text as `CLAUDE.md`, byte for byte; the post-edit hook copies an edit of any of them to the other two.
+- `.agents/`: pointers for Antigravity — rules and skills are read from `.claude/`, hooks call the same `checks.py`, subagents are
+  generated from `.claude/agents/`. One memory for both agents, outside this public repo.
+- `scripts/checks.py`: `sync` mode, `agy` hook format, checks of the three rules files, headers, twins and the 24,000-byte limit;
+  `tests/test_agents.py`. `.claude/rules/agents.md`: the setup and Antigravity's traps.
+
+### Changed
+- Rule 19 = Erik's common rule «best practices of the language»; uv for everything Python stays mandatory inside it.
+- Every rules file has a header for both agents (`trigger: model_decision` and `description` next to `paths:`).
+
+### Removed
+- Skill `session-start`: the reminder to buy the domain (bought 2026-12-18).
+
+The site did not change → no deploy.
+
 ## [1.15.7] - 2026-12-23
 
 ### Changed

@@ -2,6 +2,8 @@
 paths:
   - "app/**"
   - "docs/**"
+trigger: model_decision
+description: "How every text for students is written: short, clear, human, order, truth first. Read before changing visible texts in app/** or anything in docs/**."
 ---
 
 # Texts for people: short, clear, human — what the reader gets

@@ -1,0 +1,15 @@
+{
+  "site-checks": {
+    "SessionStart": [
+      { "type": "command", "command": "uv run --project .. ../scripts/checks.py session-start agy", "timeout": 30 }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          { "type": "command", "command": "uv run --project .. ../scripts/checks.py post-edit agy", "timeout": 30 }
+        ]
+      }
+    ]
+  }
+}

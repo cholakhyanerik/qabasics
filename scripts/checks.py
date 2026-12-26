@@ -1,11 +1,15 @@
-"""Guard rails for qabasics (stdlib only; run with `uv run scripts/checks.py <mode>`).
+"""Guard rails for qabasics, for both agents: Claude Code and Gemini in Antigravity.
 
-Modes:
-  session-start  versions vs CLAUDE.md (rule 1), open cards, then the same checks as `all` (warnings only)
-  post-edit      run by the PostToolUse hook: errors -> exit 2 so Claude fixes them
-  all            CLAUDE.md size (rule 17), rules frontmatter, personal data in app/ + site/ (rule 9), AM/RU/EN parity (rule 14)
-  pre-commit     git hook: like `all`, but the personal-data scan covers every file in the repo (it is public)
-  clean          delete junk (rule 10)
+Stdlib only; run with `uv run scripts/checks.py <mode>`. Modes:
+  session-start [agy]  versions vs CLAUDE.md (rule 1), open cards, then the same checks as `all` (warnings only)
+  post-edit [agy]      PostToolUse hook, JSON on stdin: sync the edited rules file or subagent, then the checks; errors go back to the agent
+  sync [CLAUDE.md]     copy the named (default: newest) rules file over the other two, rebuild the subagent twins
+  all                  the agents' setup (rules 13, 17), personal data in app/ + site/ (rule 9), AM/RU/EN parity (rule 14)
+  pre-commit           git hook: like `all`, but the personal-data scan covers every file in the repo (it is public)
+  clean                delete junk (rule 10)
+
+`agy` = called by Antigravity: it reads JSON from stdout and needs exit code 0. Everything the agents share lives once, in `.claude/`;
+`.agents/` only points there (`.claude/rules/agents.md`).
 """
 from __future__ import annotations
 
@@ -21,7 +25,17 @@ SITE = ROOT / "site"
 APP = ROOT / "app"
 SKIP_DIRS = {".venv", "node_modules", ".wrangler", ".git"}
 LANGS = ("hy", "ru", "en")
+RULE_FILES = ("CLAUDE.md", "AGENTS.md", "GEMINI.md")  # one text, byte for byte (rule 17)
 SOFT_LIMIT, HARD_LIMIT = 200, 400
+HARD_BYTES = 24_000  # Antigravity cuts a rules file off here
+AGY = ROOT / ".agents"
+# Claude Code tool -> Antigravity tools. An unknown name can hang a subagent, so a twin gets only names from here.
+AGY_TOOLS = {
+    "Read": ("read_file",), "Grep": ("read_file", "run_command"), "Glob": ("read_file", "run_command"),
+    "Write": ("write_file",), "Edit": ("edit_file",),
+    "Bash": ("run_command", "manage_task"), "PowerShell": ("run_command", "manage_task"),
+    "WebSearch": ("search_web",), "WebFetch": ("search_web", "run_command"),
+}
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".txt", ".xml", ".md", ".svg", ""}
 JUNK_DIRS = {"__pycache__", ".pytest_cache"}
 JUNK_SUFFIXES = {".pyc", ".tmp", ".bak"}
@@ -68,23 +82,157 @@ def personal_hits(text: str) -> list[tuple[str, str]]:
     return [(what, m.group(0)) for what, rx in PERSONAL.items() for m in rx.finditer(text) if not is_published(what, m.group(0))]
 
 
-def claude_md() -> tuple[list[str], list[str]]:
-    path = ROOT / "CLAUDE.md"
-    if not path.exists():
-        return ["CLAUDE.md is missing"], []
-    n = len(path.read_text(encoding="utf-8").splitlines())
-    if n > HARD_LIMIT:
-        return [f"CLAUDE.md has {n} lines (limit {HARD_LIMIT}): move details to .claude/rules/"], []
+def rule_files() -> tuple[list[str], list[str]]:
+    """CLAUDE.md = AGENTS.md = GEMINI.md, within the limits of both agents (rule 17)."""
+    texts = {name: (ROOT / name).read_bytes() if (ROOT / name).exists() else None for name in RULE_FILES}
+    if missing := [name for name, text in texts.items() if text is None]:
+        return [f"{', '.join(missing)} missing: uv run scripts/checks.py sync"], []
+    if len(set(texts.values())) > 1:
+        return ["CLAUDE.md, AGENTS.md and GEMINI.md differ, but they are one text: compare them, then "
+                "uv run scripts/checks.py sync <the right one>"], []
+    text = texts["CLAUDE.md"]
+    n, size = len(text.splitlines()), len(text)
+    if n > HARD_LIMIT or size > HARD_BYTES:
+        return [f"CLAUDE.md has {n} lines, {size} bytes (limits {HARD_LIMIT} and {HARD_BYTES}): move details to .claude/rules/"], []
     return [], [f"CLAUDE.md has {n} lines (target <= {SOFT_LIMIT})"] if n > SOFT_LIMIT else []
 
 
-def rules_frontmatter() -> list[str]:
+def staged_rule_files() -> list[str]:
+    """The commit itself must hold three equal files, not only the working tree."""
+    out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-s", "--", *RULE_FILES], capture_output=True, text=True).stdout
+    blobs = [line.split()[1] for line in out.splitlines()]
+    equal = len(blobs) == len(RULE_FILES) and len(set(blobs)) == 1
+    return [] if equal else ["CLAUDE.md, AGENTS.md and GEMINI.md would be committed with different texts: stage all three (rule 17)"]
+
+
+def mirror_rules(name: str) -> list[str]:
+    """Copy rules file `name` over the other two; return the names that were different."""
+    text, changed = (ROOT / name).read_bytes(), []
+    for other in RULE_FILES:
+        target = ROOT / other
+        if not target.exists() or target.read_bytes() != text:
+            target.write_bytes(text)
+            changed.append(other)
+    return changed
+
+
+def frontmatter(path: Path) -> dict[str, str]:
+    """Top-level keys of the YAML header; lines of a nested list are joined with newlines."""
+    m = re.match(r"---\r?\n(.*?)\r?\n---", path.read_text(encoding="utf-8"), re.S)
+    fields: dict[str, str] = {}
+    key = ""
+    for line in m[1].splitlines() if m else ():
+        if top := re.match(r"([A-Za-z][\w-]*):\s*(.*)", line):
+            key = top[1]
+            fields[key] = top[2].strip()
+        elif key:
+            fields[key] += "\n" + line.strip()
+    return {k: v.strip() for k, v in fields.items()}
+
+
+def headers() -> list[str]:
+    """Rules and skills need a header that both agents load; a wrong one is dropped without a word (rule 17)."""
     errors = []
-    for path in sorted((ROOT / ".claude" / "rules").glob("*.md")):
-        head = path.read_text(encoding="utf-8").split("---", 2)
-        if len(head) < 3 or head[0].strip() or "paths:" not in head[1]:
-            errors.append(f"{path.relative_to(ROOT)}: needs `paths:` frontmatter (rule 17)")
+    for path in sorted((ROOT / ".claude" / "rules").rglob("*.md")):
+        head = frontmatter(path)
+        if not head.get("paths") or head.get("trigger") != "model_decision" or not head.get("description"):
+            errors.append(f"{path.relative_to(ROOT).as_posix()}: the header needs `paths:` (Claude Code), `trigger: model_decision` "
+                          "and a `description` naming the files it covers (Antigravity) (rule 17)")
+    for path in sorted((ROOT / ".claude" / "skills").glob("*/SKILL.md")):
+        head = frontmatter(path)
+        if head.get("name") != path.parent.name or not head.get("description"):
+            errors.append(f"{path.relative_to(ROOT).as_posix()}: the header needs `name: {path.parent.name}` and a `description`")
     return errors
+
+
+def agent_twin(source: Path) -> str:
+    """Antigravity version of a Claude Code subagent: its own header and a pointer to the same instructions (rule 13)."""
+    head, rel = frontmatter(source), source.relative_to(ROOT).as_posix()
+    granted = [name.strip() for name in head["tools"].split(",")] if head.get("tools") else list(AGY_TOOLS)
+    tools = dict.fromkeys([name for tool in granted for name in AGY_TOOLS.get(tool, ())] + ["send_message"])
+    description = head["description"]
+    if not description.startswith('"'):
+        description = json.dumps(description, ensure_ascii=False)
+    body = [f"Read `{rel}` first, in full, and do exactly what it says below its header (the header belongs to Claude Code).",
+            "Where it says Grep or Glob, use `git grep` and `git ls-files` through `run_command`."]
+    if not {"Write", "Edit"} & set(granted):
+        body.append("You only read: change no project file.")
+    body.append("Do not commit, deploy or send anything.")
+    return "\n".join([
+        "---", f"name: {head['name']}", f"description: {description}", "tools:", *(f"  - {name}" for name in tools),
+        "model: inherit", "mainAgent: false", "subagent: true", "---", "",
+        f"<!-- Generated from {rel} by `uv run scripts/checks.py sync`: edit that file, not this one. -->", "", *body, ""])
+
+
+def agent_sources() -> list[Path]:
+    return sorted((ROOT / ".claude" / "agents").glob("*.md"))
+
+
+def write_twins() -> list[str]:
+    changed = []
+    for source in agent_sources():
+        target, text = AGY / "agents" / source.name, agent_twin(source).encode()
+        if not target.exists() or target.read_bytes() != text:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(text)
+            changed.append(target.relative_to(ROOT).as_posix())
+    return changed
+
+
+def agy_dir() -> list[str]:
+    """`.agents/` only points to `.claude/`: a file written there would be invisible to Claude Code (rule 13)."""
+    errors = []
+    for name in ("rules.json", "skills.json", "hooks.json"):
+        try:
+            json.loads((AGY / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            errors.append(f".agents/{name}: {e}")
+    for name in ("rules", "skills"):
+        if any((AGY / name).rglob("*.md")):
+            errors.append(f".agents/{name}/ holds files Claude Code cannot see: move them to .claude/{name}/")
+    sources = {path.name: path for path in agent_sources()}
+    twins = {path.name: path for path in (AGY / "agents").glob("*.md")}
+    if orphans := sorted(twins.keys() - sources.keys()):
+        errors.append(f".agents/agents/ has {', '.join(orphans)} without a source: write the agent in .claude/agents/ or delete the twin")
+    if stale := [n for n, path in sources.items() if n not in twins or twins[n].read_bytes() != agent_twin(path).encode()]:
+        errors.append(f".agents/agents/ is out of date for {', '.join(stale)}: uv run scripts/checks.py sync")
+    return errors
+
+
+def sync(name: str | None = None) -> int:
+    name = name or max((n for n in RULE_FILES if (ROOT / n).exists()), key=lambda n: (ROOT / n).stat().st_mtime_ns)
+    if name not in RULE_FILES:
+        print(f"not a rules file: {name} (one of {', '.join(RULE_FILES)})", file=sys.stderr)
+        return 1
+    changed = mirror_rules(name) + write_twins()
+    print(f"updated from {name} and .claude/agents: {', '.join(changed)}" if changed else "already in sync")
+    return 0
+
+
+def sync_edited(agy: bool) -> list[str]:
+    """PostToolUse: carry the file that was just written over to the other agent; return what changed."""
+    try:
+        event = json.load(sys.stdin)
+        args = event["toolCall"]["args"] if agy else event["tool_input"]
+        parts = Path(event.get("cwd") or ROOT, args["Path" if agy else "file_path"]).resolve().relative_to(ROOT).parts
+    except (ValueError, KeyError, TypeError):  # not a file of this project
+        return []
+    match parts:
+        case (name,) if name in RULE_FILES:
+            return mirror_rules(name)
+        case (".claude", "agents", _):
+            return write_twins()
+    return []
+
+
+def shared_memory() -> str:
+    """Where both agents keep their notes: Claude Code's folder for this project, outside the (public) repo."""
+    folder = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(ROOT)) / "memory"
+    index = folder / "MEMORY.md"
+    text = index.read_text(encoding="utf-8").strip() if index.exists() else "(no notes yet)"
+    return (f"Memory shared with Claude Code: {folder.as_posix()}. Open the notes that fit the task and write new facts there too "
+            "(format: CLAUDE.md, «Two agents, one setup»), never into this public repo. Notes were true when written: check a file "
+            f"or flag they name before relying on it. Index, MEMORY.md:\n\n{text}")
 
 
 def public_files() -> list[Path]:
@@ -170,23 +318,37 @@ def clean() -> int:
     return 0
 
 
-def main(mode: str) -> int:
+def main(mode: str, arg: str | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     if mode == "clean":
         return clean()
-    md_err, md_warn = claude_md()
-    errors = md_err + rules_frontmatter() + personal_data(whole_repo=(mode == "pre-commit")) + lang_parity()
+    if mode == "sync":
+        return sync(arg)
+    agy, tag, lines = arg == "agy", "[site-checks]", []
+    synced = sync_edited(agy) if mode == "post-edit" else []
+    md_err, md_warn = rule_files()
+    errors = md_err + headers() + agy_dir() + personal_data(whole_repo=(mode == "pre-commit")) + lang_parity()
+    errors += staged_rule_files() if mode == "pre-commit" else []
     warnings = md_warn + (versions() if mode == "session-start" else [])
-    tag = "[site-checks]"
     if mode == "session-start":
-        print(f"{tag} Python {version(sys.executable)} | Node {version('node')} | uv {version('uv')} | open cards in Tasks.md: {open_cards()}")
-    for w in warnings:
-        print(f"{tag} warning: {w}")
-    for e in errors:
-        print(f"{tag} ERROR: {e}", file=sys.stderr if mode == "post-edit" else sys.stdout)
+        lines.append(f"{tag} Python {version(sys.executable)} | Node {version('node')} | uv {version('uv')} | open cards in Tasks.md: {open_cards()}")
+    lines += [f"{tag} synced: {name}" for name in synced]
+    lines += [f"{tag} warning: {w}" for w in warnings]
+    lines += [f"{tag} ERROR: {e}" for e in errors]
     if not errors and not warnings:
-        print(f"{tag} all checks OK")
+        lines.append(f"{tag} all checks OK")
+    text = "\n".join(lines)
+    if agy:
+        if mode == "session-start":
+            answer = {"injectSteps": [{"systemMessage": {"systemMessage": f"{text}\n\n{shared_memory()}"}}]}
+        else:  # PostToolUse can only replace the tool result, so the errors go there
+            answer = {"overwriteResult": f"The file is written, but fix this now:\n{text}"} if errors else {}
+        print(json.dumps(answer))
+        return 0
+    print(text, file=sys.stderr if errors and mode == "post-edit" else sys.stdout)
     return 2 if errors and mode == "post-edit" else (1 if errors and mode in ("all", "pre-commit") else 0)
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "all"))
+    sys.exit(main(*sys.argv[1:3]) if len(sys.argv) > 1 else main("all"))
