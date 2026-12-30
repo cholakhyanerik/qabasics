@@ -42,7 +42,7 @@ Done when:
       host and path show how many people come from the ads and from the articles.
 - [x] Yandex Webmaster: `https://qabasics.com` verified 2026-12-30 (Erik, TXT record `yandex-verification: …` in Cloudflare DNS).
 - [ ] Yandex Webmaster (Erik): Indexing → Sitemap files → add `https://qabasics.com/sitemap.xml`; Indexing → Reindex pages →
-      the 9 URLs from the sitemap. A week later: Indexing → Pages in search → how many of the 9 are in Yandex.
+      the 9 URLs from the sitemap. A week later: Indexing → Searchable pages → how many of the 9 are in Yandex.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] ⏸ **On hold (Erik, 2026-12-19):** the full posts from `docs/posts.md` (AM / RU / EN, with prices) on Erik's other
