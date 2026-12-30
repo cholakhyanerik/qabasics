@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [Unreleased]
+
+### Added
+- Private copy of the git-ignored files and the agents' memory on Erik's Google Drive: `check` at session start, `save` at the end,
+  `restore` on a new computer (`CLAUDE.md`, skills `session-start` and `finish-task`).
+
+The site did not change → no deploy.
+
 ## [1.16.1] - 2026-12-30
 
 ### Added

@@ -88,6 +88,22 @@ Erik switches between Claude Code and Gemini, and work must go on from the same 
   `MEMORY.md`. Update a note instead of adding a second one. Work state is not memory: it goes to `Tasks.md` and CHANGELOG.
 - **Starting after the other agent:** `git status` first; finish and commit what it left.
 
+## Private copy on Erik's Google Drive
+
+What git ignores and the agents' memory have a private copy in `dev/qabasics` on Erik's Google Drive. One script for all projects
+makes it; it lies beside the copies. From the root of this project:
+
+```bash
+uv run --no-project python "G:/My Drive/dev/private_sync.py" check .     # or: save, restore
+```
+
+- **Start of a session: `check`**, before anything creates files here. Files are missing because the computer is new → `restore`.
+- **End of a session: `save`**, if those files or the memory changed. Its last line goes into the report.
+- An error, or no Drive (then the script can't be opened)? Say so in the report. On another computer the letter may differ, and the
+  folder may be called «Мой диск».
+- Erik wants this copy. Never print what is in the files, never commit them (this repo is public), never share the folder.
+- Not in it: `site/`, which `uv run build.py` makes again.
+
 ## Architecture
 
 | Path | Purpose |

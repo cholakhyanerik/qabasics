@@ -17,5 +17,6 @@ description: Definition of done for every qabasics task — Tasks.md, CHANGELOG,
 5. **Commit + push, no questions (rule 8):** in this repo: `git add -A`, `git status --short` (no personal files — the repo is
    public), Conventional Commit with scope `site` (Claude Code adds its `Co-Authored-By` line), `git push`.
    A hook failure → fix the cause, never `--no-verify`. Files written from Python: `newline="\n"` (LF only).
-6. **Cleanup (rule 10):** `uv run scripts/checks.py clean`; delete scratch files.
-7. **Tell Erik in Russian**, 2–4 lines: what was done, the link if deployed, what is next.
+6. **Cleanup (rule 10):** `uv run scripts/checks.py clean`; delete scratch files. Git-ignored files or the memory changed in this
+   session → `save` the private copy (CLAUDE.md).
+7. **Tell Erik in Russian**, 2–4 lines: what was done, the link if deployed, the result of `save`, what is next.
