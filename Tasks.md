@@ -1,6 +1,6 @@
 # Tasks — qabasics
 
-**Next free ID: LND-32** · Updated: 2026-12-26 · Card line: `Type · Priority · Assignee · Due · Labels`
+**Next free ID: LND-32** · Updated: 2026-12-30 · Card line: `Type · Priority · Assignee · Due · Labels`
 Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
 **Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
 Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
@@ -40,6 +40,9 @@ Done when:
       Visits from LinkedIn to `/hy/`, 2026-12-19 – 2026-12-26: _not yet checked_.
 - [ ] After the ads go out (LND-27, LND-28): Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer
       host and path show how many people come from the ads and from the articles.
+- [ ] Yandex Webmaster (Erik added `https://qabasics.com` on 2026-12-30): the TXT record `yandex-verification: …` is in
+      Cloudflare DNS and public resolvers see it (2026-12-30) → Erik clicks **Verify**, then Indexing → Sitemap files →
+      `https://qabasics.com/sitemap.xml`.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] ⏸ **On hold (Erik, 2026-12-19):** the full posts from `docs/posts.md` (AM / RU / EN, with prices) on Erik's other

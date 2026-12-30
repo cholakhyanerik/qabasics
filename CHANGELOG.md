@@ -2,6 +2,14 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.16.1] - 2026-12-30
+
+### Added
+- Cloudflare DNS: TXT record `yandex-verification: …` for Yandex Webmaster; `deploy.md` says to keep it, LND-16 has the
+  remaining steps (Verify, sitemap).
+
+The site did not change → no deploy.
+
 ## [1.16.0] - 2026-12-26
 
 The project now works the same way in Claude Code and in Gemini (Antigravity).
