@@ -41,8 +41,10 @@ Done when:
 - [ ] After the ads go out (LND-27, LND-28): Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer
       host and path show how many people come from the ads and from the articles.
 - [x] Yandex Webmaster: `https://qabasics.com` verified 2026-12-30 (Erik, TXT record `yandex-verification: …` in Cloudflare DNS).
-- [ ] Yandex Webmaster (Erik): Indexing → Sitemap files → add `https://qabasics.com/sitemap.xml`; Indexing → Reindex pages →
-      the 9 URLs from the sitemap. A week later: Indexing → Searchable pages → how many of the 9 are in Yandex.
+- [x] Yandex Webmaster: sitemap `https://qabasics.com/sitemap.xml` added 2026-12-30 (Erik). Yandex's notice that day: the file
+      stays in «Processing queue» even after it is processed, recrawl and delete are off → don't submit it again.
+- [ ] Yandex Webmaster (Erik): Indexing → Reindex pages → the 9 URLs from the sitemap.
+- [ ] From ~2027-01-06: Yandex Webmaster → Indexing → Searchable pages → how many of the 9 are in Yandex.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
 - [ ] ⏸ **On hold (Erik, 2026-12-19):** the full posts from `docs/posts.md` (AM / RU / EN, with prices) on Erik's other
