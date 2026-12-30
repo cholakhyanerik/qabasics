@@ -43,7 +43,7 @@ Done when:
 - [x] Yandex Webmaster: `https://qabasics.com` verified 2026-12-30 (Erik, TXT record `yandex-verification: …` in Cloudflare DNS).
 - [x] Yandex Webmaster: sitemap `https://qabasics.com/sitemap.xml` added 2026-12-30 (Erik). Yandex's notice that day: the file
       stays in «Processing queue» even after it is processed, recrawl and delete are off → don't submit it again.
-- [ ] Yandex Webmaster (Erik): Indexing → Reindex pages → the 9 URLs from the sitemap.
+- [x] Yandex Webmaster: all 9 URLs sent in Indexing → Reindex pages on 2026-12-30 (Erik), status «In queue»; limit 150 URLs a day.
 - [ ] From ~2027-01-06: Yandex Webmaster → Indexing → Searchable pages → how many of the 9 are in Yandex.
 - [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
       (tells Bing and Yandex via IndexNow when a page changes).
