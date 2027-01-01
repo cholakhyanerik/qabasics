@@ -2,6 +2,23 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.16.3] - 2027-01-01
+
+The project comes up on a clean computer by the README; checked on the reinstalled laptop.
+
+### Added
+- `README.md`: section «Clean computer» — programs and versions, commands in order, how to check that everything works.
+- Rule 20 (Erik, 2027-01-01) in `CLAUDE.md` = `AGENTS.md` = `GEMINI.md`: this section stays current, where new projects live, what counts as
+  a copy, databases with other people's data stay outside the project folder. Skills `session-start`, `deps-check`, `finish-task` and `deploy`
+  follow it.
+- `scripts/checks.py` (`all`, `session-start`): an error while the git hooks are off in a clone; until now it said «all checks OK».
+
+### Fixed
+- **A fresh clone on Windows did not work.** Git for Windows writes CRLF by default, so `checks.py` and the commit hook failed («twins out of
+  date»), and CSS / JS got other `?v=` hashes than the live site. The new `.gitattributes` keeps LF everywhere.
+
+The site did not change: a build on the reinstalled laptop equals the live one byte for byte → no deploy.
+
 ## [1.16.2] - 2027-01-01
 
 ### Changed

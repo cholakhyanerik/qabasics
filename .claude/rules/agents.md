@@ -29,7 +29,9 @@ description: "Setup for both agents, Claude Code and Gemini in Antigravity: rule
 - **The memory is outside the repo** because the repo is public. Folder: `~/.claude/projects/<path of this folder, every character except
   letters and digits as "-">/memory/`. Never write its exact path or its notes into a file here.
 - **Checks** (`checks.py`, tests in `tests/test_agents.py`): three equal files (in the commit too), ≤ 400 lines and ≤ 24,000 bytes; headers of
-  rules and skills; twins up to date; no rules or skills in `.agents/`.
+  rules and skills; twins up to date; no rules or skills in `.agents/`; git hooks switched on (`all`, `session-start`: a clone comes with them off).
+- **Twins «out of date» right after cloning** = the files came with CRLF. `.gitattributes` prevents it (Git for Windows sets `core.autocrlf=true`;
+  found on the reinstalled laptop, 2027-01-01): don't remove it, and don't «fix» this with `sync`.
 
 ## Antigravity traps (CLI 1.6.4, 2026-12-26)
 - `trigger: glob` does nothing → every rule has `trigger: model_decision`, and its `description` names the files it covers.

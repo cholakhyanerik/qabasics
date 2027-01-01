@@ -14,7 +14,7 @@ Angular, React, Vue or other front-end frameworks.** The Flask app is frozen to 
 Everything here is public — never write private notes, personal data or anything about Erik beyond `docs/facts.md`.
 Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (what the site may say about Erik).
 
-## Project rules (1–19)
+## Project rules (1–20)
 
 1. **Language version = system version.** The project runs on the system Python (now 3.15.3, `.python-version`); Node
    (now 26.15.1) only runs `npx wrangler`. When the system version changes: `uv python pin <new>`, update `requires-python`,
@@ -73,6 +73,13 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
     **uv (Astral) for everything Python — mandatory** (Erik, 2026-12-18): `uv init`, `uv add` / `uv add --dev`, `uv remove`,
     `uv sync`, `uv lock`, `uv run`, `uv tree`, `uv python pin`. Never `pip`, `python -m venv`, `requirements.txt` or a bare
     `python` for project code; hooks call `uv run` too. Why: one fast tool, one lock file, the same env everywhere.
+20. **A clean computer needs no guessing.** `README.md` has the section «Clean computer»: programs and versions, commands in
+    order (clone, `restore`, dependencies, start), how to check that everything works; no secrets. A new program, version or
+    step → change that section in the same session. A new project lives in `C:\dev` and goes at once into
+    `G:\My Drive\dev\POSLE-FORMATIROVANIYA.txt`, step 3: into the clone command and into the `restore` command; a deleted
+    project comes out of both. Only GitHub and Google Drive count as copies, OneDrive does not. A database with other
+    people's personal data (names, phones) stays outside the project folder, or `save` takes it to the Drive.
+    Why: computers get formatted, and nobody remembers the steps.
 
 **Texts** (`.claude/rules/writing.md`): short, clear, human, about what the student gets — why read → what you get → what
 problem it solves → format, price, contact. Facts only from `docs/facts.md`, topics and prices only from `docs/ad.md`.
@@ -100,7 +107,8 @@ makes it; it lies beside the copies. From the root of this project:
 uv run --no-project python "G:/My Drive/dev/private_sync.py" check .     # or: save, restore
 ```
 
-- **Start of a session: `check`**, before anything creates files here. Files are missing because the computer is new → `restore`.
+- **Start of a session: `check`**, before anything creates files here. Files are missing because the computer is new → `restore`,
+  then the other steps of README «Clean computer» (rule 20).
 - **End of a session: `save`**, if those files or the memory changed. Its last line goes into the report.
 - An error, or no Drive (then the script can't be opened)? Say so in the report. On another computer the letter may differ, and the
   folder may be called «Мой диск».
@@ -119,7 +127,8 @@ uv run --no-project python "G:/My Drive/dev/private_sync.py" check .     # or: s
 | `pyproject.toml` · `uv.lock` · `.python-version` | uv project: dependencies with reasons, exact lock, Python pin; `.venv/` is made by `uv sync` |
 | `scripts/og.py` | Renders with headless Chrome / Edge (stdlib): the 1200×630 sharing previews per language; `story` → the 1080×1920 Instagram Story `docs/assets/story-hy.png` from the approved Story text in `docs/ads.md` |
 | `scripts/checks.py` | Guard rails (stdlib) and `sync` for both agents: three equal rules files, their size, headers, subagent twins, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |
-| `.githooks/` | `pre-commit` → `checks.py pre-commit` (set once: `git config core.hooksPath .githooks`) |
+| `.githooks/` | `pre-commit` → `checks.py pre-commit` (off in a new clone: `git config core.hooksPath .githooks`; `checks.py all` says so) |
+| `.gitattributes` | LF in every clone, whatever `core.autocrlf` says: twins, the hook and the `?v=` hashes depend on it |
 | `Tasks.md` | Task board: epics (`LND-<n>`), each done in one session |
 | `.claude/` · `.agents/` | Rules, skills, agents, hook config (the only source) · pointers for Antigravity |
 | `README.md` · `CHANGELOG.md` · `VERSION` | Docs and history (English) |

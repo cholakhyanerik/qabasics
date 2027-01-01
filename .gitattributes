@@ -1,0 +1,5 @@
+# LF on every computer. Git for Windows turns LF into CRLF by default (core.autocrlf=true), and after a fresh clone
+# the subagent twins differed, the sh hook got CRLF and CSS / JS got other ?v= hashes than the live site (2027-01-01).
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

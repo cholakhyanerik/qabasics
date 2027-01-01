@@ -26,8 +26,66 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 - `CLAUDE.md` = `AGENTS.md` = `GEMINI.md` — one text of rules for Claude Code and Gemini (Antigravity); `.agents/` points Gemini to `.claude/`.
 - `.claude/` — rules, skills (`session-start`, `deps-check`, `finish-task`, `deploy`), agents (`site-reviewer`, `translator`), hooks.
 
+## Clean computer
+
+From an empty computer to the running site. Git and uv are enough to run it, the rest is for work on it.
+Steps 3–5 and the checks were run on a freshly installed Windows 11 on 2027-01-01.
+
+| Program | Version | What for |
+|---|---|---|
+| Git | 2.31 or newer | the code, the commit hook |
+| uv | 0.13.15 or newer | Python packages and every command |
+| Python | 3.15.3 | the site and its tests; uv downloads it if the system has none |
+| GitHub CLI | any recent, checked with 2.108 | sign in, clone, push |
+| Node.js | 22.19 or newer, now 26.15.1 | only to deploy (`npx wrangler@latest`) |
+| Chrome or Edge | any | only for `scripts/og.py`, the sharing pictures |
+| Google Drive | any | the private copy, only for the owner |
+
+Commands for PowerShell, in this order:
+
+1. Programs. Then close PowerShell and open it again:
+
+   ```powershell
+   winget install Git.Git astral-sh.uv Python.Python.3.15 GitHub.cli OpenJS.NodeJS.LTS Google.Chrome Google.GoogleDrive
+   ```
+
+2. Sign in to GitHub. The owner also signs in to Google Drive and waits until the folder `G:\My Drive\dev` opens.
+
+   ```powershell
+   gh auth login
+   ```
+
+3. The code. The folder must be called `qabasics`: the private copy is found by this name. Where it lies on the owner's computer:
+   `POSLE-FORMATIROVANIYA.txt` on the Drive, step 3. Without a GitHub account: `git clone https://github.com/cholakhyanerik/qabasics`.
+
+   ```powershell
+   gh repo clone cholakhyanerik/qabasics
+   cd qabasics
+   ```
+
+4. Only for the owner: the private copy, before anything else creates files here. The last line says `[OK]`.
+
+   ```powershell
+   uv run --no-project python "G:/My Drive/dev/private_sync.py" restore .
+   ```
+
+5. Git hooks and packages, then start the site: http://127.0.0.1:5000/hy/ (Ctrl+C stops it).
+
+   ```powershell
+   git config core.hooksPath .githooks
+   uv sync
+   uv run flask --app app run --debug
+   ```
+
+Everything works when:
+- `/hy/`, `/ru/` and `/en/` open;
+- `uv run pytest` ends with `passed`, without `failed`;
+- `uv run build.py` says `built … URL(s) into site/`;
+- `uv run scripts/checks.py all` says `all checks OK`.
+
+Only to deploy, once: `npx wrangler@latest login` (the owner, in the browser); `npx wrangler@latest whoami` then shows the account.
+
 ## Use (uv only)
-- Setup: `uv sync` · git hooks once per clone: `git config core.hooksPath .githooks`
 - Develop: `uv run flask --app app run --debug` → http://127.0.0.1:5000/hy/
 - Test: `uv run pytest` · Check: `uv run scripts/checks.py all`
 - Make the rules files and subagent twins equal: `uv run scripts/checks.py sync [CLAUDE.md]`
@@ -40,4 +98,4 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
   texts in `app/static/fonts/OFL-*.txt`; WOFF2 subsets from Fontsource 5.3.1.
 
 ## Rules
-- Project rules 1–19: `CLAUDE.md`. No personal data on the site except Erik's published contacts (`app/content/contact.json`); texts follow the "reader's benefit" rule; uv for everything Python.
+- Project rules 1–20: `CLAUDE.md`. No personal data on the site except Erik's published contacts (`app/content/contact.json`); texts follow the "reader's benefit" rule; uv for everything Python.

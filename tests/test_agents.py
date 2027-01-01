@@ -64,6 +64,15 @@ def test_the_repo_itself_is_in_sync(run: Run) -> None:
     assert (r.returncode, r.stdout.strip()) == (0, "[site-checks] all checks OK")
 
 
+def test_a_clone_with_its_git_hooks_off_is_reported(copy: Path, run: Run) -> None:
+    git = ("git", "-C", str(copy))
+    subprocess.run([*git, "init", "-q"], check=True, capture_output=True)
+    r = run("all")
+    assert r.returncode == 1 and "git hooks are off" in r.stdout
+    subprocess.run([*git, "config", "core.hooksPath", ".githooks"], check=True)
+    assert run("all").returncode == 0
+
+
 @pytest.mark.parametrize(("agent", "name"), [("claude", "CLAUDE.md"), ("agy", "GEMINI.md"), ("agy", "AGENTS.md")])
 def test_an_edit_of_one_rules_file_reaches_the_other_two(copy: Path, edited: Callable[..., str], agent: str, name: str) -> None:
     text = f"# Կանոններ, правила from {name}\n"

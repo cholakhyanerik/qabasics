@@ -12,6 +12,7 @@ description: Definition of done for every qabasics task — Tasks.md, CHANGELOG,
 3. **Docs in English (rule 7):** `CHANGELOG.md` entry (`Added / Changed / Fixed / Removed / Security`);
    `VERSION` = `pyproject.toml` `version` (SemVer: MAJOR — structure; MINOR — new page section, feature or tool; PATCH — fixes, text, deps;
    1.0.0 = all v1.0 epics done and the site live); `README.md` if usage changed (short lists);
+   a new program, version or step on a computer → README «Clean computer», then follow the section once in a new clone (rule 20);
    `CLAUDE.md` = `AGENTS.md` = `GEMINI.md` (one text, the hook copies it) only essentials (≤ ~200 lines). New or changed rules, skills,
    subagents → only in `.claude/`; the other agent gets them from there.
 4. **Checks:** `uv run pytest`, `uv run build.py`, `uv run scripts/checks.py all` → no errors

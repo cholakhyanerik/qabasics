@@ -7,9 +7,10 @@ description: Keep qabasics on the system Python and Node and its dependencies up
 
 1. **Versions (rule 1):** `python --version` (system), `node --version`, `uv --version`, `uv run python --version` (project).
    System Python changed → `uv python pin <new>`, set `requires-python = ">=<new>"` in `pyproject.toml`, `uv sync`;
-   update the numbers in CLAUDE.md rule 1 and README.
-   uv itself is a system tool, installed (2026-12-18) with pip into the system Python → update it the same way:
-   `python -m pip install -U uv` (the one allowed pip call: it is not project code). Rule 19 covers the project only.
+   update the numbers in CLAUDE.md rule 1 and README (Stack, «Clean computer»: also the first uv that knows this Python, from uv's
+   releases on GitHub, and the Node that wrangler needs: `npm view wrangler engines.node`) (rule 20).
+   uv itself is a system tool: update it the way it was installed. `where.exe uv` shows `…\Python3xx\Scripts\uv.exe` → it came with pip:
+   `python -m pip install -U uv` (the one allowed pip call: it is not project code); otherwise → `winget upgrade astral-sh.uv`.
 2. **Packages (rule 2):** `uv tree --outdated --depth 1`. Updates → `uv lock --upgrade` (or `uv add "pkg>=new"` to raise the
    floor), `uv sync`; read the release notes for breaking changes (Flask, Werkzeug, SQLAlchemy, Flask-SQLAlchemy, Frozen-Flask),
    adapt the code; keep the reason comment of each dependency in `pyproject.toml`.

@@ -4,7 +4,8 @@ Stdlib only; run with `uv run scripts/checks.py <mode>`. Modes:
   session-start [agy]  versions vs CLAUDE.md (rule 1), open epics, then the same checks as `all` (warnings only)
   post-edit [agy]      PostToolUse hook, JSON on stdin: sync the edited rules file or subagent, then the checks; errors go back to the agent
   sync [CLAUDE.md]     copy the named (default: newest) rules file over the other two, rebuild the subagent twins
-  all                  the agents' setup (rules 13, 17), personal data in app/ + site/ (rule 9), AM/RU/EN parity (rule 14)
+  all                  the agents' setup (rules 13, 17), git hooks switched on (rule 20), personal data in app/ + site/ (rule 9),
+                       AM/RU/EN parity (rule 14)
   pre-commit           git hook: like `all`, but the personal-data scan covers every file in the repo (it is public)
   clean                delete junk (rule 10)
 
@@ -301,6 +302,14 @@ def versions() -> list[str]:
     return warnings
 
 
+def git_hooks() -> list[str]:
+    """A clone comes with its hooks off, and then nothing scans a commit to this public repo (rules 9, 20)."""
+    if not (ROOT / ".git").exists():
+        return []
+    path = subprocess.run(["git", "-C", str(ROOT), "config", "core.hooksPath"], capture_output=True, text=True).stdout.strip()
+    return [] if path == ".githooks" else ["git hooks are off in this clone: git config core.hooksPath .githooks (rules 9, 20)"]
+
+
 def open_epics() -> int:
     tasks = ROOT / "Tasks.md"
     return sum(line.startswith("### LND-") for line in tasks.read_text(encoding="utf-8").splitlines()) if tasks.exists() else 0
@@ -330,6 +339,7 @@ def main(mode: str, arg: str | None = None) -> int:
     md_err, md_warn = rule_files()
     errors = md_err + headers() + agy_dir() + personal_data(whole_repo=(mode == "pre-commit")) + lang_parity()
     errors += staged_rule_files() if mode == "pre-commit" else []
+    errors += git_hooks() if mode in ("all", "session-start") else []
     warnings = md_warn + (versions() if mode == "session-start" else [])
     if mode == "session-start":
         lines.append(f"{tag} Python {version(sys.executable)} | Node {version('node')} | uv {version('uv')} | open epics in Tasks.md: {open_epics()}")
