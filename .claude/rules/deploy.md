@@ -14,7 +14,8 @@ description: "Cloudflare Pages, domain, DNS, response headers, cache, Web Analyt
   `npx wrangler@latest pages deploy site --project-name qabasics`.
   No Pages Git integration and no GitHub Actions (rule 11): the build needs uv + Python 3.15, and direct upload keeps every
   deploy a conscious step after the checks.
-- **Login:** `npx wrangler@latest whoami`; not logged in → Erik runs `npx wrangler@latest login` once (browser).
+- **Login:** `npx wrangler@latest whoami`; not logged in → Erik runs `npx.cmd --yes wrangler@latest login` once (browser).
+  `npx.cmd`, because he types it in PowerShell, and a new Windows blocks `npx.ps1` there (script policy `Restricted`; tested 2027-01-01).
   Never store an API token in a file.
 - **Domain:** `qabasics.com` — Erik's, Cloudflare Registrar (bought 2026-12-18, ≈ $11.17/yr, auto-renew, Cloudflare nameservers).
   Pages → Custom domains → `qabasics.com` (Cloudflare made `CNAME @ → qabasics.pages.dev`, proxied). `www`: proxied

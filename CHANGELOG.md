@@ -2,6 +2,12 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.16.5] - 2027-01-01
+
+### Fixed
+- The Cloudflare sign-in on a clean computer: `npx.cmd`, not `npx` (`README.md`, `.claude/rules/deploy.md`, skill `deploy`). A new Windows does
+  not let PowerShell run `npx.ps1`; the other programs of «Clean computer» start under the same policy (tested).
+
 ## [1.16.4] - 2027-01-01
 
 ### Fixed

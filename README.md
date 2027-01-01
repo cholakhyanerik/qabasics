@@ -90,7 +90,8 @@ Everything works when:
 - `uv run scripts/checks.py all` says `all checks OK`.
 
 To work on it: `code .` → Claude Code, or open the folder in Antigravity and trust it (its hooks stay off until then).
-Only to deploy, once: `npx wrangler@latest login` (the owner, in the browser); `npx wrangler@latest whoami` then shows the account.
+Only to deploy, once: `npx.cmd --yes wrangler@latest login` (the owner, in the browser); `npx.cmd wrangler@latest whoami` then shows the account.
+In PowerShell it is `npx.cmd`: a new Windows does not let PowerShell run the script behind plain `npx`.
 
 ## Use (uv only)
 - Develop: `uv run flask --app app run --debug` → http://127.0.0.1:5000/hy/

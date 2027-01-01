@@ -31,7 +31,6 @@ The full posts in `docs/posts.md` stay on hold (Erik, 2026-12-19).
 Crawler Hints is on, or the reason against it is written down.
 
 **Facts:**
-- The laptop was reinstalled on 2027-01-01 and wrangler is not logged in → before a deploy Erik runs `npx wrangler@latest login` once.
 - The 9 pages: `/hy/`, `/ru/`, `/en/` and in each `articles/how-to-become-a-tester/`, `articles/junior-qa-interview-questions/`. All answered 200 on 2027-01-01.
 - Done by Erik: Google property, sitemap and indexing requests 2026-12-18; Yandex rights, sitemap and all 9 URLs 2026-12-30.
 - LinkedIn post of 2026-12-19, first week (to 2026-12-26): about 110–120 visits to `/hy/`, most on the first day (1-in-10 sample); 2026-12-27 – 2027-01-01: 5 more.
