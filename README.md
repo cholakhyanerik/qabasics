@@ -33,12 +33,13 @@ Steps 3–5 and the checks were run on a freshly installed Windows 11 on 2027-01
 
 | Program | Version | What for |
 |---|---|---|
-| Git | 2.31 or newer | the code, the commit hook |
+| Git | 2.46 or newer | the code, the commit hook |
 | uv | 0.13.15 or newer | Python packages and every command |
 | Python | 3.15.3 | the site and its tests; uv downloads it if the system has none |
 | GitHub CLI | any recent, checked with 2.108 | sign in, clone, push |
 | Node.js | 22.19 or newer, now 26.15.1 | only to deploy (`npx wrangler@latest`) |
 | Chrome or Edge | any | only for `scripts/og.py`, the sharing pictures |
+| VS Code with the Claude Code extension, or Antigravity | any | the agent |
 | Google Drive | any | the private copy, only for the owner |
 
 Commands for PowerShell, in this order:
@@ -46,13 +47,15 @@ Commands for PowerShell, in this order:
 1. Programs. Then close PowerShell and open it again:
 
    ```powershell
-   winget install Git.Git astral-sh.uv Python.Python.3.15 GitHub.cli OpenJS.NodeJS.LTS Google.Chrome Google.GoogleDrive
+   winget install Git.Git astral-sh.uv Python.Python.3.15 GitHub.cli OpenJS.NodeJS.LTS Google.Chrome Microsoft.VisualStudioCode Google.Antigravity Google.GoogleDrive
    ```
 
-2. Sign in to GitHub. The owner also signs in to Google Drive and waits until the folder `G:\My Drive\dev` opens.
+2. The owner signs in to Google Drive and waits until the folder `G:\My Drive\dev` opens. The last command below signs in to GitHub:
+   answer `Y` about Git, press Enter, paste the code into the page that opens (it is already in the clipboard).
 
    ```powershell
-   gh auth login
+   code --install-extension anthropic.claude-code
+   gh auth login --web --clipboard --git-protocol https
    ```
 
 3. The code. The folder must be called `qabasics`: the private copy is found by this name. Where it lies on the owner's computer:
@@ -63,10 +66,13 @@ Commands for PowerShell, in this order:
    cd qabasics
    ```
 
-4. Only for the owner: the private copy, before anything else creates files here. The last line says `[OK]`.
+4. Only for the owner: the private copy, before anything else creates files here (it ends with `[OK]`), and the name for commits,
+   the same as in the history.
 
    ```powershell
    uv run --no-project python "G:/My Drive/dev/private_sync.py" restore .
+   git config --global user.name "$(git log -1 --format=%an)"
+   git config --global user.email "$(git log -1 --format=%ae)"
    ```
 
 5. Git hooks and packages, then start the site: http://127.0.0.1:5000/hy/ (Ctrl+C stops it).
@@ -83,6 +89,7 @@ Everything works when:
 - `uv run build.py` says `built … URL(s) into site/`;
 - `uv run scripts/checks.py all` says `all checks OK`.
 
+To work on it: `code .` → Claude Code, or open the folder in Antigravity and trust it (its hooks stay off until then).
 Only to deploy, once: `npx wrangler@latest login` (the owner, in the browser); `npx wrangler@latest whoami` then shows the account.
 
 ## Use (uv only)

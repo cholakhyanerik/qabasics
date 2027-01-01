@@ -2,6 +2,12 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.16.4] - 2027-01-01
+
+### Fixed
+- `README.md`, «Clean computer»: what to answer at the GitHub sign-in, the editor with the agent in the list of programs, the name for
+  commits (the same as in the history), Git 2.46 or newer (the expiring tokens of `gh` need it).
+
 ## [1.16.3] - 2027-01-01
 
 The project comes up on a clean computer by the README; checked on the reinstalled laptop.
