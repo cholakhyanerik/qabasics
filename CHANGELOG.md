@@ -2,6 +2,12 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
+## [1.16.6] - 2027-01-01
+
+### Changed
+- Rule 20 (Erik, 2027-01-01) in `CLAUDE.md` = `AGENTS.md` = `GEMINI.md`: anything outdated in the two instruction files on the Drive is fixed at
+  once, without asking.
+
 ## [1.16.5] - 2027-01-01
 
 ### Fixed

@@ -77,8 +77,9 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
     order (clone, `restore`, dependencies, start), how to check that everything works; no secrets. A new program, version or
     step → change that section in the same session. A new project lives in `C:\dev` and goes at once into
     `G:\My Drive\dev\POSLE-FORMATIROVANIYA.txt`, step 3: into the clone command and into the `restore` command; a deleted
-    project comes out of both. Only GitHub and Google Drive count as copies, OneDrive does not. A database with other
-    people's personal data (names, phones) stays outside the project folder, or `save` takes it to the Drive.
+    project comes out of both. Anything outdated in that file or in `PROCHTI.txt` beside it: fix it at once, never ask (Erik,
+    2027-01-01). Only GitHub and Google Drive count as copies, OneDrive does not. A database with other people's personal
+    data (names, phones) stays outside the project folder, or `save` takes it to the Drive.
     Why: computers get formatted, and nobody remembers the steps.
 
 **Texts** (`.claude/rules/writing.md`): short, clear, human, about what the student gets — why read → what you get → what
