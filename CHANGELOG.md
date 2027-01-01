@@ -2,11 +2,25 @@
 
 All notable changes to qabasics (the QA lessons landing page). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); SemVer.
 
-## [Unreleased]
+## [1.16.2] - 2027-01-01
+
+### Changed
+- **Board = epics, not many small cards** (rule 5, Erik 2027-01-01): one epic is a large, finished part of the project with its goal, steps and
+  «Done when», done completely in one session. `CLAUDE.md` = `AGENTS.md` = `GEMINI.md` (rules 5, 6), skills `session-start` and `finish-task`,
+  the session-start line of `scripts/checks.py` («open epics»).
+- `Tasks.md` rewritten: 7 cards → 5 epics. LND-28 and LND-31 are now inside LND-27; the results of the ads' test week became LND-32.
+- `README.md`: the status is a short list; the old version number in it is gone.
 
 ### Added
+- `.claude/rules/deploy.md`: how the agent reads Cloudflare Web Analytics itself (no dashboard login by Erik) and the trap of sampled old
+  data; notes on Google Search Console and Yandex Webmaster, moved from LND-16.
+- First numbers: LinkedIn post of 2026-12-19 → about 110–120 visits to `/hy/` in its first week; the Story of 2026-12-20 → about 20 visits or
+  fewer from Instagram, none seen from TikTok (1-in-10 sample).
 - Private copy of the git-ignored files and the agents' memory on Erik's Google Drive: `check` at session start, `save` at the end,
   `restore` on a new computer (`CLAUDE.md`, skills `session-start` and `finish-task`).
+
+### Removed
+- LND-30 (Story picture): posted, in a Highlight, visits counted; views and sticker taps in the apps stayed unknown.
 
 The site did not change → no deploy.
 

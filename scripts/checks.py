@@ -1,7 +1,7 @@
 """Guard rails for qabasics, for both agents: Claude Code and Gemini in Antigravity.
 
 Stdlib only; run with `uv run scripts/checks.py <mode>`. Modes:
-  session-start [agy]  versions vs CLAUDE.md (rule 1), open cards, then the same checks as `all` (warnings only)
+  session-start [agy]  versions vs CLAUDE.md (rule 1), open epics, then the same checks as `all` (warnings only)
   post-edit [agy]      PostToolUse hook, JSON on stdin: sync the edited rules file or subagent, then the checks; errors go back to the agent
   sync [CLAUDE.md]     copy the named (default: newest) rules file over the other two, rebuild the subagent twins
   all                  the agents' setup (rules 13, 17), personal data in app/ + site/ (rule 9), AM/RU/EN parity (rule 14)
@@ -301,7 +301,7 @@ def versions() -> list[str]:
     return warnings
 
 
-def open_cards() -> int:
+def open_epics() -> int:
     tasks = ROOT / "Tasks.md"
     return sum(line.startswith("### LND-") for line in tasks.read_text(encoding="utf-8").splitlines()) if tasks.exists() else 0
 
@@ -332,7 +332,7 @@ def main(mode: str, arg: str | None = None) -> int:
     errors += staged_rule_files() if mode == "pre-commit" else []
     warnings = md_warn + (versions() if mode == "session-start" else [])
     if mode == "session-start":
-        lines.append(f"{tag} Python {version(sys.executable)} | Node {version('node')} | uv {version('uv')} | open cards in Tasks.md: {open_cards()}")
+        lines.append(f"{tag} Python {version(sys.executable)} | Node {version('node')} | uv {version('uv')} | open epics in Tasks.md: {open_epics()}")
     lines += [f"{tag} synced: {name}" for name in synced]
     lines += [f"{tag} warning: {w}" for w in warnings]
     lines += [f"{tag} ERROR: {e}" for e in errors]

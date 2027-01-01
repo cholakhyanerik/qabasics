@@ -5,8 +5,11 @@ Landing page for Erik Cholakhyan's online QA lessons (manual testing, automation
 ## Status
 - Version: see `VERSION` (history in CHANGELOG). Page texts: `docs/content.<lang>.md`.
 - Repo: https://github.com/cholakhyanerik/qabasics (public).
-- **Live:** https://qabasics.com/ (AM · RU · EN) — live since 1.0; now 1.14.0 with the study plan (exact months, price a month and in total), discount package, final project, schedule and payment, SQL basics in the programme, two articles per language and cookieless Cloudflare Web Analytics (`/<lang>/articles/<slug>/`). `www` and `qabasics.pages.dev` copies stay out of search. Next: `Tasks.md`.
-- **Promotion (Erik, 2026-12-19):** one short Armenian LinkedIn post published (link to `/hy/`, no prices; `docs/posts.md` «Published»), the full posts on hold. Instagram Reels / Stories and the same clips on TikTok later, when the videos and image are ready; Google Ads not for now (`docs/ads.md`: texts approved, launch postponed).
+- **Live:** https://qabasics.com/ (AM · RU · EN), since 2026-12-18.
+- On the page: study plan, prices and discount package, final project, schedule and payment, two articles per language.
+- Statistics: Cloudflare Web Analytics, no cookies. Search: Google and Yandex; the `www` and `qabasics.pages.dev` copies stay out.
+- Promotion: one LinkedIn post (`docs/posts.md`) and one Story (`docs/ads.md`) published; Reels and Google Ads later.
+- Next: `Tasks.md` — epics, one per session.
 
 ## Stack
 - Python 3.15.3 managed with **uv** · Flask 3.1 · Jinja2 3.1 · Flask-SQLAlchemy 3.1 (SQLAlchemy 2.1) · Frozen-Flask 1.0 · pytest 9.

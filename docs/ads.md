@@ -3,6 +3,8 @@
 Status: **texts approved, launch postponed (Erik, 2026-12-19)**: Reel 1, Reel 2, the Story and the TikTok ending, exactly as below.
 **Story posted 2026-12-20** (Erik): `docs/assets/story-hy.png` as an ordinary, unpaid Instagram Story, link sticker
 → https://qabasics.com/hy/; the same day as a **TikTok Story** with TikTok's Link sticker (it works on Erik's account).
+Result (Cloudflare Web Analytics, read 2027-01-01): about 20 visits or fewer from Instagram on 2026-12-20, none seen from TikTok (1-in-10 sample:
+a few visits can be missing). Views and sticker taps in the apps: unknown.
 The Reels: launch still postponed.
 Reviewed 2026-12-19 by the `site-reviewer` and `translator` agents; what they changed in Erik's texts: CHANGELOG 1.14.1.
 Erik's last edits the same day: the Story's stage line split in two, the TikTok ending added (CHANGELOG 1.14.2).

@@ -29,10 +29,13 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
    only. Why: fast on a phone in Yerevan.
 4. **New code must not break old code.** After every change: `uv run pytest`, `uv run build.py`,
    `uv run scripts/checks.py all`, and open the page in the three languages. Why: the link is in a live ad.
-5. **`Tasks.md` is the board.** Jira-style cards (`LND-<n>`), as small as possible (≤ one session). Every session: update,
-   improve, delete done cards. Why: one current list, so either agent continues where the last session stopped.
-6. **Fix bugs now; ideas become cards.** A bug found during a task is fixed in the same session; new tasks and improvements
-   go to `Tasks.md`. Why: no known bugs left lying around.
+5. **`Tasks.md` is the board: epics, not many small cards** (Erik, 2027-01-01). One epic (`LND-<n>`, as in Jira / Trello) = one
+   large, finished part of the project with everything about it inside: goal, what to do, done when. It fits one session: a
+   session takes one epic and finishes it completely, never half. A new project starts with the epics that lead to version 1.0.
+   Every session: update and improve the epics, delete done ones. "Task" in the other rules = epic. Why: one current list, and
+   every session ends with something finished.
+6. **Fix bugs now; ideas go to the board.** A bug found during a task is fixed in the same session, not filed; new tasks and
+   improvements go to `Tasks.md`: into the epic they belong to, or a new one. Why: no known bugs left lying around.
 7. **After every task: CHANGELOG, VERSION, README and this file** — all in English (skill `finish-task`); `VERSION` and
    `pyproject.toml` `version` stay equal. Why: docs never lag.
 8. **Commit and push after every task, without asking** (`gh` is logged in; remote `origin` = the public repo above).
@@ -48,7 +51,7 @@ Sources: `docs/ad.md` (the live list.am ad: topics, prices), `docs/facts.md` (wh
     has no workflows: checks run as local hooks; build and deploy go from the laptop (`uv run build.py` →
     `npx wrangler@latest pages deploy site`). A workflow, if ever needed: `paths:` filter, `concurrency`, `timeout-minutes: 5`.
 12. **Autonomy.** Rely on yourself: don't ask and wait, don't hand work to Erik. If something is unclear, pick the most
-    reasonable option, note the decision and why (card or CHANGELOG), and continue. Only Erik: buying the domain, paying,
+    reasonable option, note the decision and why (epic or CHANGELOG), and continue. Only Erik: buying the domain, paying,
     logging in to Cloudflare, approving the published text.
 13. **Subagents, hooks, skills** live in `.claude/`, for both agents (next section). Use them, and add one when a job repeats.
     Subagents use `model: inherit` and no `effort` field, so they run on the model and effort Erik chose for the session.
@@ -117,7 +120,7 @@ uv run --no-project python "G:/My Drive/dev/private_sync.py" check .     # or: s
 | `scripts/og.py` | Renders with headless Chrome / Edge (stdlib): the 1200×630 sharing previews per language; `story` → the 1080×1920 Instagram Story `docs/assets/story-hy.png` from the approved Story text in `docs/ads.md` |
 | `scripts/checks.py` | Guard rails (stdlib) and `sync` for both agents: three equal rules files, their size, headers, subagent twins, personal data scan (`app/` + `site/`; whole repo in `pre-commit`), AM/RU/EN parity, versions; `clean` |
 | `.githooks/` | `pre-commit` → `checks.py pre-commit` (set once: `git config core.hooksPath .githooks`) |
-| `Tasks.md` | Task board (`LND-<n>` cards) up to version 1.0 |
+| `Tasks.md` | Task board: epics (`LND-<n>`), each done in one session |
 | `.claude/` · `.agents/` | Rules, skills, agents, hook config (the only source) · pointers for Antigravity |
 | `README.md` · `CHANGELOG.md` · `VERSION` | Docs and history (English) |
 

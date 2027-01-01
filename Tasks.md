@@ -1,129 +1,103 @@
 # Tasks — qabasics
 
-**Next free ID: LND-32** · Updated: 2026-12-30 · Card line: `Type · Priority · Assignee · Due · Labels`
-Stack (Erik): Python (uv) + Flask + Jinja + Flask-SQLAlchemy; plain HTML / CSS / JS, no front-end frameworks; frozen to static HTML.
-**Version 1.0 reached 2026-12-18:** https://qabasics.com live in AM / RU / EN (Cloudflare Pages, own domain, `www` → apex).
-Now: bring visitors (list.am forbids links from the ad to other sites). Erik's decisions (2026-12-19): one short Armenian
-LinkedIn post published + search (LND-16); Reels and Stories ads later, after the videos (LND-27, LND-28, Waiting;
-texts approved in `docs/ads.md`); the Story is out on Instagram and TikTok (LND-30, posted 2026-12-20); Google Ads not launched for now (LND-29, Waiting); the other posts on hold.
-Order: In progress → To do (top = next) → Waiting → Backlog. Done cards are deleted (history → CHANGELOG + git).
+**Next free ID: LND-33** · Updated: 2027-01-01 · Line under a title: `Epic · Priority · Assignee · Start · Labels`
+
+**Epics, not small cards** (rule 5; Erik, 2027-01-01). One epic = one large, finished part of the project that fits one session:
+- **Goal** — what it is for · **To do** — every step · **Done when** — how we know it is finished · **Facts** — what the session must know.
+- A session takes the top epic whose `Start` is met and finishes it completely.
+- A new idea goes into the epic it belongs to; no epic fits → a new one. Too big for one session → two epics, each complete by itself.
+- Done epics are deleted (history → CHANGELOG + git). IDs are never reused; «Includes» = old cards inside, because docs and tests name them.
+
+Order: In progress → To do (top = next) → Waiting (for Erik or an event).
+Where we are: version 1.0 live since 2026-12-18 (https://qabasics.com, AM / RU / EN). Now: bring visitors. list.am forbids links from an ad to
+other sites (Posting Rules, https://www.list.am/en/help/30), so visitors come from search, LinkedIn and, later, video ads.
+The full posts in `docs/posts.md` stay on hold (Erik, 2026-12-19).
 
 ## To do
 
-### LND-16 · Traffic channels without a link in the ad — search + the LinkedIn post
-`Task · P2 · Claude → Erik · now (domain live 2026-12-18) · marketing`
-Why: list.am Posting Rules forbid links from an ad to other websites (checked 2026-12-18, https://www.list.am/en/help/30) —
-breaking them blocks the account. Erik published one short Armenian post on LinkedIn on 2026-12-19 (`docs/posts.md`
-«Published»); the full posts (AM / RU / EN, approved 2026-12-18) stay on hold.
-Erik's Google Search Console works (English UI, already has another property); the domain is live, so it can start now.
-Done when:
-- [x] Google Search Console: Domain property `qabasics.com` verified 2026-12-18 (Google added its TXT record via Cloudflare).
-- [x] Sitemap submitted 2026-12-18 as the **full URL** `https://qabasics.com/sitemap.xml` (a Domain property has no prefix:
-      a first try with `https://qabasics.com/` gave "1 error" — remove it via the sitemap's own page → ⋮ → Remove).
-      "Couldn't fetch" with an empty "Last read" right after submitting = not read yet → recheck in 1–3 days for Success,
-      **9 pages** (3 landing + 6 articles since the deploy of 2026-12-18).
-- [x] Indexing requested for `https://qabasics.com/hy/`, `/ru/`, `/en/` (Erik, 2026-12-18) → check in a few days: Pages report / `site:qabasics.com`.
-- [x] Indexing requested for the 6 article URLs (Erik, 2026-12-18, Search Console → URL Inspection → Request indexing):
-      `https://qabasics.com/hy/articles/how-to-become-a-tester/`, `https://qabasics.com/ru/articles/how-to-become-a-tester/`,
-      `https://qabasics.com/en/articles/how-to-become-a-tester/`, `https://qabasics.com/hy/articles/junior-qa-interview-questions/`,
-      `https://qabasics.com/ru/articles/junior-qa-interview-questions/`, `https://qabasics.com/en/articles/junior-qa-interview-questions/`.
-- [ ] In a few days (from ~2026-12-21): Search Console → Indexing → Pages report, or a Google search `site:qabasics.com` —
-      all 6 articles (and the 3 home pages) are indexed; any «Discovered / Crawled – currently not indexed» → note it here.
-      2026-12-23 (Claude): all 9 sitemap pages answer 200; indexing itself is visible only in Search Console → Erik looks.
-- [x] **LinkedIn post published 2026-12-19** (Erik): one short Armenian post on his own page, link
-      https://qabasics.com/hy/, no prices; exact text with hashtags in `docs/posts.md` «Published».
-- [ ] **A week later (from ~2026-12-26):** Cloudflare Web Analytics (dashboard → Analytics & Logs → Web Analytics →
-      `qabasics.com`), range 2026-12-19 – 2026-12-26, path `/hy/`, referer host `linkedin.com` or `lnkd.in` → the number of
-      visits written here. Erik opens the dashboard (Cloudflare login is his) and tells Claude the number. The LinkedIn app
-      may open links in its own browser and send no referer, so the number is a floor; Erik also asks students in the
-      free 30 minutes where they came from.
-      Visits from LinkedIn to `/hy/`, 2026-12-19 – 2026-12-26: _not yet checked_.
-- [ ] After the ads go out (LND-27, LND-28): Cloudflare Web Analytics (live since 2026-12-18, v1.8.0) → visits by referer
-      host and path show how many people come from the ads and from the articles.
-- [x] Yandex Webmaster: `https://qabasics.com` verified 2026-12-30 (Erik, TXT record `yandex-verification: …` in Cloudflare DNS).
-- [x] Yandex Webmaster: sitemap `https://qabasics.com/sitemap.xml` added 2026-12-30 (Erik). Yandex's notice that day: the file
-      stays in «Processing queue» even after it is processed, recrawl and delete are off → don't submit it again.
-- [x] Yandex Webmaster: all 9 URLs sent in Indexing → Reindex pages on 2026-12-30 (Erik), status «In queue»; limit 150 URLs a day.
-- [ ] From ~2027-01-06: Yandex Webmaster → Indexing → Searchable pages → how many of the 9 are in Yandex.
-- [ ] Optional, free, no new account: Cloudflare → the `qabasics.com` zone → Caching → Configuration → **Crawler Hints** on
-      (tells Bing and Yandex via IndexNow when a page changes).
-- [ ] ⏸ **On hold (Erik, 2026-12-19):** the full posts from `docs/posts.md` (AM / RU / EN, with prices) on Erik's other
-      pages. The texts stay ready there; the price test still checks them.
+### LND-16 · Search: all 9 pages are in Google and Yandex
+`Epic · P2 · Claude, Erik for two logins · 2027-01-06 (Yandex needs about a week) · marketing, search`
+
+**Goal:** people who search for QA lessons can find the site without ads.
+
+**To do:**
+- [ ] Google: Search Console → Indexing → Pages (Erik's login, one screenshot); the public search `site:qabasics.com` as a second look.
+- [ ] Yandex: Webmaster → Indexing → Searchable pages (Erik's login, one screenshot).
+- [ ] A page is missing → find the reason (status, `noindex`, canonical, hreflang, thin text), fix it, deploy, request indexing again.
+- [ ] Cloudflare → zone `qabasics.com` → Caching → Configuration → Crawler Hints on (free; tells Bing and Yandex when a page changes).
+- [ ] Visits from search since 2026-12-18, by referer (how: `.claude/rules/deploy.md` «Reading the numbers without Erik»).
+
+**Done when:** for each of the 9 pages it is written here whether Google and Yandex have it; every fault on our side is fixed and live;
+Crawler Hints is on, or the reason against it is written down.
+
+**Facts:**
+- The 9 pages: `/hy/`, `/ru/`, `/en/` and in each `articles/how-to-become-a-tester/`, `articles/junior-qa-interview-questions/`. All answered 200 on 2027-01-01.
+- Done by Erik: Google property, sitemap and indexing requests 2026-12-18; Yandex rights, sitemap and all 9 URLs 2026-12-30.
+- LinkedIn post of 2026-12-19, first week (to 2026-12-26): about 110–120 visits to `/hy/`, most on the first day (1-in-10 sample); 2026-12-27 – 2027-01-01: 5 more.
 
 ## Waiting
 
-### LND-30 · Story picture 1080×1920 — posted on Instagram and TikTok, count the taps
-`Feature · P2 · Erik · 2026-12-21 (the Story expires 24 h after posting) · ads`
-Why: Erik asked for the Story picture on 2026-12-20; `og-hy.png` (1200×630) fills only the middle of a 9:16 frame.
-Done when:
-- [x] `uv run scripts/og.py story` renders `docs/assets/story-hy.png` (1080×1920, not on the site) from the approved
-      Story block of `docs/ads.md`; `tests/test_ads.py` checks every line is on the frame and the sticker URL (2026-12-20).
-- [x] Erik approved the picture by posting it (2026-12-20), after his edits the same day: Erik removed «Առաջին 30 րոպեն՝ անվճար», then added «Շտապե՛ք, տեղերը սահմանափակ են», title → «QA-ի առցանց դասընթաց» → re-rendered.
-- [x] **Posted 2026-12-20** (Erik) as an ordinary Story with the link sticker `https://qabasics.com/hy/` (steps: `docs/ads.md`
-      «Posting the Story with the link»).
-- [x] Added to a Highlight (Erik, 2026-12-20), so it stays on the profile.
-- [x] **TikTok Story posted 2026-12-20** (Erik) from the clean `story-hy.png`, with TikTok's Link sticker → `/hy/`.
-- [ ] Viewers and link taps written here (taps only on a professional account; a personal one has
-      no Insights). The Stories expired 2026-12-21 → whatever Erik saw or the apps still show; nothing left → write «unknown». Instagram — views: _not yet_ · link taps: _not yet_. TikTok — views: _not yet_.
-- [ ] From 2026-12-21: Cloudflare Web Analytics, `/hy/`, referer `instagram.com` / `l.instagram.com` and `tiktok.com`, from
-      2026-12-20 → visits written here (Erik opens the dashboard). Instagram: _not yet checked_ · TikTok: _not yet checked_.
-      Baseline before the Stories (Erik's screenshot, last 24 h to 2026-12-20 04:18, bots excluded, Erik's own visits
-      included): **95 visits, 122 page views**, peaks 08:00–14:00 on 2026-12-19 (the LinkedIn post's day).
+### LND-27 · Reels: filmed, published on Instagram and TikTok
+`Epic · P1 · Erik films, Claude does the rest · when Erik picks a day to film · marketing, ads`
+Includes: LND-28 (TikTok), LND-31 (demo page for Reel 2).
 
-### LND-27 · Instagram ads — 2 Reels + 1 Story, one-week test
-`Task · P1 · Erik · when Erik has the videos and image · marketing, ads`
-⏸ **Waiting: videos/image later (Erik, 2026-12-19).**
-Why: Erik's decision (2026-12-19): promotion through photo and video ads, Reels and Stories; requests come to Instagram Direct.
-Done when:
-- [x] Erik approved the Armenian texts of Reel 1, Reel 2 and the Story on 2026-12-19, as they stand in `docs/ads.md`
-      (the Story's stage line in two lines). Status there now: texts approved, launch postponed (Erik, 2026-12-19).
-- [ ] Erik films Reel 1 and Reel 2 by `docs/ads.md` (the Story is a picture: LND-30; a bug only on our own test page or a training site;
-      nothing private in the frame). Copy the texts from the file: the price has a non-breaking space.
-- [ ] One-week test: each Reel 1 500–2 000 AMD a day (21 000–28 000 AMD for both), objective «Messages» (requests in
-      Instagram Direct); boost from the app or Ads Manager. No Meta pixel on the site (rule 3).
-- [ ] After the week: cost per request of each Reel written here («Cost per messaging conversation started»); only the
-      cheaper Reel keeps running.
-- [ ] Where students come from: Erik asks in the free 30 minutes; Cloudflare Web Analytics → visits by referer.
+**Goal:** people in Armenia see two short videos and write to Erik about lessons. Erik postponed it on 2026-12-19, until the videos are ready.
 
-### LND-28 · TikTok — the same clips as free posts
-`Task · P2 · Erik · after LND-27's clips are filmed · marketing`
-⏸ **Waiting: videos/image later (Erik, 2026-12-19).**
-Why: paid TikTok ads are not available from Armenia (TikTok's help, updated November 2025: Armenia is not among the
-countries where an advertiser can create an ad account on their own). Never register an ad account for another country.
-Done when:
-- [x] TikTok ending approved by Erik 2026-12-19 (`docs/ads.md` «TikTok ending»), instead of «Գրեք Direct-ով»:
-      voice «Առաջին 30 րոպեն՝ անվճար։ Գրեք Telegram-ով։», on screen «Telegram՝ @cholakhyanerik · Դասը՝ 3 000 դրամից»
-      (the published Telegram from `app/content/contact.json`, rule 9).
-- [ ] Erik posts Reel 1 and Reel 2 with the TikTok ending as ordinary TikTok posts; requests come to Telegram, any visits
-      show in Cloudflare Web Analytics (referer tiktok.com).
+**To do:**
+- [ ] Claude: `scripts/demo_500.py` (stdlib `http.server`), one page on `127.0.0.1` whose button calls an endpoint that really answers 500, + a test.
+      Only on the laptop, never built or deployed. Skip it if Erik films on a training site.
+- [ ] Erik films Reel 1 and Reel 2 by `docs/ads.md` (texts approved 2026-12-19), each also with the TikTok ending.
+- [ ] Claude checks the clips against `docs/ads.md`: words, price, on-screen text, 9:16, nothing private in the frame.
+- [ ] Erik starts the Instagram ads: objective «Messages», 7 days, 1 500–2 000 AMD a day for each Reel (21 000–28 000 AMD for both).
+- [ ] Erik posts both clips on TikTok as ordinary free posts.
 
-### LND-29 · Google Ads (search) — Keyword Planner first, then go / no-go
-`Task · P3 · Erik → Claude · when Erik decides to launch (was: after LND-27's test week) · marketing, ads`
-⏸ **Waiting: not launching for now (Erik, 2026-12-19).**
-Why: Erik's decision (2026-12-19): search ads only if people in Armenia actually search for QA lessons.
-Done when:
-- [ ] Erik checks the free Keyword Planner: location Armenia, language «All languages» (Armenian is not a targeting
-      language); seed keywords in `docs/ads.md` (Erik's «QA դասընթաց», «QA դասեր», «курсы тестировщика Ереван» first).
-      Needs a Google Ads account on Erik's Google account; a new account with no spend shows ranges (e.g. 10–100),
-      enough for the decision.
-- [ ] Monthly searches per keyword written here + decision «launch / don't launch» with those numbers.
-- [ ] If launch: Claude writes keywords and ad texts (AM / RU) into `docs/ads.md` → Erik approves and launches (Armenia,
-      «All languages»). No Google tag on the site (rule 3).
+**Done when:** both Reels run as ads on Instagram and are posted on TikTok; the start date and the budget are written in `docs/ads.md`;
+LND-32 has its start date.
 
-### LND-24 · Reviews — skeleton only
-`Feature · P3 · Erik → Claude · after the first students · trust`
-Done when: a `Review` model fed from `reviews.items` in JSON, a template block and tests; the list is empty, so the block is
-hidden. Never invented reviews: only real ones, with the student's consent to publish.
-Skeleton done 2026-12-18 (v1.6.0, hidden). Waiting for Erik: a real review and the student's OK to publish it (first name) → Claude adds it to `reviews.items` in three languages and deploys.
+**Facts:**
+- Copy texts from `docs/ads.md`: the price has a non-breaking space. Instagram → Direct, TikTok → Telegram.
+- TikTok ads can't be bought from Armenia; never register an ad account for another country. No Meta pixel on the site (rule 3).
+- The bug in Reel 2 must be real and on our own page or a training site, never on somebody else's site.
 
-## Backlog
+### LND-32 · Reels: results of the test week, the better one stays
+`Epic · P1 · Claude, Erik for the ad numbers · 7 days after the ads of LND-27 start · marketing, ads`
 
+**Goal:** money goes only to the video that brings requests.
 
-### LND-31 · Local demo page for Reel 2 — a button whose request gets a real 500
-`Feature · P3 · Claude · before Reel 2 is filmed, if Erik wants his own page · ads`
-⏸ **Not now (Erik, 2026-12-23).** Come back to it when Erik is going to film Reel 2 (LND-27).
-Why: Reel 2 shows a real 500 in DevTools → Network, never edited in, and never on somebody else's real site
-(`docs/ads.md`). The live site is static (Cloudflare Pages) and must not get a broken endpoint.
-Done when: `scripts/demo_500.py` (stdlib `http.server`, no new package) serves one page on `127.0.0.1` whose button
-fetches an endpoint that answers 500; run only on the laptop, never built or deployed; a test checks the 500.
+**To do:**
+- [ ] Erik: one screenshot of Ads Manager («Cost per messaging conversation started» for each Reel) and the number of requests in Direct and Telegram.
+- [ ] Claude: visits by referer and page for the same 7 days. Read them within a week: older data is only a sample (`.claude/rules/deploy.md`).
+- [ ] Compare the Reels: cost per request, requests, visits. Write the table and the decision in `docs/ads.md`.
+- [ ] Erik stops the more expensive Reel, or both if nobody wrote.
 
+**Done when:** the table and the decision are in `docs/ads.md`, and only the chosen Reel is running (or none).
+
+**Facts:** Erik also asks every student in the free 30 minutes where they came from; the site's numbers are a floor (apps often hide the referer).
+
+### LND-29 · Google Ads: launch or not, decided by numbers
+`Epic · P3 · Claude, Erik for the Google Ads account · when Erik wants to launch (2026-12-19: not now) · marketing, ads`
+
+**Goal:** pay for search ads only if people in Armenia really search for QA lessons.
+
+**To do:**
+- [ ] Erik: free Keyword Planner, location Armenia, «All languages», seed keywords from `docs/ads.md` → export or screenshot.
+- [ ] Claude: table of monthly searches per keyword and the recommendation «launch / don't launch» in `docs/ads.md`.
+- [ ] If launch: keywords, negative keywords and ad texts (AM / RU) in `docs/ads.md`, tests for prices → Erik approves and launches.
+
+**Done when:** the numbers and Erik's decision are in `docs/ads.md`; if it is «launch», the campaign is running with approved texts.
+
+**Facts:** needs a Google Ads account on Erik's Google account; without spending it shows ranges (10–100), which is enough. Armenian is not a
+targeting language. No Google tag on the site (rule 3).
+
+### LND-24 · Reviews: the first real ones are on the page
+`Epic · P3 · Claude, Erik for the review · when a student has agreed to publish · trust`
+
+**Goal:** a future student sees what real students say.
+
+**To do:**
+- [ ] Erik: the review and the student's OK to publish it (first name only).
+- [ ] Claude: put it into `reviews.items` in the three languages (`translator` agent), run tests and `site-reviewer`, deploy.
+
+**Done when:** the block is live in AM / RU / EN with real reviews only, and every student in it has agreed.
+
+**Facts:** model, template and tests exist since 1.6.0; the empty list keeps the block hidden. Never invent a review.

@@ -46,7 +46,19 @@ description: "Cloudflare Pages, domain, DNS, response headers, cache, Web Analyt
   The beacon URL is `…/beacon.min.js/v<hash>` → the CSP source must end with `/` (a path without `/` matches exactly and
   blocks it — tested in headless Chrome). Data: `POST /cdn-cgi/rum` on our domain → `connect-src 'self'` is enough.
   History: 1.7.2 hid the beacon with `no-transform` (lost compression); 1.8.0 allows it instead. Stats: dashboard →
-  Analytics & Logs → Web Analytics → `qabasics.com`. Always run Lighthouse and the console check on `qabasics.com`.
+  Analytics & Logs → Web Analytics → `qabasics.com`, or
+  without Erik (next point). Always run Lighthouse and the console check on `qabasics.com`.
+- **Reading the numbers without Erik (2027-01-01):** Claude Code's Cloudflare connector, read only. `GET /accounts/{id}/rum/site_info/list`
+  → `site_tag` of `qabasics.com`; `POST /graphql` → `rumPageloadEventsAdaptiveGroups`, filter `siteTag`, `datetime_geq`, `datetime_lt`, `bot: 0`,
+  fields `sum { visits }`, `avg { sampleInterval }`, `dimensions { refererHost requestPath }`.
+  ⚠ Data older than about 7 days is a 1-in-10 sample (`sampleInterval` 10: numbers in tens, a source with a few visits may be missing, and two
+  queries differ) → read within a week of the event. Ask in ranges of a week or less and keep `sampleInterval` next to the number.
+  Referers: LinkedIn `www.linkedin.com`, `com.linkedin.android`, `lnkd.in`; Instagram `l.instagram.com`; TikTok `tiktok.com` (expected, not seen yet); `qabasics.com` = inside the site.
+  Gemini has no connector → leave the number for the next Claude Code session.
+- **Search engines** (both verified by TXT records, see Domain): Google Search Console, Domain property, sitemap submitted as the **full URL**
+  `https://qabasics.com/sitemap.xml` (2026-12-18); «Couldn't fetch» with an empty «Last read» = not read yet. Yandex Webmaster: sitemap added
+  2026-12-30; it stays in «Processing queue» even when processed → don't submit it again; Reindex pages: 150 URLs a day. New page → request
+  indexing in both (Erik's logins).
 - **404:** `site/404.html` (route `/404.html`, three languages, `noindex`) — without it Pages serves the home page with 200
   for any unknown URL (soft 404). `connect-src 'self'` stays in the CSP: Lighthouse reads `/robots.txt` from the page.
 - **Before every deploy:** `uv run pytest` and `uv run scripts/checks.py all` green; the three languages opened locally
